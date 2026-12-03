@@ -1,0 +1,854 @@
+
+/* =============================================
+   THE SPEIGHTS EXPERIENCE
+   DYNAMIC WEBSITE CONTENT STYLING
+   ============================================= */
+
+:root {
+
+  --cms-navy: #071b32;
+  --cms-navy-light: #102c4b;
+  --cms-gold: #e0b45e;
+  --cms-cream: #faf7f0;
+  --cms-green: #174b3b;
+  --cms-white: #ffffff;
+  --cms-muted: #586a7b;
+  --cms-border: #e1e7eb;
+  --cms-shadow: 0 8px 25px rgba(7,27,50,.09);
+
+}
+
+
+/* =============================================
+   RESPONSIVE DYNAMIC CONTENT GRID
+   ============================================= */
+
+body[data-content-page]
+.managed-content-grid {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  justify-content: center;
+
+  align-items: stretch;
+
+  gap: 24px;
+
+  width: 100%;
+
+  margin: 0 auto;
+
+}
+
+
+/* DEFAULT THREE-COLUMN LAYOUT */
+
+body[data-content-page]
+.managed-content-grid > article {
+
+  flex: 0 0 calc((100% - 48px) / 3);
+
+  min-width: 0;
+
+  max-width: 100%;
+
+  box-sizing: border-box;
+
+  margin: 0;
+
+  grid-column: auto;
+
+}
+
+
+/* SINGLE CARD */
+
+body[data-content-page]
+.managed-content-grid[data-count="1"] > article {
+
+  flex: 0 1 640px;
+
+}
+
+
+/* TWO OR FOUR CARDS */
+
+body[data-content-page]
+.managed-content-grid[data-count="2"] > article,
+
+body[data-content-page]
+.managed-content-grid[data-count="4"] > article {
+
+  flex: 0 0 calc((100% - 24px) / 2);
+
+}
+
+
+/* =============================================
+   INCENTIVE CARDS
+   ============================================= */
+
+body[data-content-page="incentives"]
+.managed-incentive-card {
+
+  display: flex;
+
+  flex-direction: column;
+
+  padding: 0;
+
+  background: var(--cms-white);
+
+  border: 1px solid var(--cms-border);
+
+  border-radius: 15px;
+
+  overflow: hidden;
+
+  min-height: 0;
+
+  box-shadow: var(--cms-shadow);
+
+  transition:
+
+    transform .25s ease,
+
+    box-shadow .25s ease,
+
+    border-color .25s ease;
+
+}
+
+
+/* CARD HOVER EFFECT */
+
+body[data-content-page="incentives"]
+.managed-incentive-card:hover {
+
+  transform: translateY(-5px);
+
+  border-color: var(--cms-gold);
+
+  box-shadow:
+
+    0 16px 35px rgba(7,27,50,.13);
+
+}
+
+
+/* =============================================
+   INCENTIVE PROMOTIONAL IMAGE
+
+   Displays the uploaded image above
+   the existing incentive information.
+
+   Uses contain instead of cover so that
+   important flyer information is not cropped.
+   ============================================= */
+
+.incentive-image-shell {
+
+  width: 100%;
+
+  background: var(--cms-cream);
+
+  border-bottom:
+
+    3px solid var(--cms-gold);
+
+  overflow: hidden;
+
+}
+
+
+.incentive-image-shell img.incentive-promo-image {
+
+  display: block;
+
+  width: 100%;
+
+  height: auto;
+
+  max-height: 650px;
+
+  object-fit: contain;
+
+  object-position: center;
+
+  margin: 0 auto;
+
+}
+
+
+/* REMOVE EMPTY IMAGE CONTAINERS */
+
+.incentive-image-shell:empty {
+
+  display: none;
+
+}
+
+
+/* =============================================
+   INCENTIVE CARD CONTENT
+   ============================================= */
+
+.managed-incentive-content {
+
+  padding: 28px 24px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  flex: 1;
+
+}
+
+
+.managed-incentive-content .symbol {
+
+  width: 54px;
+
+  height: 54px;
+
+  display: grid;
+
+  place-items: center;
+
+  background: var(--cms-cream);
+
+  color: var(--cms-navy);
+
+  border-radius: 12px;
+
+  border: 1px solid var(--cms-gold);
+
+  font-size: 25px;
+
+  margin-bottom: 5px;
+
+}
+
+
+.managed-incentive-content .tag {
+
+  color: #916b35;
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.3px;
+
+  text-transform: uppercase;
+
+  margin-top: 15px;
+
+}
+
+
+.managed-incentive-content h3 {
+
+  font-size: 24px;
+
+  line-height: 1.25;
+
+  color: var(--cms-navy);
+
+  margin: 12px 0 15px;
+
+}
+
+
+.managed-incentive-content
+.incentive-description {
+
+  color: var(--cms-muted);
+
+  font-size: 15px;
+
+  line-height: 1.7;
+
+  white-space: pre-line;
+
+  margin-bottom: 20px;
+
+}
+
+
+/* =============================================
+   PROGRAM DATES
+   ============================================= */
+
+.incentive-dates {
+
+  background: var(--cms-cream);
+
+  border-left:
+
+    3px solid var(--cms-gold);
+
+  color: var(--cms-navy);
+
+  font-size: 13px;
+
+  line-height: 1.6;
+
+  padding: 13px 15px;
+
+  margin: 5px 0 18px;
+
+  border-radius: 4px;
+
+}
+
+
+.incentive-dates strong {
+
+  display: block;
+
+  font-size: 11px;
+
+  text-transform: uppercase;
+
+  letter-spacing: 1px;
+
+  color: #916b35;
+
+  margin-bottom: 5px;
+
+}
+
+
+/* =============================================
+   TERMS AND RESTRICTIONS
+   ============================================= */
+
+.incentive-terms {
+
+  margin: 0 0 22px;
+
+}
+
+
+.incentive-terms strong {
+
+  display: block;
+
+  color: var(--cms-navy);
+
+  font-size: 13px;
+
+  margin-bottom: 6px;
+
+}
+
+
+.managed-incentive-content
+.incentive-terms p {
+
+  font-size: 12px;
+
+  line-height: 1.7;
+
+  color: var(--cms-muted);
+
+  white-space: pre-line;
+
+  margin: 0;
+
+}
+
+
+/* =============================================
+   INCENTIVE DETAIL BUTTON
+   ============================================= */
+
+body[data-content-page="incentives"]
+.managed-incentive-content .card-link {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  margin-top: auto;
+
+  min-height: 48px;
+
+  background: var(--cms-navy);
+
+  color: var(--cms-white);
+
+  border: 1px solid var(--cms-navy);
+
+  border-radius: 7px;
+
+  padding: 14px 18px;
+
+  font-size: 14px;
+
+  font-weight: 800;
+
+  text-align: center;
+
+  text-decoration: none;
+
+  transition:
+
+    background .2s ease,
+
+    color .2s ease,
+
+    border-color .2s ease;
+
+}
+
+
+body[data-content-page="incentives"]
+.managed-incentive-content .card-link:hover {
+
+  background: var(--cms-gold);
+
+  color: var(--cms-navy);
+
+  border-color: var(--cms-gold);
+
+}
+
+
+/* =============================================
+   INCLUDED FEATURE CARDS
+   ============================================= */
+
+body[data-content-page="features"]
+.managed-feature-card {
+
+  display: flex;
+
+  flex-direction: column;
+
+  background: var(--cms-white);
+
+  border: 1px solid var(--cms-border);
+
+  border-radius: 12px;
+
+  overflow: hidden;
+
+  box-shadow: var(--cms-shadow);
+
+  transition:
+
+    transform .25s ease,
+
+    box-shadow .25s ease,
+
+    border-color .25s ease;
+
+}
+
+
+body[data-content-page="features"]
+.managed-feature-card:hover {
+
+  transform: translateY(-5px);
+
+  border-color: var(--cms-gold);
+
+  box-shadow:
+
+    0 14px 30px rgba(7,27,50,.12);
+
+}
+
+
+/* FEATURE CATEGORY IMAGE */
+
+body[data-content-page="features"]
+.managed-feature-card .managed-feature-image {
+
+  display: block;
+
+  width: 100%;
+
+  height: 210px;
+
+  object-fit: cover;
+
+  object-position: center;
+
+  border-bottom:
+
+    3px solid var(--cms-gold);
+
+}
+
+
+/* FEATURE CATEGORY CONTENT */
+
+body[data-content-page="features"]
+.managed-feature-card .feature-content {
+
+  display: grid;
+
+  grid-template-columns: 54px minmax(0,1fr);
+
+  align-items: start;
+
+  gap: 15px;
+
+  padding: 24px 20px;
+
+  flex: 1;
+
+}
+
+
+/* FEATURE CATEGORY ICON */
+
+.managed-feature-card .feature-icon {
+
+  width: 54px;
+
+  height: 54px;
+
+  border-radius: 50%;
+
+  background: var(--cms-navy);
+
+  color: var(--cms-gold);
+
+  border: 3px solid var(--cms-gold);
+
+  display: grid;
+
+  place-items: center;
+
+  font-size: 24px;
+
+}
+
+
+/* FEATURE CATEGORY TITLE */
+
+.managed-feature-card h3 {
+
+  color: var(--cms-navy);
+
+  font-size: 18px;
+
+  line-height: 1.4;
+
+  margin: 0 0 12px;
+
+}
+
+
+/* INDIVIDUAL INCLUDED FEATURES */
+
+.managed-feature-card ul {
+
+  list-style: none;
+
+  padding: 0;
+
+  margin: 0;
+
+}
+
+
+.managed-feature-card li {
+
+  position: relative;
+
+  padding-left: 20px;
+
+  margin-bottom: 10px;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+
+  color: #273746;
+
+  overflow-wrap: anywhere;
+
+}
+
+
+.managed-feature-card li::before {
+
+  content: "✓";
+
+  color: #a47a33;
+
+  font-weight: 900;
+
+  position: absolute;
+
+  top: 0;
+
+  left: 0;
+
+}
+
+
+.managed-feature-card li:last-child {
+
+  margin-bottom: 0;
+
+}
+
+
+/* =============================================
+   NO ACTIVE CONTENT
+   ============================================= */
+
+.managed-content-empty {
+
+  width: 100%;
+
+  max-width: 760px;
+
+  text-align: center;
+
+  padding: 45px 25px;
+
+  background: var(--cms-white);
+
+  border: 1px solid var(--cms-gold);
+
+  border-radius: 14px;
+
+  box-shadow: var(--cms-shadow);
+
+}
+
+
+.managed-content-empty h3 {
+
+  font-family: Georgia, serif;
+
+  font-size: 29px;
+
+  color: var(--cms-navy);
+
+  margin: 0 0 15px;
+
+}
+
+
+.managed-content-empty p {
+
+  color: var(--cms-muted);
+
+  font-size: 16px;
+
+  line-height: 1.7;
+
+  margin: 0 auto 25px;
+
+  max-width: 550px;
+
+}
+
+
+.managed-contact-button {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  background: var(--cms-gold);
+
+  color: var(--cms-navy);
+
+  padding: 14px 25px;
+
+  border-radius: 7px;
+
+  font-weight: 800;
+
+  text-decoration: none;
+
+}
+
+
+/* =============================================
+   PRESERVE ADMINISTRATOR TEXT FORMATTING
+   ============================================= */
+
+body[data-content-page="incentives"]
+#explore .lead,
+
+body[data-content-page="incentives"]
+#explore .notice,
+
+body[data-content-page="features"]
+.intro p,
+
+body[data-content-page="features"]
+.disclaimer {
+
+  white-space: pre-line;
+
+}
+
+
+/* =============================================
+   ACCESSIBILITY
+   ============================================= */
+
+.managed-incentive-card a:focus-visible,
+
+.managed-contact-button:focus-visible {
+
+  outline: 3px solid var(--cms-gold);
+
+  outline-offset: 4px;
+
+}
+
+
+/* =============================================
+   TABLET RESPONSIVENESS
+   ============================================= */
+
+@media (max-width: 1000px) {
+
+  body[data-content-page]
+  .managed-content-grid > article {
+
+    flex: 0 0 calc((100% - 24px) / 2);
+
+  }
+
+  body[data-content-page]
+  .managed-content-grid[data-count="1"]
+  > article {
+
+    flex: 0 1 640px;
+
+  }
+
+}
+
+
+/* =============================================
+   MOBILE RESPONSIVENESS
+   ============================================= */
+
+@media (max-width: 660px) {
+
+  body[data-content-page]
+  .managed-content-grid {
+
+    gap: 20px;
+
+  }
+
+  body[data-content-page]
+  .managed-content-grid[data-count]
+  > article {
+
+    flex: 0 0 100%;
+
+    width: 100%;
+
+  }
+
+  .managed-incentive-content {
+
+    padding: 24px 20px;
+
+  }
+
+  .managed-incentive-content h3 {
+
+    font-size: 22px;
+
+  }
+
+  .incentive-image-shell
+  img.incentive-promo-image {
+
+    max-height: none;
+
+  }
+
+  body[data-content-page="features"]
+  .managed-feature-card
+  .managed-feature-image {
+
+    height: 230px;
+
+  }
+
+  body[data-content-page="features"]
+  .managed-feature-card
+  .feature-content {
+
+    padding: 20px 16px;
+
+    grid-template-columns: 46px minmax(0,1fr);
+
+    gap: 12px;
+
+  }
+
+  .managed-feature-card .feature-icon {
+
+    width: 46px;
+
+    height: 46px;
+
+    font-size: 21px;
+
+  }
+
+  .managed-feature-card h3 {
+
+    font-size: 17px;
+
+  }
+
+  .managed-content-empty {
+
+    padding: 30px 20px;
+
+  }
+
+}
+
+
+/* =============================================
+   REDUCED MOTION ACCESSIBILITY
+   ============================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .managed-incentive-card,
+
+  .managed-feature-card,
+
+  .managed-incentive-content .card-link {
+
+    transition: none !important;
+
+    transform: none !important;
+
+  }
+
+}
+
+
+/* =============================================
+   END OF CONTENT MANAGEMENT STYLESHEET
+   ============================================= */
