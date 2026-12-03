@@ -1,0 +1,445 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <title>Content Management Studio | The Speights Experience</title>
+
+  <link rel="icon" href="/favicon.png">
+
+  <style>
+
+    :root {
+      --navy: #071b32;
+      --gold: #e0b45e;
+      --green: #174b3b;
+      --line: #d6dfe5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f6f4ee;
+      color: var(--navy);
+      font: 16px/1.5 Arial, sans-serif;
+    }
+
+    /* HEADER */
+
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 28px max(24px, calc((100vw - 1080px) / 2));
+      border-bottom: 3px solid var(--gold);
+    }
+
+    header h1 {
+      margin: 0;
+      color: var(--gold);
+      font-family: Georgia, serif;
+    }
+
+    header p {
+      margin: 6px 0 16px;
+    }
+
+    header a {
+      color: white;
+    }
+
+    /* MAIN CONTENT */
+
+    main {
+      max-width: 1080px;
+      margin: auto;
+      padding: 24px;
+    }
+
+    .panel,
+    .edit-card {
+      background: white;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    /* TOOLBARS */
+
+    .toolbar,
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar {
+      justify-content: space-between;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* FORM ELEMENTS */
+
+    label {
+      display: block;
+      margin: 12px 0;
+      font-weight: bold;
+    }
+
+    input:not([type=checkbox]),
+    textarea,
+    select {
+      display: block;
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #abb7c4;
+      border-radius: 6px;
+      font: inherit;
+      color: inherit;
+      background: white;
+    }
+
+    textarea {
+      min-height: 100px;
+    }
+
+    /* BUTTONS */
+
+    button,
+    .button {
+      display: inline-block;
+      padding: 11px 16px;
+      background: var(--navy);
+      color: white;
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      font: inherit;
+      font-weight: bold;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .green {
+      background: var(--green);
+    }
+
+    .danger {
+      background: #983e39;
+    }
+
+    .secondary {
+      background: #edf2f5;
+      color: var(--navy);
+    }
+
+    /* IMAGE PREVIEWS */
+
+    .preview {
+      display: block;
+      max-width: 100%;
+      max-height: 300px;
+      object-fit: contain;
+      margin: 10px auto;
+    }
+
+    /* HELPER TEXT */
+
+    .muted {
+      color: #586a7b;
+      font-size: 14px;
+    }
+
+    /* SYSTEM STATUS */
+
+    #status {
+      background: white;
+      border-left: 4px solid var(--gold);
+      padding: 15px;
+      white-space: pre-wrap;
+    }
+
+    /* INDIVIDUAL FEATURE ITEMS */
+
+    .item {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin: 8px 0;
+    }
+
+    .item input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* VISIBILITY */
+
+    .hidden,
+    [hidden] {
+      display: none !important;
+    }
+
+    /* STICKY SAVE AND PUBLISH BAR */
+
+    .sticky {
+      position: sticky;
+      bottom: 0;
+      background: #f6f4ee;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    /* MOBILE RESPONSIVENESS */
+
+    @media (max-width: 640px) {
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      main {
+        padding: 12px;
+      }
+
+      .panel,
+      .edit-card {
+        padding: 16px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- =====================================
+       ADMINISTRATOR HEADER
+       ===================================== -->
+
+  <header>
+
+    <h1>Content Management Studio</h1>
+
+    <p>
+      THE SPEIGHTS EXPERIENCE · RICELAND
+    </p>
+
+    <a href="/inventory-admin.html">
+      ← Inventory Manager / Existing Login
+    </a>
+
+  </header>
+
+
+  <main>
+
+    <!-- =====================================
+         AUTHENTICATION AND SYSTEM STATUS
+         ===================================== -->
+
+    <p
+      id="status"
+      role="status"
+      aria-live="polite">
+
+      Checking administrator authorization…
+
+    </p>
+
+
+    <!-- =====================================
+         CONTENT EDITOR
+         Hidden until administrator verified
+         ===================================== -->
+
+    <section id="editor" hidden>
+
+
+      <!-- PAGE SELECTION PANEL -->
+
+      <div class="panel">
+
+        <div class="toolbar">
+
+          <h2>Website Content</h2>
+
+          <a
+            id="publicLink"
+            class="button secondary"
+            target="_blank"
+            rel="noopener">
+
+            View Public Page ↗
+
+          </a>
+
+        </div>
+
+
+        <!-- SELECT CONTENT MANAGER -->
+
+        <label>
+
+          Choose a Page
+
+          <select id="page">
+
+            <option value="incentives">
+              Incentives
+            </option>
+
+            <option value="features">
+              Riceland 70′ Included Features
+            </option>
+
+          </select>
+
+        </label>
+
+
+        <!-- ADMINISTRATOR GUIDANCE -->
+
+        <p class="muted">
+
+          Draft changes do not update the public
+          page until published.
+
+          Uploaded image URLs are public;
+          only upload promotional material.
+
+        </p>
+
+
+        <!-- DYNAMIC PAGE CONTENT FIELDS -->
+
+        <div id="pageFields"></div>
+
+      </div>
+
+
+      <!-- =====================================
+           INCENTIVES / FEATURES CARD TOOLBAR
+           ===================================== -->
+
+      <div class="toolbar">
+
+        <h2 id="count">
+          Cards
+        </h2>
+
+        <button
+          id="add"
+          class="gold"
+          type="button">
+
+          + Add Card
+
+        </button>
+
+      </div>
+
+
+      <!-- =====================================
+           DYNAMIC CONTENT CARDS
+
+           Incentives:
+           - Promotional images
+           - Titles
+           - Categories
+           - Descriptions
+           - Dates
+           - Terms
+           - Destination links
+           - Visibility
+           - Display order
+
+           Included Features:
+           - Category titles
+           - Images
+           - Individual features
+           - Visibility
+           - Display order
+
+           Generated by site-content-admin.js
+           ===================================== -->
+
+      <div id="cards"></div>
+
+
+      <!-- =====================================
+           SAVE AND PUBLISH CONTROLS
+           ===================================== -->
+
+      <div class="actions sticky">
+
+        <button
+          id="save"
+          class="gold"
+          type="button">
+
+          Save Private Draft
+
+        </button>
+
+
+        <button
+          id="publish"
+          class="green"
+          type="button">
+
+          Publish to Website
+
+        </button>
+
+
+        <button
+          id="reload"
+          class="secondary"
+          type="button">
+
+          Reload Saved Draft
+
+        </button>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =====================================
+       CONTENT MANAGEMENT JAVASCRIPT
+       ===================================== -->
+
+  <script
+    type="module"
+    src="/assets/site-content-admin.js">
+  </script>
+
+</body>
+</html>
