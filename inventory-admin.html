@@ -769,6 +769,14 @@ hr {
           Open Public Page
         </a>
 
+   <button
+    type="button"
+    id="createFlyerBtn"
+    class="secondary">
+
+    Create Door Flyer
+
+</button>     
       </div>
 
       <p class="hint">
@@ -1316,7 +1324,44 @@ function buildPayload() {
 
   return payload;
 }
+/* ======================================
+   INVENTORY DOOR FLYER GENERATOR
+====================================== */
 
+$('createFlyerBtn').addEventListener(
+    'click',
+    () => {
+
+        if (!currentId) {
+
+            message(
+                'Save and publish this inventory home ' +
+                'before creating a door flyer.',
+                true
+            );
+
+            return;
+
+        }
+
+        const flyerUrl = new URL(
+            './inventory-flyer.html',
+            window.location.href
+        );
+
+        flyerUrl.searchParams.set(
+            'id',
+            currentId
+        );
+
+        window.open(
+            flyerUrl.href,
+            '_blank',
+            'noopener,noreferrer'
+        );
+
+    }
+);
 /* SAVE AND PUBLISH */
 
 async function saveListing(desiredStatus=null) {
