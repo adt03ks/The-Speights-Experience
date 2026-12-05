@@ -581,6 +581,535 @@ button:disabled {
 .flyer.dark .photo-frame {
     background: #101614;
 }
+
+ 
+
+/* =========================================
+   ADAPTIVE LEGAL-SIZE FLYER LAYOUT
+   Keep this AFTER all existing flyer CSS.
+========================================= */
+
+#flyer {
+    width: 7.85in;
+    height: 13.35in;
+    min-height: 0;
+    padding: .25in .32in;
+    gap: .085in;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* The address, QR and contact details never shrink. */
+#flyer > * {
+    min-width: 0;
+    flex-shrink: 0;
+}
+
+/* Exterior photo absorbs changes in available space. */
+#flyer > .exterior-frame,
+#flyer > img.exterior-photo {
+    flex: 1 1 2.55in;
+    width: 100%;
+    height: 2.55in;
+    min-height: 1.35in;
+    max-height: 3.8in;
+}
+
+/* Supports both the original photos and cropping frames. */
+#flyer .exterior-frame > img,
+#flyer .interior-frame > img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+}
+
+/* Two optional interior photos share the same row. */
+#flyer > .interior-gallery {
+    flex: 0 1 1.42in;
+    height: 1.42in;
+    min-height: 1.05in;
+    gap: .10in;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+}
+
+#flyer > .interior-gallery.single {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+#flyer .interior-gallery > .interior-frame,
+#flyer .interior-gallery > img.interior-photo {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-height: none;
+}
+
+/* Keep the branding and address clear but compact. */
+#flyer .brand-name {
+    font-size: 22pt;
+    line-height: 1.15;
+}
+
+#flyer .brand-community {
+    font-size: 10pt;
+    margin-top: 3px;
+}
+
+#flyer .flyer-headline {
+    font-size: 22pt;
+    line-height: 1.15;
+}
+
+#flyer .property-address h1 {
+    font-size: 27pt;
+    line-height: 1.12;
+    margin: 0;
+}
+
+#flyer .property-address p {
+    font-size: 10.5pt;
+    margin: 3px 0;
+}
+
+#flyer .property-specs {
+    font-size: 10pt;
+    line-height: 1.35;
+}
+
+#flyer #flyerLotSize:not([hidden]) {
+    margin-top: 3px;
+}
+
+/* Preserve the large, scannable QR code. */
+#flyer .qr-frame {
+    width: 3in;
+    height: 3in;
+    padding: .22in;
+}
+
+#flyer .scan-section h2 {
+    font-size: 19pt;
+    line-height: 1.15;
+    margin: 0 0 6px;
+}
+
+#flyer .scan-instruction {
+    font-size: 11.5pt;
+    margin: 6px 0 3px;
+    line-height: 1.2;
+}
+
+#flyer .scan-details {
+    font-size: 9pt;
+    line-height: 1.35;
+    margin: 0;
+}
+
+/* Reserve space for the complete contact footer. */
+#flyer .contact-section {
+    flex: 0 0 auto;
+    margin-top: auto;
+    padding: .10in .08in 0;
+    line-height: 1.2;
+}
+
+#flyer .contact-section h2 {
+    font-size: 17pt;
+    line-height: 1.15;
+    margin: 0 0 4px;
+}
+
+#flyer .contact-name {
+    font-size: 14pt;
+    margin: 4px 0 2px;
+}
+
+#flyer .contact-title {
+    font-size: 9pt;
+}
+
+#flyer .contact-phone {
+    font-size: 20pt;
+    margin: 4px 0;
+    line-height: 1.15;
+}
+
+#flyer .contact-email {
+    font-size: 10pt;
+    overflow-wrap: anywhere;
+}
+
+#flyer .model-address {
+    font-size: 9pt;
+    line-height: 1.25;
+    margin: 6px 0 0;
+}
+
+/* Ensure hidden optional sections occupy no space. */
+#flyer[hidden],
+#flyer [hidden] {
+    display: none !important;
+}
+
+/* Leave a small tolerance for browser print rounding. */
+@media print {
+    #flyer {
+        width: 7.85in !important;
+        height: 13.35in !important;
+        margin: 0 auto !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    body:not(.print-ready) #flyer {
+        display: none !important;
+    }
+}
+
+
+/* =========================================
+   COMPACT LUXURY CONTACT FOOTER
+========================================= */
+
+#flyer .contact-section {
+
+    flex: 0 0 auto;
+
+    margin-top: auto;
+
+    padding: .10in 0 .03in;
+
+    border-top: 1px solid var(--gold);
+
+    text-align: center;
+
+    line-height: 1.2;
+
+}
+
+/* PRIVATE TOUR INVITATION */
+
+#flyer .tour-invitation {
+
+    margin-bottom: .12in;
+
+}
+
+#flyer .tour-invitation h2 {
+
+    font-family: Georgia, serif;
+
+    font-size: 18pt;
+
+    line-height: 1.15;
+
+    margin: 0 0 4px;
+
+    font-weight: normal;
+
+}
+
+#flyer .tour-invitation .scan-details {
+
+    font-size: 9pt;
+
+    margin: 0;
+
+    line-height: 1.3;
+
+}
+
+/* THREE-COLUMN CONTACT FOOTER */
+
+#flyer .contact-footer-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.2fr)
+        minmax(0, 1fr)
+        minmax(0, 1.1fr);
+
+    align-items: center;
+
+    width: 100%;
+
+    padding-top: .06in;
+
+}
+
+/* LEFT COLUMN */
+
+#flyer .footer-identity {
+
+    text-align: left;
+
+    min-width: 0;
+
+    padding: 3px .09in 3px 0;
+
+}
+
+#flyer .contact-name {
+
+    font-family: Georgia, serif;
+
+    font-size: 16pt;
+
+    line-height: 1.1;
+
+    margin: 0 0 4px;
+
+    color: var(--forest);
+
+}
+
+#flyer .contact-title {
+
+    font-size: 7.5pt;
+
+    margin: 0 0 5px;
+
+    line-height: 1.2;
+
+}
+
+#flyer .contact-email {
+
+    display: block;
+
+    font-size: 7.5pt;
+
+    line-height: 1.3;
+
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
+
+}
+
+/* CENTER COLUMN */
+
+#flyer .footer-phone {
+
+    min-width: 0;
+
+    text-align: center;
+
+    padding: 7px .06in;
+
+    border-left: 1px solid var(--gold);
+
+    border-right: 1px solid var(--gold);
+
+}
+
+#flyer .footer-label {
+
+    font-size: 7pt;
+
+    font-weight: 700;
+
+    letter-spacing: .7px;
+
+    color: #80632f;
+
+    margin-bottom: 6px;
+
+}
+
+#flyer .contact-phone {
+
+    display: block;
+
+    font-size: 17pt;
+
+    font-weight: 800;
+
+    line-height: 1.15;
+
+    margin: 0;
+
+    white-space: nowrap;
+
+    color: var(--forest);
+
+    text-decoration: none;
+
+}
+
+/* RIGHT COLUMN */
+
+#flyer .model-address {
+
+    min-width: 0;
+
+    text-align: right;
+
+    padding: 3px 0 3px .09in;
+
+    margin: 0;
+
+    font-size: 8pt;
+
+    line-height: 1.5;
+
+}
+
+#flyer .model-address strong {
+
+    font-size: 9pt;
+
+    font-weight: 700;
+
+}
+
+/* IF MODEL ADDRESS IS DISABLED */
+
+#flyer .contact-footer-grid:has(
+    #modelAddress[hidden]
+) {
+
+    grid-template-columns: 1.3fr 1fr;
+
+}
+
+#flyer .contact-footer-grid:has(
+    #modelAddress[hidden]
+) .footer-phone {
+
+    border-right: none;
+
+}
+
+/* LUXURY DARK THEME */
+
+#flyer.dark .contact-name,
+
+#flyer.dark .contact-phone,
+
+#flyer.dark .footer-label {
+
+    color: #e4c78d;
+
+}
+
+
+/* =========================================
+   ENLARGED INTERIOR PHOTOGRAPHY
+========================================= */
+
+#flyer > .interior-gallery {
+
+    flex: 1 1 2.30in;
+
+    height: 2.30in;
+
+    min-height: 1.65in;
+
+    max-height: 2.75in;
+
+    gap: .10in;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    grid-template-rows:
+        minmax(0, 1fr);
+
+}
+
+/* ONE INTERIOR IMAGE */
+
+#flyer > .interior-gallery.single {
+
+    grid-template-columns:
+        minmax(0, 1fr);
+
+}
+
+/* SUPPORT EXISTING CROP CONTROLS */
+
+#flyer .interior-gallery > .interior-frame,
+
+#flyer .interior-gallery > img.interior-photo {
+
+    width: 100%;
+
+    height: 100%;
+
+    min-width: 0;
+
+    min-height: 0;
+
+    max-height: none;
+
+    overflow: hidden;
+
+}
+
+/* ADAPTIVE EXTERIOR PHOTO */
+
+#flyer > .exterior-frame,
+
+#flyer > img.exterior-photo {
+
+    flex: 1 1 2.75in;
+
+    height: 2.75in;
+
+    min-height: 1.60in;
+
+    max-height: 3.80in;
+
+}
+
+/* MAINTAIN PHOTO FRAMING */
+
+#flyer .interior-frame > img,
+
+#flyer .exterior-frame > img {
+
+    width: 100%;
+
+    height: 100%;
+
+    min-height: 0;
+
+    max-height: none;
+
+}
+
+/* PRINT PROTECTION */
+
+@media print {
+
+    #flyer .contact-footer-grid {
+
+        break-inside: avoid;
+
+        page-break-inside: avoid;
+
+    }
+
+    #flyer .contact-section {
+
+        break-inside: avoid;
+
+        page-break-inside: avoid;
+
+    }
+
+}
+
+
+
+     
 </style>
 
 </head>
@@ -962,47 +1491,83 @@ button:disabled {
 
             </div>
 
-            <!-- CONTACT INFORMATION -->
+           
+<!-- COMPACT THREE-COLUMN CONTACT FOOTER -->
 
-            <div class="contact-section">
+<div class="contact-section">
 
-                <h2>Want to See Inside?</h2>
+    <div class="tour-invitation">
 
-                <div class="scan-details">
-                    Scan to request a private tour,
-                    or call or text me directly.
-                </div>
+        <h2>Want to See Inside?</h2>
 
-                <div class="contact-name">
-                    Angela Speights
-                </div>
+        <p class="scan-details">
+            Scan to request your private home tour,
+            or call or text me directly.
+        </p>
 
-                <div class="contact-title">
-                    New Home Sales Professional
-                </div>
+    </div>
 
-                <a class="contact-phone"
-                   href="tel:+13468674865">
-                    346-867-4865
-                </a>
+    <div class="contact-footer-grid">
 
-                <a class="contact-email"
-                   href="mailto:Angela.Speights@PerryHomes.com">
-                    Angela.Speights@PerryHomes.com
-                </a>
+        <!-- LEFT: NAME AND EMAIL -->
 
-                <p id="modelAddress"
-                   class="model-address">
+        <div class="footer-identity">
 
-                    12002 Grassy Bend Drive<br>
-
-                    Mont Belvieu, Texas 77523<br>
-
-                    (At the Model Home Park)
-
-                </p>
-
+            <div class="contact-name">
+                Angela Speights
             </div>
+
+            <div class="contact-title">
+                New Home Sales Professional
+            </div>
+
+            <a class="contact-email"
+               href="mailto:Angela.Speights@PerryHomes.com">
+
+                Angela.Speights@PerryHomes.com
+
+            </a>
+
+        </div>
+
+        <!-- CENTER: TELEPHONE -->
+
+        <div class="footer-phone">
+
+            <div class="footer-label">
+                CALL OR TEXT
+            </div>
+
+            <a class="contact-phone"
+               href="tel:+13468674865">
+
+                346-867-4865
+
+            </a>
+
+        </div>
+
+        <!-- RIGHT: MODEL HOME PARK -->
+
+        <div id="modelAddress"
+             class="model-address">
+
+            <div class="footer-label">
+                VISIT THE MODEL HOME PARK
+            </div>
+
+            <strong>12002 Grassy Bend Drive</strong>
+
+            <div>
+                Mont Belvieu, TX 77523
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
 
         </article>
 
