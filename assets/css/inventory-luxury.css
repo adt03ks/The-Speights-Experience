@@ -1,0 +1,154 @@
+/* Inventory slug pages only. Load after global.css. */
+body.inventory-luxury {
+  --inventory-metal: linear-gradient(125deg,#795522 0%,#e9d2a1 22%,#a87c39 48%,#f5e2b7 73%,#98703b 100%);
+  --inventory-gold: #e8cc95;
+  --inventory-surface: linear-gradient(145deg,#161616,#0d0d0d);
+  min-height: 100vh;
+  color: #f2eee5;
+  background-color: #111110;
+  background-image: linear-gradient(rgba(7,7,7,.72),rgba(7,7,7,.82)),url('/assets/images/gold-hexagon-background.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+.inventory-luxury header,
+.inventory-luxury footer {
+  background: linear-gradient(110deg,#0b0c0c,#24211b,#0b0c0c);
+  color: #ded9ce;
+  border-image: var(--inventory-metal) 1;
+}
+.inventory-luxury header {border-bottom: 2px solid #c6a368;}
+.inventory-luxury footer {border-top: 2px solid #c6a368;}
+.inventory-luxury .brand small,
+.inventory-luxury footer a {color: var(--inventory-gold);}
+.inventory-luxury .eyebrow {color: #f1d59c;}
+.inventory-luxury #title {color: #fff4df; text-shadow: 0 2px 12px #000; overflow-wrap:anywhere;}
+.inventory-luxury .address {color: #f3ede1; text-shadow: 0 2px 8px #000;}
+.inventory-luxury #loading {color:#fff4df;}
+.inventory-luxury .panel,
+.inventory-luxury .error,
+.inventory-luxury .preferred-lender {
+  border: 2px solid transparent;
+  background: var(--inventory-surface) padding-box, var(--inventory-metal) border-box;
+  box-shadow: 0 15px 38px rgba(0,0,0,.42), inset 0 0 20px rgba(218,174,91,.035);
+  color: #eeeae1;
+}
+.inventory-luxury .panel h2,
+.inventory-luxury .error h2 {color: #f1d9ab;}
+.inventory-luxury .panel p {color: #e4dfd5;}
+.inventory-luxury .panel .note {color:#c3bfb6;}
+.inventory-luxury .price {color:#f5dca7;overflow-wrap:anywhere;}
+.inventory-luxury .original {color:#c9c3b9;}
+.inventory-luxury .savings {color:#9fe0b8;}
+.inventory-luxury .spec {
+  border: 1px solid #8d7145;
+  background: linear-gradient(145deg,#2a2823,#191a19);
+  color: #e4dfd5;
+}
+.inventory-luxury .spec strong {color: #f0d39e;}
+.inventory-luxury .gallery button {
+  border: 2px solid transparent;
+  background: linear-gradient(#171717,#171717) padding-box,var(--inventory-metal) border-box;
+  box-shadow:0 8px 25px #0008;
+}
+.inventory-luxury .image-placeholder {
+  background:#1e1e1c;
+  color:#e4c994;
+  border:1px solid #b28d50;
+  border-radius:9px;
+}
+.inventory-luxury .btn {
+  background:#242320;
+  border:1px solid #c7a36a;
+  color:#f4dbab;
+  transition:filter .2s ease;
+}
+.inventory-luxury .btn.gold,
+.inventory-luxury .unique-upgrades-panel .upgrades-link {
+  background:var(--inventory-metal);
+  border:1px solid #e2c58d;
+  color:#11110f;
+  /* Keep the text on a consistently light metallic surface. */
+  background:linear-gradient(115deg,#c8a466,#f3dfb5 35%,#d9b77e 70%,#f4dfb3);
+}
+.inventory-luxury .btn.outline {background:transparent;color:#f4dbab;border:1px solid #c7a36a;}
+.inventory-luxury .incentive {
+  background:linear-gradient(135deg,#30291d,#201e19);
+  border:1px solid #a78750;
+  color:#f3d9a5;
+}
+.inventory-luxury .unique-upgrades-panel .eyebrow,
+.inventory-luxury .unique-upgrades-panel .upgrades-note {color:#e9d2ab;}
+.inventory-luxury .btn:hover,
+.inventory-luxury .incentive:hover {filter:brightness(1.15);}
+.inventory-luxury a:focus-visible,
+.inventory-luxury button:focus-visible {outline:2px solid #ffe4a8;outline-offset:3px;}
+.inventory-luxury dialog {
+  background:#141412;
+  border:2px solid #d5b273;
+  box-shadow:0 16px 45px #0009;
+}
+.inventory-luxury dialog button {background:#242320;color:#f3d9a5;}
+@media(max-width:768px){
+  /* Avoid mobile fixed-background scrolling glitches; keep image viewport-sized. */
+  body.inventory-luxury {background-image:none;isolation:isolate;}
+  body.inventory-luxury::before {
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(#070707b8,#070707d1),url('/assets/images/gold-hexagon-background.webp') center/cover no-repeat;
+  }
+  .inventory-luxury .panel {padding:20px;}
+  .inventory-luxury .preferred-lender {margin-left:0;margin-right:0;}
+}
+@media(prefers-reduced-motion:reduce){
+  .inventory-luxury .btn {transition:none;}
+}
+
+/* Expanded editorial property layout */
+.inventory-luxury .wrap {width:calc(100% - clamp(32px,6vw,112px));max-width:1600px;}
+.inventory-luxury main {padding:38px 0 48px;}
+.inventory-luxury .gallery {grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:14px;align-items:stretch;margin:24px 0;}
+.inventory-luxury .primary-image {aspect-ratio:16/10;min-width:0;}
+.inventory-luxury .primary-image button {height:100%;}
+.inventory-luxury .thumbnails {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--thumb-rows,2),minmax(0,1fr));align-content:stretch;min-height:0;gap:12px;}
+.inventory-luxury .thumbnails button {aspect-ratio:auto;min-height:0;height:100%;}
+.inventory-luxury .gallery.single-photo {grid-template-columns:minmax(0,1fr);}
+.inventory-luxury .gallery.single-photo .primary-image {aspect-ratio:16/8;max-height:650px;}
+.inventory-luxury .main-grid {grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start;}
+.inventory-luxury .property-main-column,.inventory-luxury .property-side-column {display:grid;gap:22px;min-width:0;}
+.inventory-luxury .main-grid .panel {margin:0;padding:clamp(20px,2vw,32px);}
+.inventory-luxury .property-specifications {margin:0 0 24px;padding:24px;}
+.inventory-luxury .specs {grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:16px;}
+.inventory-luxury .spec {min-width:0;overflow-wrap:anywhere;}
+.inventory-luxury #description {line-height:1.8;white-space:pre-line;}
+.inventory-luxury .preferred-lender {max-width:none;margin:24px 0;}
+.inventory-luxury .property-tour {display:flex;justify-content:space-between;align-items:center;gap:24px;margin:24px 0 0;}
+.inventory-luxury .property-tour h2 {margin:8px 0;}
+.inventory-luxury .tour-actions {display:flex;gap:12px;flex-wrap:wrap;}
+.inventory-luxury .tour-actions .btn {margin:0;}
+.inventory-luxury .spec,.inventory-luxury .incentive {background:linear-gradient(145deg,#202020,#141414);}
+@media(max-width:900px){
+ .inventory-luxury .main-grid {grid-template-columns:minmax(0,1fr);}
+ .inventory-luxury .gallery {grid-template-columns:minmax(0,1fr);}
+ .inventory-luxury .thumbnails {grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto;}
+ .inventory-luxury .thumbnails button {aspect-ratio:4/3;height:auto;}
+ .inventory-luxury .property-tour {flex-direction:column;align-items:stretch;}
+}
+@media(max-width:520px){
+ .inventory-luxury .wrap {width:calc(100% - 28px);}
+ .inventory-luxury .thumbnails {grid-template-columns:repeat(2,minmax(0,1fr));}
+ .inventory-luxury .specs {grid-template-columns:repeat(2,minmax(0,1fr));}
+ .inventory-luxury .tour-actions {display:grid;}
+ .inventory-luxury .property-specifications {padding:18px;}
+}
+
+/* Final editorial refinements */
+.inventory-luxury .gallery-all {margin: -8px 0 24px auto; width:fit-content; cursor:pointer; font-family:inherit;}
+.inventory-luxury .main-grid .eyebrow {margin-bottom:10px;}
+.inventory-luxury .highlights {list-style:none;padding:0;}
+.inventory-luxury .highlights li {position:relative;padding-left:24px;}
+.inventory-luxury .highlights li::before {content:"✓";position:absolute;left:0;color:var(--inventory-gold);}
+.inventory-luxury .lender-action .lender-cta {max-width:100%;min-width:0;}
+.inventory-luxury .primary-image button {display:block;}
+@media(min-width:901px){.inventory-luxury .gallery {grid-template-rows:auto;} .inventory-luxury .thumbnails {position:relative; height:0; min-height:100%;} }
+@media(max-width:520px){.inventory-luxury .gallery-all {width:100%;} }
