@@ -65,7 +65,7 @@
       --gold: #b9975b;
       --gold-dark: #98763f;
       --available: #28a745;
-      --inventory: #0d6efd;
+      --inventory: #173d72;
       --preplanned: #8fd0ff;
       --sold: #dc3545;
       --unavailable: #8c8c8c;
@@ -611,6 +611,7 @@
       </select>
     </div>
 
+    <p id="mapSyncStatus" role="status" style="font-size:13px;color:#666">Checking inventory availability…</p>
     <div class="legend">
       <span><i class="legend-dot available"></i> Available</span>
       <span><i class="legend-dot inventory"></i> Inventory</span>
@@ -675,10 +676,11 @@
     </p>
   </div>
 
-  <script>
+  <script type="module">
+    let db;
     const statusMeta = {
       available: { label: "Available", className: "status-available", color: "#28a745" },
-      inventory: { label: "Inventory Home", className: "status-inventory", color: "#0d6efd" },
+      inventory: { label: "Inventory Home", className: "status-inventory", color: "#173d72" },
       preplanned: { label: "Pre-Planned", className: "status-preplanned", color: "#8fd0ff" },
       sold: { label: "Sold", className: "status-sold", color: "#dc3545" },
       unavailable: { label: "Unavailable", className: "status-unavailable", color: "#8c8c8c" }
@@ -705,7 +707,7 @@
     }
 
 
-    const lots = [
+    const baseLots = [
       { id:"12431", x:90.59, y:6.38, address:"12431 Sunchase Drive", price:"Unavailable", facing:"South / Southwest", width:"55.45'", depth:"178'", sqft:"23,663", status:"sold", plan:"4336W", notes:"No Longer Available" },
       { id:"12427", x:84.37, y:6.54, address:"12427 Sunchase Drive", price:"Unavailable", facing:"South", width:"64.5'", depth:"145'", sqft:"16,088", status:"sold", plan:"5573S", notes:"No Longer Available" },
       { id:"12423", x:76.40, y:7.58, address:"12423 Sunchase Drive", price:"Unavailable", facing:"South / Southeast", width:"70'", depth:"145'", sqft:"10,152", status:"sold", plan:"4132W", notes:"No Longer Avaiable" },
@@ -741,6 +743,10 @@
       { id:"12202", x:55.10, y:70.49, address:"12202 Jacob Lane", price:"$25,000", facing:"Northwest", width:"70'", depth:"139'", sqft:"10,178", status:"available", plan:"Build Lot", notes:"Great corner lot homesite option." }
     ];
 
+    const normalizeAddress=s=>String(s||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    let lots=baseLots.map(l=>({...l, mapKey:normalizeAddress(l.address)}));
+    let selectedKey=null, refreshing=false;
     const hotspots = document.getElementById("lotHotspots");
     const lotDetailCard = document.getElementById("lotDetailCard");
     const lotSearch = document.getElementById("lotSearch");
@@ -759,8 +765,8 @@
         marker.dataset.uid = String(index);
         marker.dataset.id = lot.id;
         marker.dataset.status = lot.status;
-        marker.title = `${lot.address} • ${statusMeta[lot.status].label}`;
-        marker.setAttribute("aria-label", `${lot.address} • ${statusMeta[lot.status].label}`);
+        marker.title = `${lot.address} • ${lot.lifecycleLabel||statusMeta[lot.status].label}`;
+        marker.setAttribute("aria-label", `${lot.address} • ${lot.lifecycleLabel||statusMeta[lot.status].label}`);
 
         marker.addEventListener("click", () => {
           setActiveMarker(String(index));
@@ -778,6 +784,7 @@
     }
 
     function renderDetail(lot) {
+      selectedKey=lot.mapKey;
       const badge = statusMeta[lot.status];
       const basePlan = getBasePlan(lot.plan);
       const floorplanHref = getFloorplanHref(lot.plan);
@@ -791,7 +798,7 @@
             </a>
             <div class="inventory-preview-body">
               <strong>${basePlan} Floorplan</strong>
-              <p>This opportunity is shown with the ${lot.plan} designation, but the floorplan link is simplified to the base ${basePlan} plan.</p>
+              <p>This opportunity is shown with the ${escapeHTML(lot.plan)} designation, but the floorplan link is simplified to the base ${basePlan} plan.</p>
               <a href="${floorplanHref}" class="inventory-preview-btn" target="_blank" rel="noopener">View Floorplan</a>
             </div>
           </div>
@@ -800,23 +807,24 @@
 
       lotDetailCard.innerHTML = `
         <span class="lot-status-badge" style="background:${badge.color}">
-          ${badge.label}
+          ${escapeHTML(lot.lifecycleLabel||badge.label)}
         </span>
-        <h2>${lot.address}</h2>
-        <p>${lot.plan ? `Plan: <strong>${lot.plan}</strong>` : ""}</p>
+        <h2>${escapeHTML(lot.address)}</h2>
+        <p>${lot.plan ? `Plan: <strong>${escapeHTML(lot.plan)}</strong>` : ""}</p>
 
         <div class="detail-grid">
-          <div class="detail-item"><strong>Lot / Label</strong><span>${lot.id}</span></div>
-          <div class="detail-item"><strong>Price</strong><span>${lot.price}</span></div>
-          <div class="detail-item"><strong>Facing</strong><span>${lot.facing}</span></div>
-          <div class="detail-item"><strong>Width</strong><span>${lot.width}</span></div>
-          <div class="detail-item"><strong>Depth</strong><span>${lot.depth}</span></div>
-          <div class="detail-item"><strong>Lot Size</strong><span>${lot.sqft} sq. ft.</span></div>
+          <div class="detail-item"><strong>Lot / Label</strong><span>${escapeHTML(lot.id)}</span></div>
+          <div class="detail-item"><strong>${lot.priceLabel||"Price"}</strong><span>${escapeHTML(lot.price)}</span></div>
+          <div class="detail-item"><strong>Facing</strong><span>${escapeHTML(lot.facing)}</span></div>
+          <div class="detail-item"><strong>Width</strong><span>${escapeHTML(lot.width)}</span></div>
+          <div class="detail-item"><strong>Depth</strong><span>${escapeHTML(lot.depth)}</span></div>
+          <div class="detail-item"><strong>Lot Size</strong><span>${escapeHTML(lot.sqft)} sq. ft.</span></div>
         </div>
 
-        <div class="notes-box">${lot.notes}</div>
+        <div class="notes-box">${escapeHTML(lot.notes)}</div>
 
         ${inventoryPreview}
+        ${lot.slug && lot.status!=="sold" && lot.status!=="unavailable" ? `<p><a class="btn btn-primary" href="/home.html?slug=${encodeURIComponent(lot.slug)}">View Home Details</a></p>` : ""}
       `;
     }
 
@@ -862,7 +870,52 @@
       }
     }
 
-    renderMarkers();
+    async function refreshInventoryMap(){
+      if(refreshing)return; refreshing=true;
+      const notice=document.getElementById('mapSyncStatus');
+      try{
+        if(!db){
+          const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2.49.4');
+          db=createClient('https://yyrynwzgtdopoqfognns.supabase.co','sb_publishable_3oyKdqHlHa_x65KULEZBPQ_w_DHMvXA',{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+        }
+        const {data,error}=await db.from('inventory_map_public').select('map_lot_id,slug,floor_plan,current_price,lifecycle_status,map_notes');
+        if(error)throw error;
+        const linked=new Map((data||[]).map(h=>[h.map_lot_id,h]));
+        lots=baseLots.map(base=>{
+          const mapKey=normalizeAddress(base.address), h=linked.get(mapKey);
+          const lot={...base,mapKey,priceLabel:base.status==='available'||base.status==='preplanned'?'Lot Premium':'Price'};
+          if(!h){
+            if(base.status==='inventory') {lot.price='Confirm Current Price';lot.notes='Contact Angela to verify current price and availability.';}
+            return lot;
+          }
+          const stage=h.lifecycle_status;
+          lot.status=({preplanned:'preplanned',under_construction:'inventory',move_in_ready:'inventory',sold:'sold'})[stage]||base.status;
+          lot.lifecycleLabel=({preplanned:'Pre-Planned Inventory',under_construction:'Under Construction',move_in_ready:'Move-In Ready',sold:'Sold'})[stage];
+          lot.priceLabel='Home Price';
+          lot.price=stage==='sold'?'Unavailable':Number(h.current_price)>0?Number(h.current_price).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}):'Price Upon Request';
+          lot.plan=h.floor_plan||base.plan;
+          lot.notes=stage==='sold'?'No Longer Available':h.map_notes||({preplanned:'Pre-Planned Inventory',under_construction:'Under Construction',move_in_ready:'Move-In Ready'})[stage]||'Contact Angela for availability.';
+          lot.slug=h.slug;
+          return lot;
+        });
+        notice.textContent='Linked inventory prices and availability update automatically. Unlinked homesites should be verified.';
+      }catch(err){
+        console.error('Map inventory sync:',err);
+        lots=baseLots.map(base=>({...base,mapKey:normalizeAddress(base.address),...(base.status!=='sold'?{status:'unavailable',price:'Verify Availability',notes:'Live inventory information is temporarily unavailable. Contact Angela to verify.'}:{})}));
+        notice.textContent='Live inventory information is temporarily unavailable. Please verify pricing and availability with Angela.';
+      }finally{
+        const previous=selectedKey;
+        renderMarkers(); applyFilters();
+        const idx=lots.findIndex(l=>l.mapKey===previous);
+        const marker=idx>=0?hotspots.querySelector(`[data-uid="${idx}"]`):null;
+        if(marker&&!marker.classList.contains('hidden')){setActiveMarker(String(idx));renderDetail(lots[idx]);}
+        else if(previous && (!selectedKey || selectedKey===previous)){selectedKey=null;lotDetailCard.textContent='Select a visible homesite to view current details.';}
+        refreshing=false;
+      }
+    }
+    refreshInventoryMap();
+    setInterval(()=>{if(!document.hidden)refreshInventoryMap();},60000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshInventoryMap();});
 
     lotSearch.addEventListener("input", applyFilters);
     statusFilter.addEventListener("change", applyFilters);
