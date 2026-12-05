@@ -1,0 +1,1612 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Inventory Door Flyer Studio</title>
+
+<!-- QR CODE GENERATOR -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+
+/* ======================================
+   INVENTORY DOOR FLYER STUDIO
+====================================== */
+
+:root {
+    --gold: #b79a61;
+    --gold-light: #e8d5aa;
+    --forest: #18382c;
+    --black: #101614;
+    --ivory: #fdfbf6;
+    --muted: #666d67;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #101614;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* EDITOR HEADER */
+
+.studio-header {
+    padding: 25px 5%;
+    border-bottom: 1px solid #8a744b;
+    background: linear-gradient(
+        125deg,
+        #101614,
+        #19362b
+    );
+}
+
+.studio-header h1 {
+    margin: 8px 0;
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 30px;
+    color: var(--gold-light);
+}
+
+.studio-header p {
+    color: #c9d0cb;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.back-link {
+    color: var(--gold-light);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* STUDIO WORKSPACE */
+
+.workspace {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 30px;
+    max-width: 1450px;
+    margin: auto;
+    padding: 30px;
+    align-items: start;
+}
+
+.settings {
+    background: #19231f;
+    border: 1px solid #6b5d42;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.settings h2 {
+    margin-top: 0;
+    color: var(--gold-light);
+    font-family: Georgia, serif;
+    font-weight: normal;
+}
+
+.control {
+    margin-bottom: 20px;
+}
+
+.control label {
+    display: block;
+    color: #e4d6bb;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+select,
+input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    background: #101916;
+    color: #ffffff;
+    border: 1px solid #766747;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.toggle {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    margin-bottom: 16px;
+    font-size: 13px;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--gold);
+}
+
+button {
+    width: 100%;
+    padding: 13px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: .45;
+}
+
+.gold-button {
+    background: linear-gradient(
+        120deg,
+        #997a42,
+        #ead7ad,
+        #b69a61
+    );
+    color: #101614;
+}
+
+.secondary-button {
+    background: transparent;
+    color: var(--gold-light);
+    border: 1px solid #8b754c;
+}
+
+.status {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #e0cfae;
+    overflow-wrap: anywhere;
+    margin-top: 18px;
+}
+
+.hint {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #b7c3bc;
+}
+
+/* ======================================
+   LEGAL SIZE FLYER
+   Printable area: 7.9 x 13.4 inches
+====================================== */
+
+.preview-area {
+    min-width: 0;
+    overflow-x: auto;
+    padding: 0 0 25px;
+}
+
+.flyer {
+    width: 7.9in;
+    height: 13.4in;
+    margin: 0 auto;
+    padding: .28in .32in;
+    background: var(--ivory);
+    color: var(--black);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: .13in;
+    overflow: hidden;
+    box-shadow: 0 12px 45px #0008;
+}
+
+.flyer::before,
+.flyer::after {
+    content: "";
+    position: absolute;
+    height: 5px;
+    left: 0;
+    right: 0;
+    background: linear-gradient(
+        90deg,
+        #866633,
+        #dbc18b,
+        #f6e5bd,
+        #b29760,
+        #866633
+    );
+}
+
+.flyer::before {
+    top: 0;
+}
+
+.flyer::after {
+    bottom: 0;
+}
+
+/* BRANDING */
+
+.flyer-brand {
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.brand-name {
+    font-family: Georgia, serif;
+    font-size: 24pt;
+    letter-spacing: 3px;
+    color: var(--forest);
+}
+
+.brand-community {
+    font-size: 10pt;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: #80632f;
+    margin-top: 5px;
+}
+
+.flyer-headline {
+    text-align: center;
+    font: normal 24pt Georgia, serif;
+    color: var(--forest);
+    margin: 0;
+}
+
+/* ADDRESS */
+
+.property-address {
+    text-align: center;
+}
+
+.property-address h1 {
+    margin: 0;
+    font: normal 29pt Georgia, serif;
+    color: var(--forest);
+    overflow-wrap: anywhere;
+}
+
+.property-address p {
+    font-size: 11pt;
+    margin: 5px 0;
+}
+
+.property-specs {
+    font-size: 10pt;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* PHOTOGRAPHY */
+
+.exterior-photo {
+    width: 100%;
+    height: 2.75in;
+    flex-shrink: 0;
+    object-fit: cover;
+    border: 1px solid var(--gold);
+    display: block;
+}
+
+.interior-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .1in;
+    flex-shrink: 0;
+}
+
+.interior-gallery.single {
+    grid-template-columns: 1fr;
+}
+
+.interior-photo {
+    width: 100%;
+    height: 1.55in;
+    object-fit: cover;
+    border: 1px solid var(--gold);
+    display: block;
+}
+
+/* METALLIC GOLD DIVIDER */
+
+.gold-divider {
+    height: 2px;
+    flex-shrink: 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #aa8a51,
+        #dfc797,
+        #aa8a51,
+        transparent
+    );
+}
+
+/* QR CODE SECTION */
+
+.scan-section {
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.scan-section h2 {
+    font: normal 21pt Georgia, serif;
+    color: var(--forest);
+    margin: 0 0 9px;
+}
+
+.qr-frame {
+    width: 3in;
+    height: 3in;
+    margin: auto;
+    background: #ffffff;
+    padding: .22in;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #bca675;
+}
+
+#qrCode {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#qrCode img,
+#qrCode canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain;
+}
+
+.scan-instruction {
+    font-size: 12pt;
+    font-weight: bold;
+    color: var(--forest);
+    margin: 10px 0 4px;
+}
+
+.scan-details {
+    font-size: 9pt;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* CONTACT SECTION */
+
+.contact-section {
+    text-align: center;
+    margin-top: auto;
+    padding: .15in .08in;
+    border-top: 1px solid #b79a61;
+}
+
+.contact-section h2 {
+    font: normal 19pt Georgia, serif;
+    color: var(--forest);
+    margin: 0 0 6px;
+}
+
+.contact-name {
+    font-family: Georgia, serif;
+    font-size: 15pt;
+    margin: 5px 0;
+}
+
+.contact-title {
+    font-size: 9pt;
+    color: var(--muted);
+}
+
+.contact-phone {
+    font-size: 23pt;
+    font-weight: bold;
+    color: var(--forest);
+    text-decoration: none;
+    display: block;
+    margin: 6px 0;
+}
+
+.contact-email {
+    font-size: 10pt;
+    color: inherit;
+    text-decoration: none;
+}
+
+.model-address {
+    font-size: 9pt;
+    line-height: 1.5;
+    margin: 9px 0 0;
+}
+
+/* LUXURY DARK DESIGN */
+
+.flyer.dark {
+    background:
+        radial-gradient(
+            ellipse at top right,
+            #2b4034,
+            transparent 55%
+        ),
+        linear-gradient(
+            150deg,
+            #101614,
+            #080d0b
+        );
+    color: #f7f3e9;
+}
+
+.flyer.dark .brand-name,
+.flyer.dark .brand-community,
+.flyer.dark .flyer-headline,
+.flyer.dark .property-address h1,
+.flyer.dark .scan-section h2,
+.flyer.dark .scan-instruction,
+.flyer.dark .contact-section h2,
+.flyer.dark .contact-phone {
+    color: #e4c78d;
+}
+
+.flyer.dark .property-specs,
+.flyer.dark .contact-title {
+    color: #d2d8d3;
+}
+
+/* HIDDEN ELEMENTS */
+
+[hidden] {
+    display: none !important;
+}
+
+/* MOBILE ADMIN VIEW */
+
+@media screen and (max-width: 1000px) {
+    .workspace {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+}
+
+/* ======================================
+   PRINT SETTINGS
+====================================== */
+
+@page {
+    size: legal portrait;
+    margin: .3in;
+}
+
+@media print {
+
+    html,
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: auto !important;
+        height: auto !important;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    body:not(.print-ready) .flyer {
+        display: none !important;
+    }
+
+    .workspace,
+    .preview-area {
+        display: block !important;
+        width: auto !important;
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+    }
+
+    .flyer {
+        width: 7.9in !important;
+        height: 13.4in !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="studio-header no-print">
+
+    <a href="./inventory-admin.html"
+       class="back-link">
+        ← Return to Inventory Manager
+    </a>
+
+    <h1>Inventory Door Flyer Studio</h1>
+
+    <p>
+        Create a professionally branded, legal-size
+        flyer using your existing inventory listing.
+    </p>
+
+</header>
+
+<main class="workspace">
+
+    <!-- FLYER CUSTOMIZATION CONTROLS -->
+
+    <aside class="settings no-print">
+
+        <h2>Customize Flyer</h2>
+
+        <div class="control">
+
+            <label for="theme">
+                Flyer Design
+            </label>
+
+            <select id="theme">
+                <option value="light">
+                    Signature Ivory — Print Friendly
+                </option>
+
+                <option value="dark">
+                    Obsidian — Luxury Dark
+                </option>
+            </select>
+
+        </div>
+
+        <div class="control">
+
+            <label for="community">
+                Community / Lot Series
+            </label>
+
+            <select id="community">
+                <option value="Riceland 50′">
+                    Riceland 50'
+                </option>
+
+                <option value="Riceland 60′">
+                    Riceland 60'
+                </option>
+
+                <option value="Riceland 70′">
+                    Riceland 70'
+                </option>
+
+                <option value="Riceland 80′">
+                    Riceland 80'
+                </option>
+
+                <option value="Riceland">
+                    Riceland
+                </option>
+            </select>
+
+        </div>
+
+        <div class="control">
+
+            <label for="exteriorSelect">
+                Main Exterior Photograph
+            </label>
+
+            <select id="exteriorSelect"></select>
+
+        </div>
+
+        <div class="control">
+
+            <label for="interiorOneSelect">
+                Interior Highlight Photograph
+            </label>
+
+            <select id="interiorOneSelect"></select>
+
+        </div>
+
+        <div class="control">
+
+            <label for="interiorTwoSelect">
+                Additional Interior Photograph
+            </label>
+
+            <select id="interiorTwoSelect"></select>
+
+        </div>
+
+        <div class="control">
+
+            <label for="headlineInput">
+                Flyer Headline
+            </label>
+
+            <input type="text"
+                   id="headlineInput"
+                   maxlength="55"
+                   value="Discover This Home">
+
+        </div>
+
+        <label class="toggle">
+
+            <input type="checkbox"
+                   id="showSpecs"
+                   checked>
+
+            Show home specifications
+
+        </label>
+
+        <label class="toggle">
+
+            <input type="checkbox"
+                   id="showLotSize">
+
+            Show homesite square footage
+
+        </label>
+
+        <label class="toggle">
+
+            <input type="checkbox"
+                   id="showModelAddress"
+                   checked>
+
+            Show model home park address
+
+        </label>
+
+        <button id="printButton"
+                class="gold-button"
+                disabled>
+
+            Print Flyer / Save PDF
+
+        </button>
+
+        <button id="publicPageButton"
+                class="secondary-button"
+                disabled>
+
+            Open Property Website
+
+        </button>
+
+        <button id="resetButton"
+                class="secondary-button"
+                disabled>
+
+            Reset Flyer Design
+
+        </button>
+
+        <div id="statusMessage"
+             class="status"
+             role="status"
+             aria-live="polite">
+
+            Loading property information...
+
+        </div>
+
+        <p class="hint">
+            Changes made here only affect this flyer
+            preview. They do not modify your published
+            inventory listing.
+        </p>
+
+    </aside>
+
+    <!-- PRINTABLE FLYER -->
+
+    <section class="preview-area">
+
+        <article id="flyer"
+                 class="flyer"
+                 hidden>
+
+            <div class="flyer-brand">
+
+                <div class="brand-name">
+                    PERRY HOMES
+                </div>
+
+                <div id="flyerCommunity"
+                     class="brand-community">
+                    RICELAND
+                </div>
+
+            </div>
+
+            <h2 id="flyerHeadline"
+                class="flyer-headline">
+                Discover This Home
+            </h2>
+
+            <img id="exteriorPhoto"
+                 class="exterior-photo"
+                 alt="Exterior of inventory home"
+                 hidden>
+
+            <div class="property-address">
+
+                <h1 id="flyerAddress"></h1>
+
+                <p id="flyerCity"></p>
+
+                <div id="flyerSpecs"
+                     class="property-specs"></div>
+
+                <div id="flyerLotSize"
+                     class="property-specs"
+                     hidden></div>
+
+            </div>
+
+            <div class="gold-divider"></div>
+
+            <!-- CENTER QR CODE -->
+
+            <div class="scan-section">
+
+                <h2>Your Next Home Awaits.</h2>
+
+                <div class="qr-frame">
+
+                    <div id="qrCode"></div>
+
+                </div>
+
+                <p class="scan-instruction">
+                    Scan to Explore This Home
+                </p>
+
+                <p class="scan-details">
+                    Pricing • Photos • Floor Plan • Unique Upgrades
+                </p>
+
+            </div>
+
+            <!-- INTERIOR PHOTOGRAPHY -->
+
+            <div id="interiorGallery"
+                 class="interior-gallery"
+                 hidden>
+
+                <img id="interiorPhotoOne"
+                     class="interior-photo"
+                     alt="Interior highlight"
+                     hidden>
+
+                <img id="interiorPhotoTwo"
+                     class="interior-photo"
+                     alt="Additional interior highlight"
+                     hidden>
+
+            </div>
+
+            <!-- CONTACT INFORMATION -->
+
+            <div class="contact-section">
+
+                <h2>Want to See Inside?</h2>
+
+                <div class="scan-details">
+                    Scan to request a private tour,
+                    or call or text me directly.
+                </div>
+
+                <div class="contact-name">
+                    Angela Speights
+                </div>
+
+                <div class="contact-title">
+                    New Home Sales Professional
+                </div>
+
+                <a class="contact-phone"
+                   href="tel:+13468674865">
+                    346-867-4865
+                </a>
+
+                <a class="contact-email"
+                   href="mailto:Angela.Speights@PerryHomes.com">
+                    Angela.Speights@PerryHomes.com
+                </a>
+
+                <p id="modelAddress"
+                   class="model-address">
+
+                    12002 Grassy Bend Drive<br>
+
+                    Mont Belvieu, Texas 77523<br>
+
+                    (At the Model Home Park)
+
+                </p>
+
+            </div>
+
+        </article>
+
+    </section>
+
+</main>
+
+<script type="module">
+
+import { createClient }
+from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+
+// ======================================
+// EXISTING SUPABASE CONNECTION
+// ======================================
+
+const SUPABASE_URL =
+    'https://yyrynwzgtdopoqfognns.supabase.co';
+
+const SUPABASE_PUBLIC_KEY =
+    'sb_publishable_3oyKdqHlHa_x65KULEZBPQ_w_DHMvXA';
+
+const supabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLIC_KEY
+);
+
+const $ = id => document.getElementById(id);
+
+const params = new URLSearchParams(
+    window.location.search
+);
+
+const listingId = params.get('id');
+
+const slug = params.get('slug');
+
+let property = null;
+let photos = [];
+let publicPageUrl = '';
+let qrReady = false;
+let defaultCommunity = 'Riceland';
+
+function status(message) {
+    $('statusMessage').textContent = message;
+}
+
+function formatNumber(value) {
+
+    return Number(value).toLocaleString('en-US');
+
+}
+
+// ======================================
+// ADMIN ACCESS VALIDATION
+// ======================================
+
+async function verifyAdmin() {
+
+    const {
+        data: { user },
+        error
+    } = await supabase.auth.getUser();
+
+    if (error || !user) {
+
+        throw new Error(
+            'Please sign in to Inventory Manager first.'
+        );
+
+    }
+
+    const {
+        data: admin,
+        error: adminError
+    } = await supabase
+        .from('inventory_admins')
+        .select('user_id')
+        .eq('user_id', user.id)
+        .maybeSingle();
+
+    if (adminError || !admin) {
+
+        throw new Error(
+            'You do not have permission to use this studio.'
+        );
+
+    }
+
+}
+
+// ======================================
+// PHOTO VALIDATION
+// ======================================
+
+function safePhotoUrl(value) {
+
+    if (typeof value !== 'string') {
+        return null;
+    }
+
+    try {
+
+        const url = new URL(
+            value,
+            window.location.origin
+        );
+
+        if (
+            url.protocol !== 'https:' &&
+            url.origin !== window.location.origin
+        ) {
+            return null;
+        }
+
+        if (!['https:', 'http:'].includes(url.protocol)) {
+            return null;
+        }
+
+        return url.href;
+
+    } catch {
+
+        return null;
+
+    }
+
+}
+
+function normalizePhotos(rawPhotos) {
+
+    if (!Array.isArray(rawPhotos)) {
+
+        return [];
+
+    }
+
+    return rawPhotos.map(photo => {
+
+        const rawUrl =
+            typeof photo === 'string'
+                ? photo
+                : photo?.url;
+
+        return {
+
+            url: safePhotoUrl(rawUrl),
+
+            label:
+                photo?.caption ||
+                photo?.alt ||
+                photo?.title ||
+                ''
+
+        };
+
+    }).filter(photo => photo.url);
+
+}
+
+// ======================================
+// LOAD INVENTORY PROPERTY
+// ======================================
+
+async function loadProperty() {
+
+    try {
+
+        await verifyAdmin();
+
+        if (!listingId && !slug) {
+
+            throw new Error(
+                'No inventory home was selected. ' +
+                'Open this studio from the inventory editor.'
+            );
+
+        }
+
+        let query = supabase
+            .from('inventory_listings')
+            .select(`
+                id,
+                slug,
+                title,
+                address,
+                city,
+                state,
+                zip,
+                community,
+                floor_plan,
+                square_feet,
+                lot_square_feet,
+                bedrooms,
+                bathrooms,
+                garage_spaces,
+                story_count,
+                photos,
+                status
+            `)
+            .eq('status', 'published');
+
+        query = listingId
+            ? query.eq('id', listingId)
+            : query.eq('slug', slug);
+
+        const { data, error } =
+            await query.maybeSingle();
+
+        if (error) {
+
+            throw new Error(error.message);
+
+        }
+
+        if (!data) {
+
+            throw new Error(
+                'This home must be saved and published ' +
+                'before creating a door flyer.'
+            );
+
+        }
+
+        property = data;
+
+        photos = normalizePhotos(data.photos);
+
+        publicPageUrl = new URL(
+            '/home.html',
+            window.location.origin
+        );
+
+        publicPageUrl.searchParams.set(
+            'slug',
+            property.slug
+        );
+
+        publicPageUrl = publicPageUrl.href;
+
+        populateProperty();
+
+        populatePhotoSelectors();
+
+        generateQRCode();
+
+        resetDesign();
+
+        $('flyer').hidden = false;
+
+        $('publicPageButton').disabled = false;
+
+        $('resetButton').disabled = false;
+
+        document.title =
+            property.address + ' - Inventory Door Flyer';
+
+        status(
+            'Property loaded. Select your exterior ' +
+            'and interior photographs before printing.'
+        );
+
+    } catch (error) {
+
+        status(error.message);
+
+        $('printButton').disabled = true;
+
+        $('flyer').hidden = true;
+
+    }
+
+}
+
+// ======================================
+// POPULATE PROPERTY INFORMATION
+// ======================================
+
+function populateProperty() {
+
+    $('flyerAddress').textContent =
+        property.address || property.title;
+
+    $('flyerCity').textContent = [
+
+        property.city,
+
+        [
+            property.state,
+            property.zip
+        ].filter(Boolean).join(' ')
+
+    ].filter(Boolean).join(', ');
+
+    const community =
+        String(property.community || 'Riceland');
+
+    const series =
+        community.match(/\b(50|60|70|80)\b/);
+
+    defaultCommunity = series
+        ? `Riceland ${series[1]}′`
+        : 'Riceland';
+
+    $('community').value = defaultCommunity;
+
+    const specifications = [];
+
+    if (Number(property.square_feet) > 0) {
+
+        specifications.push(
+            formatNumber(property.square_feet) +
+            ' Sq. Ft.'
+        );
+
+    }
+
+    if (Number(property.bedrooms) > 0) {
+
+        specifications.push(
+            property.bedrooms + ' Beds'
+        );
+
+    }
+
+    if (Number(property.bathrooms) > 0) {
+
+        specifications.push(
+            property.bathrooms + ' Baths'
+        );
+
+    }
+
+    if (Number(property.garage_spaces) > 0) {
+
+        specifications.push(
+            property.garage_spaces + '-Car Garage'
+        );
+
+    }
+
+    $('flyerSpecs').textContent =
+        specifications.join('  •  ');
+
+    $('flyerLotSize').textContent =
+        Number(property.lot_square_feet) > 0
+
+        ? formatNumber(property.lot_square_feet) +
+          ' Sq. Ft. Homesite'
+
+        : '';
+
+}
+
+// ======================================
+// PHOTO SELECTION
+// ======================================
+
+function populatePhotoSelectors() {
+
+    [
+        'exteriorSelect',
+        'interiorOneSelect',
+        'interiorTwoSelect'
+    ].forEach(id => {
+
+        const select = $(id);
+
+        select.replaceChildren();
+
+        select.add(
+            new Option('No photograph', '')
+        );
+
+        photos.forEach((photo, index) => {
+
+            const label = photo.label
+                ? photo.label
+                : 'Gallery photograph ' + (index + 1);
+
+            select.add(
+                new Option(label, String(index))
+            );
+
+        });
+
+    });
+
+}
+
+function assignPhoto(imageId, selectedValue) {
+
+    const image = $(imageId);
+
+    if (selectedValue === '') {
+
+        image.hidden = true;
+
+        image.removeAttribute('src');
+
+        return;
+
+    }
+
+    const photo = photos[Number(selectedValue)];
+
+    if (!photo) {
+
+        image.hidden = true;
+
+        image.removeAttribute('src');
+
+        return;
+
+    }
+
+    image.src = photo.url;
+
+    image.hidden = false;
+
+}
+
+function updatePhotos() {
+
+    assignPhoto(
+        'exteriorPhoto',
+        $('exteriorSelect').value
+    );
+
+    assignPhoto(
+        'interiorPhotoOne',
+        $('interiorOneSelect').value
+    );
+
+    assignPhoto(
+        'interiorPhotoTwo',
+        $('interiorTwoSelect').value
+    );
+
+    const interiorCount = [
+
+        !$('interiorPhotoOne').hidden,
+
+        !$('interiorPhotoTwo').hidden
+
+    ].filter(Boolean).length;
+
+    $('interiorGallery').hidden =
+        interiorCount === 0;
+
+    $('interiorGallery').classList.toggle(
+        'single',
+        interiorCount === 1
+    );
+
+}
+
+// ======================================
+// QR CODE
+// ======================================
+
+function generateQRCode() {
+
+    if (typeof window.QRCode !== 'function') {
+
+        throw new Error(
+            'The QR code library could not load. ' +
+            'Refresh the page and try again.'
+        );
+
+    }
+
+    $('qrCode').replaceChildren();
+
+    new window.QRCode($('qrCode'), {
+
+        text: publicPageUrl,
+
+        width: 500,
+
+        height: 500,
+
+        colorDark: '#000000',
+
+        colorLight: '#ffffff',
+
+        correctLevel: window.QRCode.CorrectLevel.M
+
+    });
+
+    qrReady = true;
+
+}
+
+// ======================================
+// LIVE DESIGN CONTROLS
+// ======================================
+
+function updateDesign() {
+
+    if (!property) return;
+
+    $('flyer').classList.toggle(
+        'dark',
+        $('theme').value === 'dark'
+    );
+
+    $('flyerCommunity').textContent =
+        $('community').value;
+
+    $('flyerHeadline').textContent =
+        $('headlineInput').value.trim() ||
+        'Discover This Home';
+
+    $('flyerSpecs').hidden =
+        !$('showSpecs').checked ||
+        !$('flyerSpecs').textContent;
+
+    $('flyerLotSize').hidden =
+        !$('showLotSize').checked ||
+        !$('flyerLotSize').textContent;
+
+    $('modelAddress').hidden =
+        !$('showModelAddress').checked;
+
+    updatePhotos();
+
+    $('printButton').disabled = !qrReady;
+
+}
+
+function resetDesign() {
+
+    $('theme').value = 'light';
+
+    $('community').value = defaultCommunity;
+
+    $('headlineInput').value =
+        'Discover This Home';
+
+    $('showSpecs').checked = true;
+
+    $('showLotSize').checked = false;
+
+    $('showModelAddress').checked = true;
+
+    // The first gallery image is the initial
+    // exterior selection. Interior photographs
+    // are intentionally selected manually.
+
+    $('exteriorSelect').value =
+        photos.length ? '0' : '';
+
+    $('interiorOneSelect').value = '';
+
+    $('interiorTwoSelect').value = '';
+
+    updateDesign();
+
+}
+
+[
+    'theme',
+    'community',
+    'exteriorSelect',
+    'interiorOneSelect',
+    'interiorTwoSelect',
+    'showSpecs',
+    'showLotSize',
+    'showModelAddress'
+].forEach(id => {
+
+    $(id).addEventListener(
+        'change',
+        updateDesign
+    );
+
+});
+
+$('headlineInput').addEventListener(
+    'input',
+    updateDesign
+);
+
+$('resetButton').addEventListener(
+    'click',
+    resetDesign
+);
+
+// ======================================
+// PRINT VALIDATION
+// ======================================
+
+async function waitForImages() {
+
+    const visibleImages = [
+
+        $('exteriorPhoto'),
+
+        $('interiorPhotoOne'),
+
+        $('interiorPhotoTwo')
+
+    ].filter(image => !image.hidden);
+
+    for (const image of visibleImages) {
+
+        try {
+
+            await Promise.race([
+
+                image.decode(),
+
+                new Promise((_, reject) => {
+
+                    setTimeout(
+                        () => reject(
+                            new Error('Image timed out')
+                        ),
+                        10000
+                    );
+
+                })
+
+            ]);
+
+        } catch {
+
+            throw new Error(
+                'A selected photograph could not load. ' +
+                'Choose a different photograph before printing.'
+            );
+
+        }
+
+    }
+
+}
+
+$('printButton').addEventListener(
+    'click',
+    async () => {
+
+        try {
+
+            if (!qrReady || !property) {
+
+                throw new Error(
+                    'The property and QR code are not ready.'
+                );
+
+            }
+
+            const selections = [
+
+                $('exteriorSelect').value,
+
+                $('interiorOneSelect').value,
+
+                $('interiorTwoSelect').value
+
+            ].filter(value => value !== '');
+
+            if (
+                new Set(selections).size !==
+                selections.length
+            ) {
+
+                throw new Error(
+                    'Please select different photographs ' +
+                    'for each image position.'
+                );
+
+            }
+
+            if (!$('exteriorSelect').value &&
+                $('exteriorSelect').value !== '0') {
+
+                throw new Error(
+                    'Please select an exterior photograph.'
+                );
+
+            }
+
+            if ($('community').value === 'Riceland') {
+
+                throw new Error(
+                    'Please select the correct Riceland lot series.'
+                );
+
+            }
+
+            status('Preparing your flyer...');
+
+            await waitForImages();
+
+            await document.fonts.ready;
+
+            if (
+                $('flyer').scrollHeight >
+                $('flyer').clientHeight + 2
+            ) {
+
+                throw new Error(
+                    'The flyer exceeds the legal-size page. ' +
+                    'Shorten the headline or remove an ' +
+                    'optional photograph or information line.'
+                );
+
+            }
+
+            document.body.classList.add(
+                'print-ready'
+            );
+
+            window.print();
+
+        } catch (error) {
+
+            status(error.message);
+
+        }
+
+    }
+);
+
+window.addEventListener('afterprint', () => {
+
+    document.body.classList.remove(
+        'print-ready'
+    );
+
+    status(
+        'Flyer preview ready. You can customize ' +
+        'and print again at any time.'
+    );
+
+});
+
+$('publicPageButton').addEventListener(
+    'click',
+    () => {
+
+        if (publicPageUrl) {
+
+            window.open(
+                publicPageUrl,
+                '_blank',
+                'noopener,noreferrer'
+            );
+
+        }
+
+    }
+);
+
+loadProperty();
+
+</script>
+
+</body>
+</html>
