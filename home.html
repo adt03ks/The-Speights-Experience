@@ -1,4 +1,13 @@
 
+
+
+
+
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -316,12 +325,32 @@ footer a { color:var(--gold); }
   .price { font-size:35px; }
   .nav { flex-wrap:wrap; }
 }
+/* Property-specific upgrade document */
+.unique-upgrades-panel {
+  position:relative;
+  overflow:hidden;
+  border:1px solid #b99a60;
+  background:linear-gradient(125deg,#081b30,#173753 65%,#203c48);
+  color:#f5f2eb;
+  box-shadow:0 12px 30px rgba(8,27,48,.12);
+}
+.unique-upgrades-panel .eyebrow {color:#e9ce96;}
+.unique-upgrades-panel h2 {color:#fff;margin:8px 0 12px;}
+.unique-upgrades-panel p {color:#dce5ed;margin:0 0 16px;}
+.unique-upgrades-panel .upgrades-link {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:15px 18px;border-radius:7px;
+  background:linear-gradient(115deg,#bb9455,#f2dfb7 40%,#d0ad70 75%,#e9d4a8);
+  color:#081b30;font-size:14px;font-weight:900;line-height:1.4;
+  border:1px solid #f0d8ab;transition:transform .2s ease;
+}
+.unique-upgrades-panel .upgrades-link:hover {transform:translateY(-2px);}
+.unique-upgrades-panel .upgrades-link:focus-visible {outline:2px solid #fff;outline-offset:4px;}
+.unique-upgrades-panel .upgrades-note {font-size:12px;color:#dce5ed;display:block;margin-top:10px;}
+@media(prefers-reduced-motion:reduce){.unique-upgrades-panel .upgrades-link{transition:none;}.unique-upgrades-panel .upgrades-link:hover{transform:none;}}
+
 </style>
-<link
-    rel="stylesheet"
-    href="/css/preferred-lender.css"
->
-  <link rel="stylesheet" href="/assets/css/global.css">
+<link rel="stylesheet" href="/assets/css/global.css">
 </head>
 
 <body>
@@ -398,6 +427,17 @@ footer a { color:var(--gold); }
 
         </section>
 
+        <!-- Property-specific upgrade document; hidden until a valid link is provided -->
+        <section id="uniqueUpgradesPanel" class="panel unique-upgrades-panel hidden" aria-labelledby="uniqueUpgradesTitle">
+          <div class="eyebrow">Thoughtfully selected details</div>
+          <h2 id="uniqueUpgradesTitle">Unique Upgrades in This Home</h2>
+          <p>Discover the distinctive design selections, added features and enhancements that make this home truly special. Explore a detailed, buyer-friendly breakdown of this home's upgrades.</p>
+          <a id="uniqueUpgradesLink" class="upgrades-link" target="_blank" rel="noopener noreferrer">
+            <span>VIEW UNIQUE UPGRADES</span><span aria-hidden="true">↗</span>
+          </a>
+          <span class="upgrades-note">Opens the property-specific upgrade document in a new tab.</span>
+        </section>
+
         <section id="incentivesPanel" class="panel hidden">
 
           <h2>Explore Incentive Opportunities</h2>
@@ -460,6 +500,9 @@ footer a { color:var(--gold); }
       </aside>
 
     </div>
+
+    <!-- Shared preferred lender section: published property pages only -->
+    <div id="preferred-lender-container"></div>
 
   </div>
 
@@ -693,7 +736,31 @@ function addIncentive(label,path) {
   $('incentiveLinks').appendChild(link);
 }
 
+// Show the optional upgrade document only for a valid public web URL.
+function renderUniqueUpgrades(value) {
+  const panel = $('uniqueUpgradesPanel');
+  const link = $('uniqueUpgradesLink');
+  panel.classList.add('hidden');
+  link.removeAttribute('href');
+  if (typeof value !== 'string' || !value.trim()) return;
+  const raw = value.trim();
+  try {
+    // Allow HTTPS URLs or site-root-relative paths, never executable schemes.
+    if (!/^https:\/\//i.test(raw) && !/^\/(?![\/\\])/.test(raw)) return;
+    const url = new URL(raw, location.origin);
+    if (url.username || url.password) return;
+    if (url.protocol !== 'https:' && !(url.protocol === 'http:' && url.origin === location.origin)) return;
+    if (raw.startsWith('/') && url.origin !== location.origin) return;
+    link.href = url.href;
+    panel.classList.remove('hidden');
+  } catch (error) {
+    console.warn('Invalid upgrade document URL');
+  }
+}
+
 function render(home) {
+
+  renderUniqueUpgrades(home.unique_upgrades_url);
 
   document.title=
     (home.title||home.address)+
@@ -907,3 +974,7 @@ loadPreferredLender();
   
 </body>
 </html>
+
+
+
+
