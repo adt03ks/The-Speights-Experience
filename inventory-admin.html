@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -508,9 +510,14 @@ hr {
         </div>
 
         <div>
-          <label for="bathrooms">Bathrooms</label>
-          <input id="bathrooms"
-                 type="number" min="0" step="0.5">
+          <label for="bathrooms">Full Bath(s)</label>
+          <input id="bathrooms" type="number" min="0" step="1">
+          <p id="bathLegacyHint" class="hint" role="status"></p>
+        </div>
+        <div>
+          <label for="half_bathrooms">Half Bath(s)</label>
+          <input id="half_bathrooms" type="number" min="0" step="1">
+          <div class="hint">Enter 0 if there are no half baths.</div>
         </div>
 
         <div>
@@ -964,6 +971,7 @@ const numberFields = [
     'current_price',
     'bedrooms',
     'bathrooms',
+    'half_bathrooms',
     'square_feet',
     'lot_square_feet',
     'story_count',
@@ -1248,6 +1256,16 @@ function openEditor(listing=null) {
 
     $(field).value=listing?.[field] ??
       (field==='sort_order' ? 100 : '');
+  }
+
+  const legacyBaths = listing?.bathrooms;
+  $('bathLegacyHint').textContent = '';
+  if (!listing) {
+    $('half_bathrooms').value = '';
+  } else if (listing.half_bathrooms == null && legacyBaths != null) {
+    $('bathLegacyHint').textContent = 'Previous bathroom value: '+legacyBaths+'. Confirm the actual full and half bath counts before saving.';
+    if (!Number.isInteger(Number(legacyBaths))) $('bathrooms').value = '';
+    $('half_bathrooms').value = '';
   }
 
   for (const field of checkboxFields) {
@@ -1607,6 +1625,16 @@ async function saveListing(desiredStatus=null) {
     return;
   }
   const payload=buildPayload();
+  const full=payload.bathrooms, half=payload.half_bathrooms;
+  if ((full===null)!==(half===null) ||
+      [full,half].some(n=>n!==null && (!Number.isInteger(n)||n<0))) {
+    message('Enter both full and half bath counts as whole numbers. Use 0 when none.',true);return;
+  }
+  const previous=currentListings.find(l=>l.id===currentId);
+  if(previous?.bathrooms!=null && previous.half_bathrooms==null && full===null){
+    message('Confirm the actual full and half bath counts for this existing listing before saving.',true);return;
+  }
+
   if(payload.lot_series===70 && payload.map_lot_id){
     const key=payload.address.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
     if(key!==payload.map_lot_id || !mapHomesites.some(l=>l.key===key)){
@@ -1954,3 +1982,4 @@ if(
 <script defer src="/assets/upload-manager.js"></script>
 </body>
 </html>
+
