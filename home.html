@@ -316,6 +316,9 @@ footer a { color:var(--gold); }
   .nav { flex-wrap:wrap; }
 }
 /* Property-specific upgrade document */
+.primary-image{position:relative;overflow:hidden;}
+.sold-property-banner{position:absolute;z-index:8;left:-15%;width:130%;top:50%;transform:translateY(-50%) rotate(-12deg);background:#b4232c;color:white;text-align:center;font-size:clamp(28px,5vw,60px);font-weight:900;letter-spacing:.18em;padding:12px;pointer-events:none;}
+.property-sold-note{color:#a51d28;font-weight:800;}
 .unique-upgrades-panel {
   position:relative;
   overflow:hidden;
@@ -778,10 +781,10 @@ function renderUniqueUpgrades(value) {
 
 async function loadAvailableHomes() {
   const {data,error}=await db.from('inventory_listings')
-    .select('slug,title,address,current_price,photos')
+    .select('slug,title,address,current_price,photos,lifecycle_status')
     .eq('status','published').order('sort_order',{ascending:true});
   if(error){console.error('Inventory carousel:',error);return;}
-  const homes=(data||[]).filter(h=>h.slug && h.slug!==slug);
+  const homes=(data||[]).filter(h=>h.slug && h.slug!==slug && h.lifecycle_status!=='sold');
   if(!homes.length)return;
   const track=$('inventoryTrack');
   const group=document.createElement('div');group.className='inventory-carousel-group';
@@ -795,7 +798,7 @@ async function loadAvailableHomes() {
     }else{frame.textContent='Property photos coming soon';}
     card.append(frame);const info=document.createElement('div');info.className='inventory-carousel-info';
     appendText(info,'strong',home.title||home.address||'Available home');
-    appendText(info,'span',home.current_price==null?'Contact for pricing':money(home.current_price));
+    appendText(info,'span',Number(home.current_price)>0?money(home.current_price):'Contact for pricing');
     appendText(info,'small','Explore this home →');card.append(info);group.append(card);
   }
   track.replaceChildren(group);$('availableHomes').classList.remove('hidden');
@@ -820,6 +823,7 @@ async function loadAvailableHomes() {
 }
 
 function render(home) {
+  const isSold=home.lifecycle_status==='sold';
 
   renderUniqueUpgrades(home.unique_upgrades_url);
   loadAvailableHomes();
@@ -845,10 +849,10 @@ function render(home) {
   $('description').textContent=
     home.description||'Contact Angela Speights for property details.';
 
-  $('price').textContent=money(home.current_price);
+  $('price').textContent=isSold?'No Longer Available':Number(home.current_price)>0?money(home.current_price):'Price Upon Request';
 
   if(
-    home.original_price!=null &&
+    !isSold && Number(home.current_price)>0 && home.original_price!=null &&
     Number(home.original_price)>Number(home.current_price)
   ) {
 
@@ -882,8 +886,9 @@ addSpec('Lot Type',home.lot_type);
 
 addSpec(
   'Move-In Availability',
-  home.move_in_availability
+  isSold?'No Longer Available':home.move_in_availability
 );
+addSpec('Property Status',({preplanned:'Pre-Planned Inventory',under_construction:'Under Construction',move_in_ready:'Move-In Ready',sold:'Sold'})[home.lifecycle_status]);
 
 addSpec('Floor Plan',home.floor_plan);
 
@@ -956,6 +961,21 @@ addSpec('Floor Plan',home.floor_plan);
     fullAddress
   );
 
+  if(isSold){
+    appendText($('heroImage'),'div','SOLD','sold-property-banner');
+    $('price').classList.add('property-sold-note');
+    $('offerLink').classList.add('hidden'); $('offerLink').removeAttribute('href');
+    $('incentivesPanel').classList.add('hidden');
+    $('preferred-lender-container').classList.add('hidden');
+    document.querySelector('.property-tour')?.classList.add('hidden');
+    const panel=$('price').closest('.panel');
+    const paragraphs=panel.querySelectorAll('p');
+    if(paragraphs[0]) paragraphs[0].textContent='This home has sold. Explore other available inventory homes or contact Angela for assistance.';
+    if(paragraphs[1]) paragraphs[1].classList.add('hidden');
+    $('emailLink').textContent='Ask About Other Available Homes';
+    $('emailLink').href='mailto:Angela.Speights@PerryHomes.com?subject=Available%20Inventory%20Homes';
+    const link=document.createElement('a'); link.className='btn gold'; link.href='/inventory.html'; link.textContent='Explore Available Homes'; panel.append(link);
+  }
   $('loading').classList.add('hidden');
   $('property').classList.remove('hidden');
 }
