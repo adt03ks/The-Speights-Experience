@@ -1110,6 +1110,11 @@ button:disabled {
 
 
      
+/* Keep full and half bath specifications within the legal-size flyer. */
+#flyer .property-specs {
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
 </style>
 
 </head>
@@ -1763,6 +1768,7 @@ async function loadProperty() {
                 lot_square_feet,
                 bedrooms,
                 bathrooms,
+                half_bathrooms,
                 garage_spaces,
                 story_count,
                 photos,
@@ -1893,12 +1899,19 @@ function populateProperty() {
 
     }
 
-    if (Number(property.bathrooms) > 0) {
+    // Preserve legacy bathroom totals until the full/half split is confirmed.
+    const fullBaths = Number(property.bathrooms);
+    const halfBaths = Number(property.half_bathrooms);
+    const hasBathSplit = property.half_bathrooms != null;
 
-        specifications.push(
-            property.bathrooms + ' Baths'
-        );
+    if (fullBaths > 0) {
+        specifications.push(fullBaths + (hasBathSplit
+            ? (fullBaths === 1 ? ' Full Bath' : ' Full Baths')
+            : (fullBaths === 1 ? ' Bath' : ' Baths')));
+    }
 
+    if (hasBathSplit && halfBaths > 0) {
+        specifications.push(halfBaths + (halfBaths === 1 ? ' Half Bath' : ' Half Baths'));
     }
 
     if (Number(property.garage_spaces) > 0) {
