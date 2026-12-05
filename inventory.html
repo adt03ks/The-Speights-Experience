@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -606,9 +605,10 @@ function render() {
     );
   }
 
+  matches.sort((a,b)=>Number(a.lifecycle_status==='sold')-Number(b.lifecycle_status==='sold'));
+
   $('count').textContent=
-    matches.length+' Available Home'+
-    (matches.length===1?'':'s');
+    matches.filter(h=>h.lifecycle_status!=='sold').length+' available · '+matches.filter(h=>h.lifecycle_status==='sold').length+' sold';
 
   const box=$('cards');
   box.replaceChildren();
@@ -653,7 +653,7 @@ const isConstruction =
       );
     }
 
-    if(home.is_featured) {
+    if(home.is_featured && !isSold) {
       photoWrap.appendChild(
         el('span','featured','FEATURED HOME')
       );
@@ -690,66 +690,17 @@ if (isSold) {
       )
     );
 
-    if(
-      home.original_price!=null &&
-      Number(home.original_price)>Number(home.current_price)
-    ) {
-     content.appendChild(
-
-    el(
-        'div',
-        'price',
-
-        isSold
-            ? 'No Longer Available'
-            : Number(home.current_price) > 0
-                ? money(home.current_price)
-                : 'Price Upon Request'
-    )
-
-);
-
-const lifecycleText = {
-
-    preplanned: 'Pre-Planned Inventory',
-
-    under_construction: 'Under Construction',
-
-    move_in_ready: 'Move-In Ready',
-
-    sold: 'No Longer Available'
-
-}[home.lifecycle_status];
-
-if (lifecycleText) {
-
-    const label = el(
-        'div',
-        'lifecycle-label',
-        lifecycleText
-    );
-
-    if (isSold) {
-        label.classList.add('sold');
+    if (!isSold && home.original_price != null && Number(home.original_price)>Number(home.current_price) && Number(home.current_price)>0) {
+      content.appendChild(el('div','original',money(home.original_price)));
     }
-
-    if (isConstruction) {
-        label.classList.add('construction');
-    }
-
-    content.appendChild(label);
-
-}
-    }
-
-    content.appendChild(
-      el('div','price',money(home.current_price))
-    );
+    content.appendChild(el('div','price',isSold?'No Longer Available':Number(home.current_price)>0?money(home.current_price):'Price Upon Request'));
+    const lifecycleText={preplanned:'Pre-Planned Inventory',under_construction:'Under Construction',move_in_ready:'Move-In Ready'}[home.lifecycle_status];
+    if(lifecycleText) content.appendChild(el('div','lifecycle-label'+(isConstruction?' construction':''),lifecycleText));
 
 // SHOW MOVE-IN AVAILABILITY ON INVENTORY CARDS
 
 if (
-  home.move_in_availability &&
+  !isSold && home.move_in_availability &&
   home.move_in_availability.trim()
 ) {
 
@@ -771,7 +722,7 @@ availability.textContent = home.move_in_availability;
 }
 
     if(
-      home.original_price!=null &&
+      !isSold && Number(home.current_price)>0 && home.original_price!=null &&
       Number(home.original_price)>Number(home.current_price)
     ) {
       content.appendChild(
@@ -819,7 +770,8 @@ availability.textContent = home.move_in_availability;
         'Inventory Inquiry - '+home.address
       );
 
-    buttons.appendChild(inquiry);
+    if(!isSold) buttons.appendChild(inquiry);
+    else view.textContent='VIEW SOLD HOME DETAILS →';
     content.appendChild(buttons);
 
     card.appendChild(content);
@@ -843,6 +795,7 @@ if (error) {
   $('count').textContent = 'Inventory connection error';
 
   $('error').classList.remove('hidden');
+  homes=[]; render(); $('count').textContent='Inventory connection error';
 
   $('error').textContent =
     'Unable to load inventory.\n\n' +
