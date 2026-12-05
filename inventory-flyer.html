@@ -527,7 +527,60 @@ button:disabled {
     }
 
 }
+/* ======================================
+   PHOTO FRAMING CONTROLS
+====================================== */
 
+.photo-adjustments {
+    border-top: 1px solid #766747;
+    border-bottom: 1px solid #766747;
+    padding: 20px 0;
+    margin: 20px 0;
+}
+
+.photo-adjustments h2 {
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.photo-adjustments input[type="range"] {
+    width: 100%;
+    accent-color: #b79a61;
+    cursor: pointer;
+}
+
+.photo-frame {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    flex-shrink: 0;
+    border: 1px solid var(--gold);
+    background: #f2efe8;
+}
+
+.exterior-frame {
+    height: 2.75in;
+}
+
+.interior-frame {
+    height: 1.55in;
+}
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    border: none;
+    object-fit: cover;
+    object-position: 50% 50%;
+    transform: scale(1);
+    transform-origin: 50% 50%;
+}
+
+.flyer.dark .photo-frame {
+    background: #101614;
+}
 </style>
 
 </head>
@@ -635,7 +688,109 @@ button:disabled {
             <select id="interiorTwoSelect"></select>
 
         </div>
+<!-- PHOTO FRAMING CONTROLS -->
 
+<div class="photo-adjustments">
+
+    <h2>Photo Framing</h2>
+
+    <div class="control">
+
+        <label for="photoTarget">
+            Photograph to Adjust
+        </label>
+
+        <select id="photoTarget">
+
+            <option value="exteriorPhoto">
+                Exterior Photograph
+            </option>
+
+            <option value="interiorPhotoOne">
+                Interior Highlight
+            </option>
+
+            <option value="interiorPhotoTwo">
+                Additional Interior
+            </option>
+
+        </select>
+
+    </div>
+
+    <div class="control">
+
+        <label for="photoFit">
+            Photo Fit
+        </label>
+
+        <select id="photoFit">
+
+            <option value="cover">
+                Fill Frame — Crop Edges
+            </option>
+
+            <option value="contain">
+                Show Entire Photograph
+            </option>
+
+        </select>
+
+    </div>
+
+    <div class="control">
+
+        <label for="photoZoom">
+            Zoom:
+            <span id="zoomValue">100%</span>
+        </label>
+
+        <input type="range"
+               id="photoZoom"
+               min="100"
+               max="180"
+               step="1"
+               value="100">
+
+    </div>
+
+    <div class="control">
+
+        <label for="photoVertical">
+            Vertical Position
+        </label>
+
+        <input type="range"
+               id="photoVertical"
+               min="0"
+               max="100"
+               value="50">
+
+    </div>
+
+    <div class="control">
+
+        <label for="photoHorizontal">
+            Horizontal Position
+        </label>
+
+        <input type="range"
+               id="photoHorizontal"
+               min="0"
+               max="100"
+               value="50">
+
+    </div>
+
+    <button type="button"
+            id="resetPhoto"
+            class="secondary-button">
+
+        Reset Photo Position
+
+    </button>
+
+</div>
         <div class="control">
 
             <label for="headlineInput">
