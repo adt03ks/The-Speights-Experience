@@ -1,17 +1,18 @@
-
 import {
   db,
   el,
   safeUrl,
   centralDate
 } from './site-content.js';
+import { withIncentiveIds, incentiveDetailUrl } from './incentive-routing.js';
 
 // =============================================
 // THE SPEIGHTS EXPERIENCE
 // PUBLIC WEBSITE CONTENT RENDERER
 // =============================================
 
-const page = document.body.dataset.contentPage;
+const detailMode = document.body.dataset.contentPage === 'incentive-detail';
+const page = detailMode ? 'incentives' : document.body.dataset.contentPage;
 
 
 // =============================================
@@ -145,7 +146,7 @@ function createImage(card, className) {
 // CREATE PUBLIC INCENTIVE CARD
 // =============================================
 
-function createIncentive(card) {
+function createIncentive(card, detail = false) {
 
   const article = el(
 
@@ -396,36 +397,30 @@ function createIncentive(card) {
   }
 
 
-  // DESTINATION BUTTON
-
-  const destination = safeUrl(
-
-    card.url
-
-  );
-
-  if (destination) {
-
-    const link = el(
-
-      'a',
-
-      card.link || 'Explore Details ↗',
-
-      'card-link'
-
-    );
-
-    link.href = destination;
-
-    link.target = '_blank';
-
-    link.rel = 'noopener noreferrer';
-
+  // Every published incentive has a generated detail page.
+  if (!detail) {
+    const link = el('a', 'Explore Details →', 'card-link');
+    link.href = incentiveDetailUrl(card.id);
     body.append(link);
-
+  } else {
+    const destination = safeUrl(card.url);
+    if (destination) {
+      const url = new URL(destination);
+      // Avoid linking back into the same shared detail template.
+      if (!(url.origin === location.origin && url.pathname === '/incentives/detail.html')) {
+        if (url.origin === location.origin && url.pathname.startsWith('/incentives/')) {
+          url.searchParams.set('return', location.pathname + location.search + location.hash);
+        }
+        const link = el('a', card.link || 'Additional Details →', 'card-link');
+        link.href = url.href;
+        if (url.origin !== location.origin) {
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+        }
+        body.append(link);
+      }
+    }
   }
-
 
   article.append(body);
 
@@ -607,9 +602,9 @@ function createEmptyState() {
 
       page === 'incentives'
 
-        ? 'Please contact Angela for the latest Perry Homes incentives, financing opportunities and available promotions.'
+        ? 'Please contact Angela Speights for the latest Perry Homes incentives, financing opportunities and available promotions.'
 
-        : 'Please contact Angela for the most current included features and specifications for Riceland 70-foot homes.'
+        : 'Please contact Angela Speights for the most current included features and specifications for Riceland 70-foot homes.'
 
     )
 
@@ -619,7 +614,7 @@ function createEmptyState() {
 
     'a',
 
-    'Contact Angela ↗',
+    'Contact Angela Speights ↗',
 
     'managed-contact-button'
 
@@ -659,6 +654,25 @@ function renderContent(content) {
   }
 
 
+  if (detailMode) {
+    const root = document.getElementById('incentive-detail');
+    const id = new URLSearchParams(location.search).get('id');
+    const card = withIncentiveIds(content.cards).find(c => c.id === id && isVisible(c));
+    if (!card) {
+      root.textContent = 'This incentive is no longer available or has not yet started.';
+      return;
+    }
+    document.title = (card.title || 'Incentive') + ' | Angela Speights';
+    root.replaceChildren(createIncentive(card, true));
+    const heading = root.querySelector('h3');
+    if (heading) {
+      const h1 = el('h1', heading.textContent);
+      heading.replaceWith(h1);
+    }
+    if (content.notice) root.append(el('p', content.notice, 'detail-notice'));
+    return;
+  }
+
   const isIncentives =
 
     page === 'incentives';
@@ -695,7 +709,7 @@ function renderContent(content) {
 
   const visibleCards =
 
-    content.cards.filter(isVisible);
+    (isIncentives ? withIncentiveIds(content.cards) : content.cards).filter(isVisible);
 
 
   for (const card of visibleCards) {
@@ -849,6 +863,7 @@ async function loadPublishedContent() {
     // PRESERVE ORIGINAL PAGE UNTIL FIRST PUBLISH
 
     if (!data || !data.content) {
+      if (detailMode) document.getElementById('incentive-detail').textContent = 'No published incentive is available.';
 
       console.info(
 
@@ -879,6 +894,8 @@ async function loadPublishedContent() {
     );
 
   } catch (error) {
+
+    if (detailMode) document.getElementById('incentive-detail').textContent = 'Unable to load this incentive. Please return and try again.';
 
     // PRESERVE ORIGINAL WEBSITE IF DATABASE FAILS
 
