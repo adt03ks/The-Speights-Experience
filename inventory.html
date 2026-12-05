@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -743,7 +744,9 @@ availability.textContent = home.move_in_availability;
         ? home.bedrooms+' Beds' : null,
 
       home.bathrooms!=null
-        ? home.bathrooms+' Baths' : null,
+        ? home.bathrooms+(home.half_bathrooms==null?' Baths':Number(home.bathrooms)===1?' Full Bath':' Full Baths') : null,
+      Number(home.half_bathrooms)>0
+        ? home.half_bathrooms+(Number(home.half_bathrooms)===1?' Half Bath':' Half Baths') : null,
 
       home.square_feet!=null
         ? Number(home.square_feet).toLocaleString()+' Sq Ft'
