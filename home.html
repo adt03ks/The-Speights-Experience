@@ -519,12 +519,6 @@ footer a { color:var(--gold); }
     </section>
   </div>
 </main>
-<dialog id="upgradeViewer" aria-labelledby="upgradeViewerTitle">
-  <div class="upgrade-viewer-bar"><button id="closeUpgradeViewer" type="button">← Back to Home Details</button><h2 id="upgradeViewerTitle">Unique Upgrades in This Home</h2><a id="openUpgradeOriginal" target="_blank" rel="noopener noreferrer">Open document separately ↗</a></div>
-  <iframe id="upgradeFrame" title="Property upgrade document" referrerpolicy="no-referrer"></iframe>
-  <p>If the document does not display here, use Open document separately above.</p>
-</dialog>
-
 <dialog id="lightbox">
 
   <img id="lightboxImage"
@@ -774,23 +768,13 @@ function renderUniqueUpgrades(value) {
     if (url.username || url.password) return;
     if (url.protocol !== 'https:' && !(url.protocol === 'http:' && url.origin === location.origin)) return;
     if (raw.startsWith('/') && url.origin !== location.origin) return;
-    link.href = url.href;
+    link.href = '/unique-upgrades.html?slug=' + encodeURIComponent(slug);
     panel.classList.remove('hidden');
   } catch (error) {
     console.warn('Invalid upgrade document URL');
   }
 }
 
-$('uniqueUpgradesLink').addEventListener('click', event => {
-  if (!$('uniqueUpgradesLink').hasAttribute('href')) return;
-  event.preventDefault();
-  const url = $('uniqueUpgradesLink').href;
-  $('openUpgradeOriginal').href = url;
-  $('upgradeFrame').src = url;
-  $('upgradeViewer').showModal();
-});
-$('closeUpgradeViewer').addEventListener('click', () => $('upgradeViewer').close());
-$('upgradeViewer').addEventListener('close', () => { $('upgradeFrame').src = 'about:blank'; });
 
 async function loadAvailableHomes() {
   const {data,error}=await db.from('inventory_listings')
@@ -1014,7 +998,7 @@ async function loadHome() {
 // Archived or deleted listings will no longer display.
 
 document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden && !$('upgradeViewer').open) location.reload();
+  if(!document.hidden) location.reload();
 });
 
 loadHome();
