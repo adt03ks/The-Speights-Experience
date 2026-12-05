@@ -1,4 +1,3 @@
-
 import {
   db,
   PAGE_URLS,
@@ -8,6 +7,7 @@ import {
   uploadContentImage,
   centralDate
 } from './site-content.js';
+import { withIncentiveIds } from './incentive-routing.js';
 
 // =============================================
 // THE SPEIGHTS EXPERIENCE
@@ -529,6 +529,8 @@ async function load() {
       );
 
     }
+
+    if (page === 'incentives') draft.cards = withIncentiveIds(draft.cards);
 
     dirty = false;
 
@@ -1168,7 +1170,7 @@ function render() {
 
         box,
 
-        'Destination Link',
+        'Optional additional resource link (not the detail page)',
 
         card,
 
@@ -1180,7 +1182,7 @@ function render() {
 
         box,
 
-        'Link Button Text',
+        'Additional resource button text',
 
         card,
 
@@ -1749,6 +1751,8 @@ $('add').onclick = () => {
     ...(page === 'incentives'
 
       ? {
+
+          id: crypto.randomUUID(),
 
           tag: '',
 
