@@ -341,9 +341,10 @@ footer a { color:var(--gold); }
 
 </style>
 <link rel="stylesheet" href="/assets/css/global.css">
+<link rel="stylesheet" href="/assets/css/inventory-luxury.css?v=3">
 </head>
 
-<body>
+<body class="inventory-luxury">
 
 <header>
   <div class="wrap nav">
@@ -392,20 +393,26 @@ footer a { color:var(--gold); }
       <div id="thumbnails" class="thumbnails"></div>
 
     </div>
+    <button type="button" id="viewAllPhotos" class="btn outline gallery-all hidden">View All Property Photos</button>
+
+    <section class="panel property-specifications" aria-labelledby="specificationsTitle">
+      <h2 id="specificationsTitle">Home at a Glance</h2>
+      <div id="specs" class="specs"></div>
+    </section>
 
     <!-- MAIN PROPERTY DETAILS -->
 
     <div class="main-grid">
 
-      <div>
+      <div class="property-main-column">
 
         <section class="panel">
 
+          <div class="eyebrow">Distinctive living</div>
           <h2>Property Overview</h2>
 
           <p id="description"></p>
 
-          <div id="specs" class="specs"></div>
 
         </section>
 
@@ -416,6 +423,50 @@ footer a { color:var(--gold); }
           <ul id="highlights" class="highlights"></ul>
 
         </section>
+
+      </div>
+
+      <!-- PRICE AND OFFER SIDEBAR -->
+
+      <aside class="property-side-column" aria-label="Pricing, upgrades and incentives">
+
+        <div class="panel">
+
+          <div class="eyebrow">Exceptional value</div>
+          <div id="originalPrice" class="original"></div>
+
+          <div id="price" class="price"></div>
+
+          <div id="savings" class="savings"></div>
+
+          <p>
+            Interested in this property?
+            Let's discuss your options
+            and next steps.
+          </p>
+
+          <a id="offerLink" class="btn gold"
+             href="#">
+            SUBMIT AN OFFER NOW →
+          </a>
+
+          <a id="emailLink" class="btn"
+             href="#">
+            Email Angela Speights
+          </a>
+
+          <a class="btn outline"
+             href="tel:+13468674865">
+            Call Angela Speights
+          </a>
+
+          <p class="note">
+            Offer inquiries are nonbinding.
+            Pricing, availability, financing
+            and incentives must be verified.
+          </p>
+
+        </div>
 
         <!-- Property-specific upgrade document; hidden until a valid link is provided -->
         <section id="uniqueUpgradesPanel" class="panel unique-upgrades-panel hidden" aria-labelledby="uniqueUpgradesTitle">
@@ -444,55 +495,24 @@ footer a { color:var(--gold); }
 
         </section>
 
-      </div>
-
-      <!-- PRICE AND OFFER SIDEBAR -->
-
-      <aside>
-
-        <div class="panel">
-
-          <div id="originalPrice" class="original"></div>
-
-          <div id="price" class="price"></div>
-
-          <div id="savings" class="savings"></div>
-
-          <p>
-            Interested in this property?
-            Let's discuss your options
-            and next steps.
-          </p>
-
-          <a id="offerLink" class="btn gold"
-             href="#">
-            SUBMIT AN OFFER NOW →
-          </a>
-
-          <a id="emailLink" class="btn"
-             href="#">
-            EMAIL ANGELA
-          </a>
-
-          <a class="btn outline"
-             href="tel:+13468674865">
-            CALL 346-867-4865
-          </a>
-
-          <p class="note">
-            Offer inquiries are nonbinding.
-            Pricing, availability, financing
-            and incentives must be verified.
-          </p>
-
-        </div>
-
       </aside>
 
     </div>
 
     <!-- Shared preferred lender section: published property pages only -->
     <div id="preferred-lender-container"></div>
+
+    <section class="panel property-tour">
+      <div>
+        <div class="eyebrow">Experience the home in person</div>
+        <h2>Schedule Your Private Tour</h2>
+        <p>Angela Speights · Perry Homes · Riceland<br>346-867-4865</p>
+      </div>
+      <div class="tour-actions">
+        <a class="btn gold" href="tel:+13468674865">Call Angela Speights</a>
+        <a class="btn outline" href="mailto:Angela.Speights@perryhomes.com">Email Angela Speights</a>
+      </div>
+    </section>
 
   </div>
 
@@ -529,7 +549,7 @@ footer a { color:var(--gold); }
     </a>
     ·
     <a href="mailto:Angela.Speights@perryhomes.com">
-      Contact Angela
+      Contact Angela Speights
     </a>
   </p>
 
@@ -601,10 +621,12 @@ function displayGallery(photos,address) {
   const hero=$('heroImage');
   const thumbs=$('thumbnails');
 
+  $('viewAllPhotos').classList.toggle('hidden', !galleryPhotos.length);
   hero.replaceChildren();
   thumbs.replaceChildren();
 
   if(!galleryPhotos.length) {
+    $('gallery').classList.add('single-photo');
     appendText(
       hero,
       'div',
@@ -629,6 +651,7 @@ function displayGallery(photos,address) {
   );
 
   hero.appendChild(first);
+  thumbs.style.setProperty('--thumb-rows', Math.ceil(Math.min(galleryPhotos.length-1,4)/2) || 1);
 
   galleryPhotos.slice(1,5).forEach((photo,i)=>{
 
@@ -649,12 +672,15 @@ function displayGallery(photos,address) {
     thumbs.appendChild(button);
   });
 
+  $('gallery').classList.toggle('single-photo',galleryPhotos.length<2);
   if(galleryPhotos.length<2) {
     thumbs.classList.add('hidden');
   } else {
     thumbs.classList.remove('hidden');
   }
 }
+
+$('viewAllPhotos').addEventListener('click', () => openLightbox(0));
 
 function openLightbox(index) {
 
@@ -771,7 +797,7 @@ function render(home) {
   $('address').textContent=fullAddress;
 
   $('description').textContent=
-    home.description||'Contact Angela for property details.';
+    home.description||'Contact Angela Speights for property details.';
 
   $('price').textContent=money(home.current_price);
 
