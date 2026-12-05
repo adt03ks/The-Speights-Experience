@@ -309,6 +309,100 @@ footer a { color:var(--gold); }
   .nav { flex-wrap:wrap; }
   .hero { padding:48px 0; }
 }
+
+/* SOLD INVENTORY OVERLAY */
+
+.photo-wrap {
+    position: relative;
+    overflow: hidden;
+}
+
+.sold-overlay {
+
+    position: absolute;
+    z-index: 5;
+
+    left: -15%;
+    top: 50%;
+
+    width: 130%;
+
+    transform:
+        translateY(-50%)
+        rotate(-12deg);
+
+    background: linear-gradient(
+        120deg,
+        #981c25,
+        #c72b37,
+        #981c25
+    );
+
+    color: #ffffff;
+
+    text-align: center;
+
+    font-size: clamp(30px, 5vw, 48px);
+
+    font-weight: 900;
+
+    letter-spacing: 9px;
+
+    padding: 12px 0;
+
+    border-top: 2px solid #ffffff;
+
+    border-bottom: 2px solid #ffffff;
+
+    box-shadow: 0 5px 18px #0003;
+
+    pointer-events: none;
+
+}
+
+.lifecycle-label {
+
+    display: inline-block;
+
+    margin-top: 10px;
+
+    padding: 9px 13px;
+
+    border-radius: 6px;
+
+    background: #e9f2ec;
+
+    color: #18382c;
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+}
+
+.lifecycle-label.construction {
+
+    background: #e8eef8;
+
+    color: #173d72;
+
+}
+
+.lifecycle-label.sold {
+
+    background: #f8e7e8;
+
+    color: #a51d28;
+
+}
+
+.sold-card .price {
+
+    color: #a51d28;
+
+    font-size: 19px;
+
+}  
 </style>
 </head>
 
@@ -526,6 +620,15 @@ function render() {
 
   matches.forEach(home=>{
 
+const isSold =
+    home.lifecycle_status === 'sold';
+
+const isPreplanned =
+    home.lifecycle_status === 'preplanned';
+
+const isConstruction =
+    home.lifecycle_status === 'under_construction';
+    
     const card=el('article','card');
 
     const photoWrap=el('div','photo-wrap');
@@ -556,6 +659,16 @@ function render() {
       );
     }
 
+if (isSold) {
+
+    card.classList.add('sold-card');
+
+    photoWrap.appendChild(
+        el('div', 'sold-overlay', 'SOLD')
+    );
+
+}
+    
     card.appendChild(photoWrap);
 
     const content=el('div','card-content');
@@ -581,9 +694,52 @@ function render() {
       home.original_price!=null &&
       Number(home.original_price)>Number(home.current_price)
     ) {
-      content.appendChild(
-        el('div','original',money(home.original_price))
-      );
+     content.appendChild(
+
+    el(
+        'div',
+        'price',
+
+        isSold
+            ? 'No Longer Available'
+            : Number(home.current_price) > 0
+                ? money(home.current_price)
+                : 'Price Upon Request'
+    )
+
+);
+
+const lifecycleText = {
+
+    preplanned: 'Pre-Planned Inventory',
+
+    under_construction: 'Under Construction',
+
+    move_in_ready: 'Move-In Ready',
+
+    sold: 'No Longer Available'
+
+}[home.lifecycle_status];
+
+if (lifecycleText) {
+
+    const label = el(
+        'div',
+        'lifecycle-label',
+        lifecycleText
+    );
+
+    if (isSold) {
+        label.classList.add('sold');
+    }
+
+    if (isConstruction) {
+        label.classList.add('construction');
+    }
+
+    content.appendChild(label);
+
+}
     }
 
     content.appendChild(
