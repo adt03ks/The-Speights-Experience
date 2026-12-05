@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,9 +24,13 @@
   --white:#ffffff;
 }
 
-* { box-sizing:border-box; }
+* {
+  box-sizing:border-box;
+}
 
-html { scroll-behavior:smooth; }
+html {
+  scroll-behavior:smooth;
+}
 
 body {
   margin:0;
@@ -35,7 +40,9 @@ body {
   background:#fff;
 }
 
-a { color:inherit; }
+a {
+  color:inherit;
+}
 
 a:focus-visible,
 button:focus-visible {
@@ -93,7 +100,7 @@ header {
 /* HERO */
 
 .hero {
-  background:linear-gradient(120deg, #eef5f2, #e5efec);
+  background:linear-gradient(120deg,#eef5f2,#e5efec);
   padding:65px 0;
 }
 
@@ -278,7 +285,7 @@ h2 {
   text-align:center;
 }
 
-/* FEATURED CALLOUT */
+/* PROGRAM CALLOUT */
 
 .callout {
   background:var(--lavender);
@@ -382,11 +389,14 @@ footer {
   font-size:13px;
 }
 
-footer a { color:#f0ca86; }
+footer a {
+  color:#f0ca86;
+}
 
 /* RESPONSIVE */
 
 @media(max-width:850px) {
+
   .hero-grid,
   .details-grid {
     grid-template-columns:1fr;
@@ -409,9 +419,11 @@ footer a { color:#f0ca86; }
     max-width:450px;
     margin:auto;
   }
+
 }
 
 @media(max-width:520px) {
+
   .nav {
     flex-direction:column;
     align-items:flex-start;
@@ -432,27 +444,40 @@ footer a { color:#f0ca86; }
   .amount {
     font-size:38px;
   }
+
 }
+
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <header>
+
   <div class="container nav">
 
     <a class="brand" href="https://angelaspeights.com">
+
       ANGELA SPEIGHTS
-      <small>NEW HOME SALES · PERRY HOMES</small>
+
+      <small>
+        NEW HOME SALES · PERRY HOMES
+      </small>
+
     </a>
 
     <a
       class="nav-back"
-      href="https://angelaspeights.com/deal-of-the-week.html">
-      ← Back to featured home
+      href="/incentives.html">
+
+      ← Back to All Incentives
+
     </a>
 
   </div>
+
 </header>
 
 <main>
@@ -460,6 +485,7 @@ footer a { color:#f0ca86; }
 <!-- HERO -->
 
 <section class="hero">
+
   <div class="container hero-grid">
 
     <div>
@@ -485,7 +511,9 @@ footer a { color:#f0ca86; }
       </p>
 
       <a class="pill" href="#bonus-levels">
+
         ✦ &nbsp; Realtor Bonus Details
+
       </a>
 
     </div>
@@ -496,11 +524,13 @@ footer a { color:#f0ca86; }
       alt="Riceland Realtor Rewards flyer showing bonus tiers and participating builders">
 
   </div>
+
 </section>
 
 <!-- PROGRAM INTRO -->
 
 <section class="section">
+
   <div class="container">
 
     <div class="kicker">
@@ -513,7 +543,8 @@ footer a { color:#f0ca86; }
 
     <p class="lead">
       Beginning <strong>August 1, 2026</strong>,
-      each closing through <strong>December 31, 2026</strong>
+      each closing through
+      <strong>December 31, 2026</strong>
       can qualify participating real estate professionals
       for a Realtor Rewards bonus in Riceland.
     </p>
@@ -524,25 +555,34 @@ footer a { color:#f0ca86; }
     </p>
 
     <div class="callout">
+
       <div>
-        <strong>New Homes from the $300s</strong>
+
+        <strong>
+          New Homes from the $300s
+        </strong>
+
         <p>
           Riceland offers participating builders and a
           tiered rewards opportunity for agents.
         </p>
+
       </div>
 
       <div class="badge">
         Through Dec. 31, 2026
       </div>
+
     </div>
 
   </div>
+
 </section>
 
 <!-- BONUS LEVELS -->
 
 <section class="section section-alt" id="bonus-levels">
+
   <div class="container">
 
     <div class="kicker">
@@ -560,120 +600,201 @@ footer a { color:#f0ca86; }
 
     <div class="bonus-grid">
 
+      <!-- TIER ONE -->
+
       <article class="bonus-card">
-        <div class="small">Reward Tier 01</div>
-        <div class="amount">$250 <span>per closing</span></div>
-        <h3>1st, 2nd &amp; 3rd Sales</h3>
+
+        <div class="small">
+          Reward Tier 01
+        </div>
+
+        <div class="amount">
+          $250 <span>per closing</span>
+        </div>
+
+        <h3>
+          1st, 2nd &amp; 3rd Sales
+        </h3>
+
         <p>
           The first three qualified closings are eligible
           for a $250 reward per closing.
         </p>
+
       </article>
 
+      <!-- TIER TWO -->
+
       <article class="bonus-card">
-        <div class="small">Reward Tier 02</div>
-        <div class="amount">$500 <span>per closing</span></div>
-        <h3>4th &amp; 5th Sales</h3>
+
+        <div class="small">
+          Reward Tier 02
+        </div>
+
+        <div class="amount">
+          $500 <span>per closing</span>
+        </div>
+
+        <h3>
+          4th &amp; 5th Sales
+        </h3>
+
         <p>
           The fourth and fifth qualified closings are
           eligible for a $500 reward per closing.
         </p>
+
       </article>
 
+      <!-- TIER THREE -->
+
       <article class="bonus-card">
-        <div class="small">Reward Tier 03</div>
-        <div class="amount">$1,000 <span>per closing</span></div>
-        <h3>6th &amp; Future Sales</h3>
+
+        <div class="small">
+          Reward Tier 03
+        </div>
+
+        <div class="amount">
+          $1,000 <span>per closing</span>
+        </div>
+
+        <h3>
+          6th &amp; Future Sales
+        </h3>
+
         <p>
           Beginning with the sixth qualified closing,
           the reward increases to $1,000 per closing.
         </p>
+
       </article>
 
     </div>
 
   </div>
+
 </section>
 
 <!-- ELIGIBILITY + BUILDERS -->
 
 <section class="section">
+
   <div class="container details-grid">
 
     <div class="panel">
 
-      <h3>Program Dates &amp; Key Details</h3>
+      <h3>
+        Program Dates &amp; Key Details
+      </h3>
 
       <ul>
+
         <li>
           <strong>Program start:</strong>
           August 1, 2026
         </li>
+
         <li>
           <strong>Program end:</strong>
           December 31, 2026
         </li>
+
         <li>
           Bonuses are based on closings completed
           during the listed promotion period.
         </li>
+
         <li>
           Bonus amounts increase as your qualifying
           sales count increases.
         </li>
+
         <li>
           Terms, documentation requirements, and
           official program rules should be confirmed
           before relying on the reward.
         </li>
+
       </ul>
 
       <div class="notice">
-        <strong>Important Notice</strong>
+
+        <strong>
+          Important Notice
+        </strong>
+
         This page is an informational summary
         based on the provided flyer image.
         Verify eligibility, documentation,
         broker/agent qualification requirements,
         and current program status before claiming
         any expected reward.
+
       </div>
 
     </div>
 
     <div class="panel">
 
-      <h3>Participating Builders Shown on the Flyer</h3>
+      <h3>
+        Participating Builders Shown on the Flyer
+      </h3>
 
       <div class="builders">
-        <div class="builder-pill">Autograph Homes</div>
-        <div class="builder-pill">Chesmar</div>
-        <div class="builder-pill">David Weekley Homes</div>
-        <div class="builder-pill">Highland Homes</div>
-        <div class="builder-pill">Perry Homes</div>
+
+        <div class="builder-pill">
+          Autograph Homes
+        </div>
+
+        <div class="builder-pill">
+          Chesmar
+        </div>
+
+        <div class="builder-pill">
+          David Weekley Homes
+        </div>
+
+        <div class="builder-pill">
+          Highland Homes
+        </div>
+
+        <div class="builder-pill">
+          Perry Homes
+        </div>
+
       </div>
 
       <p style="margin-top:18px;color:var(--muted)">
+
         The flyer promotes the Realtor Rewards
         opportunity in Riceland and includes
         these builders as part of the program.
+
       </p>
 
       <p style="color:var(--muted)">
+
         Community shown:
+
         <strong>Riceland</strong><br>
+
         12212 Valencia Blvd,
         Mont Belvieu, TX 77580<br>
+
         RicelandTX.com
+
       </p>
 
     </div>
 
   </div>
+
 </section>
 
 <!-- SOURCE IMAGE / PROGRAM REFERENCE -->
 
 <section class="section section-alt">
+
   <div class="container">
 
     <div class="kicker">
@@ -696,15 +817,19 @@ footer a { color:#f0ca86; }
       href="../assets/realtor-rewards-flyer.jpeg"
       target="_blank"
       rel="noopener noreferrer">
+
       Open Flyer Image ↗
+
     </a>
 
   </div>
+
 </section>
 
 <!-- CTA -->
 
 <section class="cta">
+
   <div class="container">
 
     <div class="eyebrow" style="color:#d8ad5f">
@@ -725,23 +850,33 @@ footer a { color:#f0ca86; }
     <a
       class="btn btn-primary"
       href="mailto:Angela.Speights@perryhomes.com?subject=Riceland%20Realtor%20Rewards%20Inquiry">
+
       Ask Angela About Realtor Rewards ↗
+
     </a>
 
     <a
       class="btn btn-secondary"
-      href="https://angelaspeights.com/deal-of-the-week.html">
-      Return to Featured Home
+      href="/incentives.html">
+
+      Explore All Incentives
+
     </a>
 
   </div>
+
 </section>
 
 <!-- DISCLAIMER -->
 
-<div class="container fineprint" style="padding:26px 0 40px;">
+<div
+  class="container fineprint"
+  style="padding:26px 0 40px;">
+
   <p>
+
     <strong>Disclaimer:</strong>
+
     This page is a marketing summary based on the
     provided Riceland Realtor Rewards flyer image.
     Bonus amounts, participating builders, dates,
@@ -749,6 +884,7 @@ footer a { color:#f0ca86; }
     brokerage participation, and payout procedures
     should be confirmed through the official
     Riceland Realtor Rewards program materials.
+
   </p>
 
   <p>
@@ -756,14 +892,23 @@ footer a { color:#f0ca86; }
     restrictions, administrative requirements,
     and change without notice.
   </p>
+
 </div>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
+
   Angela Speights · New Home Sales Professional · Perry Homes
+
   <br>
-  <a href="https://angelaspeights.com">AngelaSpeights.com</a>
+
+  <a href="https://angelaspeights.com">
+    AngelaSpeights.com
+  </a>
+
 </footer>
 
 </body>
