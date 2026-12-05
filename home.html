@@ -341,7 +341,7 @@ footer a { color:var(--gold); }
 
 </style>
 <link rel="stylesheet" href="/assets/css/global.css">
-<link rel="stylesheet" href="/assets/css/inventory-luxury.css?v=3">
+<link rel="stylesheet" href="/assets/css/inventory-luxury.css?v=4">
 </head>
 
 <body class="inventory-luxury">
@@ -473,10 +473,10 @@ footer a { color:var(--gold); }
           <div class="eyebrow">Thoughtfully selected details</div>
           <h2 id="uniqueUpgradesTitle">Unique Upgrades in This Home</h2>
           <p>Discover the distinctive design selections, added features and enhancements that make this home truly special. Explore a detailed, buyer-friendly breakdown of this home's upgrades.</p>
-          <a id="uniqueUpgradesLink" class="upgrades-link" target="_blank" rel="noopener noreferrer">
+          <a id="uniqueUpgradesLink" class="upgrades-link" rel="noopener noreferrer">
             <span>VIEW UNIQUE UPGRADES</span><span aria-hidden="true">↗</span>
           </a>
-          <span class="upgrades-note">Opens the property-specific upgrade document in a new tab.</span>
+          <span class="upgrades-note">View the property-specific upgrade document, then return to this home.</span>
         </section>
 
         <section id="incentivesPanel" class="panel hidden">
@@ -506,17 +506,24 @@ footer a { color:var(--gold); }
       <div>
         <div class="eyebrow">Experience the home in person</div>
         <h2>Schedule Your Private Tour</h2>
-        <p>Angela Speights · Perry Homes · Riceland<br>346-867-4865</p>
+        <p>Angela Speights · Perry Homes · Riceland<br>346-867-4865<br>12002 Grassy Bend Drive<br>Mont Belvieu, TX 77523 (at the model home park)</p>
       </div>
       <div class="tour-actions">
         <a class="btn gold" href="tel:+13468674865">Call Angela Speights</a>
         <a class="btn outline" href="mailto:Angela.Speights@perryhomes.com">Email Angela Speights</a>
       </div>
     </section>
-
+    <section id="availableHomes" class="panel available-homes hidden" aria-labelledby="availableHomesHeading">
+      <div class="inventory-carousel-heading"><div><div class="eyebrow">Discover more in Riceland</div><h2 id="availableHomesHeading">Explore Available Inventory Homes</h2></div><div class="carousel-controls"><a class="btn outline" href="/inventory.html">View All Inventory</a><button class="btn outline" id="toggleInventoryMotion" type="button" aria-pressed="false">Pause scrolling</button></div></div>
+      <div class="inventory-carousel-viewport" id="inventoryViewport" tabindex="0" aria-label="Available homes, scroll horizontally"><div class="inventory-carousel-track" id="inventoryTrack"></div></div>
+    </section>
   </div>
-
 </main>
+<dialog id="upgradeViewer" aria-labelledby="upgradeViewerTitle">
+  <div class="upgrade-viewer-bar"><button id="closeUpgradeViewer" type="button">← Back to Home Details</button><h2 id="upgradeViewerTitle">Unique Upgrades in This Home</h2><a id="openUpgradeOriginal" target="_blank" rel="noopener noreferrer">Open document separately ↗</a></div>
+  <iframe id="upgradeFrame" title="Property upgrade document" referrerpolicy="no-referrer"></iframe>
+  <p>If the document does not display here, use Open document separately above.</p>
+</dialog>
 
 <dialog id="lightbox">
 
@@ -744,9 +751,9 @@ function addIncentive(label,path) {
   const link=document.createElement('a');
 
   link.className='incentive';
-  link.href=path;
-  link.target='_blank';
-  link.rel='noopener noreferrer';
+  const destination = new URL(path, location.origin);
+  destination.searchParams.set('return', location.pathname + location.search);
+  link.href=destination.pathname + destination.search;
   link.textContent='✦ '+label+' ↗';
 
   $('incentiveLinks').appendChild(link);
@@ -774,9 +781,64 @@ function renderUniqueUpgrades(value) {
   }
 }
 
+$('uniqueUpgradesLink').addEventListener('click', event => {
+  if (!$('uniqueUpgradesLink').hasAttribute('href')) return;
+  event.preventDefault();
+  const url = $('uniqueUpgradesLink').href;
+  $('openUpgradeOriginal').href = url;
+  $('upgradeFrame').src = url;
+  $('upgradeViewer').showModal();
+});
+$('closeUpgradeViewer').addEventListener('click', () => $('upgradeViewer').close());
+$('upgradeViewer').addEventListener('close', () => { $('upgradeFrame').src = 'about:blank'; });
+
+async function loadAvailableHomes() {
+  const {data,error}=await db.from('inventory_listings')
+    .select('slug,title,address,current_price,photos')
+    .eq('status','published').order('sort_order',{ascending:true});
+  if(error){console.error('Inventory carousel:',error);return;}
+  const homes=(data||[]).filter(h=>h.slug && h.slug!==slug);
+  if(!homes.length)return;
+  const track=$('inventoryTrack');
+  const group=document.createElement('div');group.className='inventory-carousel-group';
+  for(const home of homes){
+    const card=document.createElement('a');card.className='inventory-carousel-card';
+    card.href='/home.html?slug='+encodeURIComponent(home.slug);
+    const photo=Array.isArray(home.photos)?home.photos[0]:null;
+    const frame=document.createElement('div');frame.className='inventory-carousel-photo';
+    if(photo && typeof photo.url==='string' && /^(https:\/\/|\/(?![\/\\]))/.test(photo.url)){
+      const img=document.createElement('img');img.src=photo.url;img.alt=home.title||home.address||'Property exterior';img.loading='lazy';frame.append(img);
+    }else{frame.textContent='Property photos coming soon';}
+    card.append(frame);const info=document.createElement('div');info.className='inventory-carousel-info';
+    appendText(info,'strong',home.title||home.address||'Available home');
+    appendText(info,'span',home.current_price==null?'Contact for pricing':money(home.current_price));
+    appendText(info,'small','Explore this home →');card.append(info);group.append(card);
+  }
+  track.replaceChildren(group);$('availableHomes').classList.remove('hidden');
+  const viewport=$('inventoryViewport'), button=$('toggleInventoryMotion');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let paused=reduced.matches, offset=0,last=0,hover=false,focus=false;
+  const duplicate=group.cloneNode(true);duplicate.setAttribute('aria-hidden','true');
+  duplicate.querySelectorAll('a').forEach(a=>a.tabIndex=-1);
+  track.append(duplicate);
+  function sync(){button.textContent=paused?'Resume scrolling':'Pause scrolling';button.setAttribute('aria-pressed',String(paused));}
+  sync();button.addEventListener('click',()=>{paused=!paused;sync();});
+  viewport.addEventListener('mouseenter',()=>hover=true);viewport.addEventListener('mouseleave',()=>hover=false);
+  viewport.addEventListener('focusin',()=>focus=true);viewport.addEventListener('focusout',e=>{if(!viewport.contains(e.relatedTarget))focus=false;});
+  viewport.addEventListener('scroll',()=>{offset=viewport.scrollLeft;},{passive:true});
+  function tick(now){const elapsed=last?Math.min(now-last,50):0;last=now;
+    const width=group.getBoundingClientRect().width;
+    if(width<=viewport.clientWidth){duplicate.hidden=true;button.hidden=true;}
+    else{duplicate.hidden=false;button.hidden=false;if(!paused&&!hover&&!focus&&!document.hidden){offset=(offset+elapsed*.04)%width;viewport.scrollLeft=offset;}}
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
 function render(home) {
 
   renderUniqueUpgrades(home.unique_upgrades_url);
+  loadAvailableHomes();
 
   document.title=
     (home.title||home.address)+
@@ -892,7 +954,8 @@ addSpec('Floor Plan',home.floor_plan);
 
   const offerParams=new URLSearchParams({
     home:home.slug,
-    address:fullAddress
+    address:fullAddress,
+    return:location.pathname + location.search
   });
 
   $('offerLink').href=
@@ -951,7 +1014,7 @@ async function loadHome() {
 // Archived or deleted listings will no longer display.
 
 document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden) location.reload();
+  if(!document.hidden && !$('upgradeViewer').open) location.reload();
 });
 
 loadHome();
