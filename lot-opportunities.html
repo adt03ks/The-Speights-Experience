@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -561,6 +562,24 @@
   line-height: 1.6;
   text-align: center;
 }
+
+    /* Shared property-preview action row */
+    .inventory-preview-actions {
+      display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:8px; align-items:stretch; margin-top:12px;
+    }
+    .inventory-preview-actions > a {
+      width:100%; min-height:44px; padding:9px 7px;
+      font-size:12px; line-height:1.3; text-align:center;
+      white-space:normal; border-radius:8px;
+    }
+    .inventory-preview-actions > a:only-child { grid-column:1/-1; }
+    .inventory-preview-actions .home-detail-btn { background:#98763f; }
+    .inventory-preview-placeholder {
+      min-height:140px; display:grid; place-items:center; padding:18px;
+      background:#f1eee8; color:#666; text-align:center; font-size:13px;
+    }
+    .inventory-preview [hidden] {display:none!important;}
   </style>
 </head>
 <body>
@@ -790,20 +809,28 @@
       const floorplanHref = getFloorplanHref(lot.plan);
       const planImage = getPlanImage(lot.plan);
 
-      const inventoryPreview = shouldShowPlanPreview(lot)
-        ? `
-          <div class="inventory-preview">
-            <a href="${floorplanHref}" target="_blank" rel="noopener" aria-label="View ${basePlan} floorplan on The Speights Experience landing page">
-              <img src="${planImage}" alt="Representative Perry Homes ${basePlan} exterior" onerror="this.closest('.inventory-preview').style.display='none'">
-            </a>
-            <div class="inventory-preview-body">
-              <strong>${basePlan} Floorplan</strong>
-              <p>This opportunity is shown with the ${escapeHTML(lot.plan)} designation, but the floorplan link is simplified to the base ${basePlan} plan.</p>
-              <a href="${floorplanHref}" class="inventory-preview-btn" target="_blank" rel="noopener">View Floorplan</a>
+      const active = lot.status !== 'sold' && lot.status !== 'unavailable';
+      const isListing = Boolean(lot.slug) || lot.status === 'inventory';
+      const canViewHome = active && Boolean(lot.slug);
+      const canViewPlan = active && Boolean(floorplanHref);
+      // Inventory must use its actual cover photo, never a representative exterior.
+      const previewPhoto = isListing ? lot.coverPhoto : planImage;
+      const showPreview = active && (isListing || shouldShowPlanPreview(lot));
+      const photoHref = canViewHome ? `/home.html?slug=${encodeURIComponent(lot.slug)}` : floorplanHref;
+      const inventoryPreview = showPreview ? `
+        <div class="inventory-preview">
+          ${previewPhoto ? `<a href="${escapeHTML(photoHref || '#')}" ${photoHref ? '' : 'aria-disabled="true"'}>
+            <img src="${escapeHTML(previewPhoto)}" alt="${escapeHTML(isListing ? lot.address+' exterior' : 'Representative Perry Homes '+basePlan+' exterior')}" onerror="this.parentElement.hidden=true;this.parentElement.nextElementSibling.hidden=false">
+          </a><div class="inventory-preview-placeholder" hidden>Property photograph not available.</div>` : `<div class="inventory-preview-placeholder">Property photograph coming soon.</div>`}
+          <div class="inventory-preview-body">
+            <strong>${escapeHTML(isListing ? lot.address : basePlan+' Floorplan')}</strong>
+            <p>${escapeHTML(isListing ? (lot.plan ? 'Design '+lot.plan : 'Explore this property') : 'Representative exterior for the designated floorplan.')}</p>
+            <div class="inventory-preview-actions">
+              ${canViewPlan ? `<a href="${escapeHTML(floorplanHref)}" class="inventory-preview-btn" target="_blank" rel="noopener">View Floorplan</a>` : ''}
+              ${canViewHome ? `<a href="/home.html?slug=${encodeURIComponent(lot.slug)}" class="inventory-preview-btn home-detail-btn">View Home Details</a>` : ''}
             </div>
           </div>
-        `
-        : "";
+        </div>` : '';
 
       lotDetailCard.innerHTML = `
         <span class="lot-status-badge" style="background:${badge.color}">
@@ -824,7 +851,6 @@
         <div class="notes-box">${escapeHTML(lot.notes)}</div>
 
         ${inventoryPreview}
-        ${lot.slug && lot.status!=="sold" && lot.status!=="unavailable" ? `<p><a class="btn btn-primary" href="/home.html?slug=${encodeURIComponent(lot.slug)}">View Home Details</a></p>` : ""}
       `;
     }
 
@@ -870,6 +896,20 @@
       }
     }
 
+    function getCoverPhoto(photos){
+      const first=Array.isArray(photos)?photos[0]:null;
+      const raw=typeof first==='string'?first:first?.url;
+      if(typeof raw!=='string' || !raw.trim())return null;
+      try {
+        const value=raw.trim();
+        if(!/^https:\/\//i.test(value) && !/^\/(?![\/\\])/.test(value))return null;
+        const url=new URL(value,location.origin);
+        if(url.username || url.password)return null;
+        if(value.startsWith('/') && url.origin!==location.origin)return null;
+        return url.protocol==='https:' || (url.protocol==='http:' && url.origin===location.origin) ? url.href : null;
+      }catch{return null;}
+    }
+
     async function refreshInventoryMap(){
       if(refreshing)return; refreshing=true;
       const notice=document.getElementById('mapSyncStatus');
@@ -881,11 +921,31 @@
         const {data,error}=await db.from('inventory_map_public').select('map_lot_id,slug,floor_plan,current_price,lifecycle_status,map_notes');
         if(error)throw error;
         const linked=new Map((data||[]).map(h=>[h.map_lot_id,h]));
+        // Fetch cover photos from public inventory, independently of map pricing.
+        let publishedHomes=[];
+        try {
+          const result=await db.from('inventory_listings')
+            .select('slug,address,map_lot_id,photos,lot_series,lifecycle_status')
+            .eq('status','published').eq('lot_series',70);
+          if(result.error)throw result.error;
+          publishedHomes=result.data||[];
+        }catch(photoError){console.warn('Map cover photos:',photoError);}
+        const homesBySlug=new Map(publishedHomes.map(h=>[h.slug,h]));
+        const homesByAddress=new Map(publishedHomes.map(h=>[h.map_lot_id||normalizeAddress(h.address),h]));
         lots=baseLots.map(base=>{
           const mapKey=normalizeAddress(base.address), h=linked.get(mapKey);
           const lot={...base,mapKey,priceLabel:base.status==='available'||base.status==='preplanned'?'Lot Premium':'Price'};
           if(!h){
-            if(base.status==='inventory') {lot.price='Confirm Current Price';lot.notes='Contact Angela to verify current price and availability.';}
+            if(base.status==='inventory') {
+              lot.price='Confirm Current Price';lot.notes='Contact Angela to verify current price and availability.';
+            }
+            if(base.status==='inventory'||base.status==='preplanned'){
+              const listing=homesByAddress.get(mapKey);
+              if(listing && listing.lifecycle_status!=='sold'){
+                lot.slug=listing.slug;
+                lot.coverPhoto=getCoverPhoto(listing.photos);
+              }
+            }
             return lot;
           }
           const stage=h.lifecycle_status;
@@ -896,6 +956,7 @@
           lot.plan=h.floor_plan||base.plan;
           lot.notes=stage==='sold'?'No Longer Available':h.map_notes||({preplanned:'Pre-Planned Inventory',under_construction:'Under Construction',move_in_ready:'Move-In Ready'})[stage]||'Contact Angela for availability.';
           lot.slug=h.slug;
+          lot.coverPhoto=getCoverPhoto(homesBySlug.get(h.slug)?.photos);
           return lot;
         });
         notice.textContent='Linked inventory prices and availability update automatically. Unlinked homesites should be verified.';
