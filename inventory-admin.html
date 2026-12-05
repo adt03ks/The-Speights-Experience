@@ -724,9 +724,8 @@ hr {
         Map Homesite ID
     </label>
 
-    <input
-        id="map_lot_id"
-        placeholder="Enter the existing map marker ID">
+    <select id="map_lot_id"><option value="">Not linked to map</option></select>
+    <p class="hint">Choose the exact street address. The marker ID stays the same even if the floor plan changes.</p>
 
     <label for="map_notes"
            style="margin-top:15px">
@@ -932,6 +931,9 @@ let currentListings = [];
 let editorVersion = 0;
 let upgradeUploading = false;
 
+
+const mapHomesites = [{"key": "12431-sunchase-drive", "address": "12431 Sunchase Drive", "legacy": "12431", "status": "sold"}, {"key": "12427-sunchase-drive", "address": "12427 Sunchase Drive", "legacy": "12427", "status": "sold"}, {"key": "12423-sunchase-drive", "address": "12423 Sunchase Drive", "legacy": "12423", "status": "sold"}, {"key": "12415-sunchase-drive", "address": "12415 Sunchase Drive", "legacy": "12415", "status": "sold"}, {"key": "12407-sunchase-drive", "address": "12407 Sunchase Drive", "legacy": "12407", "status": "available"}, {"key": "12331-sunchase-drive", "address": "12331 Sunchase Drive", "legacy": "12331", "status": "sold"}, {"key": "12327-sunchase-drive", "address": "12327 Sunchase Drive", "legacy": "12327", "status": "sold"}, {"key": "12323-sunchase-drive", "address": "12323 Sunchase Drive", "legacy": "12323", "status": "available"}, {"key": "12319-sunchase-drive", "address": "12319 Sunchase Drive", "legacy": "12319", "status": "available"}, {"key": "12315-sunchase-drive", "address": "12315 Sunchase Drive", "legacy": "12315", "status": "available"}, {"key": "12307-sunchase-drive", "address": "12307 Sunchase Drive", "legacy": "12307", "status": "sold"}, {"key": "12223-sunchase-drive", "address": "12223 Sunchase Drive", "legacy": "12223", "status": "available"}, {"key": "12219-sunchase-drive", "address": "12219 Sunchase Drive", "legacy": "3130S-E1", "status": "preplanned"}, {"key": "12215-sunchase-drive", "address": "12215 Sunchase Drive", "legacy": "3566W-E70", "status": "preplanned"}, {"key": "12211-sunchase-drive", "address": "12211 Sunchase Drive", "legacy": "12211", "status": "available"}, {"key": "12207-sunchase-drive", "address": "12207 Sunchase Drive", "legacy": "12207", "status": "available"}, {"key": "12203-sunchase-drive", "address": "12203 Sunchase Drive", "legacy": "12203", "status": "available"}, {"key": "12314-sunchase-drive", "address": "12314 Sunchase Drive", "legacy": "12314", "status": "available"}, {"key": "12310-sunchase-drive", "address": "12310 Sunchase Drive", "legacy": "12310", "status": "available"}, {"key": "12227-jacob-lane", "address": "12227 Jacob Lane", "legacy": "4296W-E1", "status": "preplanned"}, {"key": "12208-sunchase-drive", "address": "12208 Sunchase Drive", "legacy": "12208", "status": "available"}, {"key": "12204-sunchase-drive", "address": "12204 Sunchase Drive", "legacy": "12204", "status": "sold"}, {"key": "12247-lake-view-lane", "address": "12247 Lake View Lane", "legacy": "12247", "status": "available"}, {"key": "12243-lake-view-lane", "address": "12243 Lake View Lane", "legacy": "12243", "status": "available"}, {"key": "12230-jacob-lane", "address": "12230 Jacob Lane", "legacy": "4132W-E70", "status": "inventory"}, {"key": "12226-jacob-lane", "address": "12226 Jacob Lane", "legacy": "3566W-E50", "status": "inventory"}, {"key": "12231-lake-view-boulevard", "address": "12231 Lake View Boulevard", "legacy": "3057W-E70", "status": "preplanned"}, {"key": "12227-lake-view-boulevard", "address": "12227 Lake View Boulevard", "legacy": "12227", "status": "available"}, {"key": "12218-jacob-lane", "address": "12218 Jacob Lane", "legacy": "4891W-E34", "status": "inventory"}, {"key": "12215-lake-view-boulevard", "address": "12215 Lake View Boulevard", "legacy": "12215", "status": "available"}, {"key": "12211-lake-view-boulevard", "address": "12211 Lake View Boulevard", "legacy": "12211", "status": "available"}, {"key": "12206-jacob-lane", "address": "12206 Jacob Lane", "legacy": "3566W-E1", "status": "inventory"}, {"key": "12202-jacob-lane", "address": "12202 Jacob Lane", "legacy": "12202", "status": "available"}];
+for(const lot of mapHomesites) $('map_lot_id').add(new Option(lot.address,lot.key));
 
 const fields = [
 
@@ -1185,7 +1187,7 @@ async function loadListings() {
     addText(
       details,
       'span',
-      listing.status +
+      listing.status + ' · ' + (lifecycleLabels[listing.lifecycle_status]||'Lifecycle Not Assigned') +
       (listing.is_featured ? ' · featured' : ''),
       'tag'
     );
@@ -1278,6 +1280,8 @@ function openEditor(listing=null) {
     $('previewLink').href=publicUrl(listing.slug);
   }
 
+  $('lifecycle_status').value=listing?.lifecycle_status || 'unspecified';
+  updateLifecycleControls();
   renderPhotos();
 
   $('editPanel').classList.remove('hidden');
@@ -1424,6 +1428,12 @@ function updateLifecycleControls() {
         .classList.toggle('hidden', !is70);
 
     $('map_notes').readOnly = isSold;
+    $('map_lot_id').disabled = !is70;
+    if(is70 && !$('map_lot_id').value){
+      const candidate=mapHomesites.find(l=>l.key===$('address').value.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+      if(candidate) $('map_lot_id').value=candidate.key;
+    }
+    $('createFlyerBtn').disabled = isSold || !currentId || !currentListings.some(l=>l.id===currentId && l.status==='published' && l.lifecycle_status!=='sold');
 
     $('is_featured').disabled = isSold;
 
@@ -1481,6 +1491,7 @@ $('lot_series').addEventListener(
     'change',
     updateLifecycleControls
 );
+$('address').addEventListener('change',updateLifecycleControls);
 /* PREPARE LISTING DATA */
 
 function buildPayload() {
@@ -1596,6 +1607,18 @@ async function saveListing(desiredStatus=null) {
     return;
   }
   const payload=buildPayload();
+  if(payload.lot_series===70 && payload.map_lot_id){
+    const key=payload.address.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    if(key!==payload.map_lot_id || !mapHomesites.some(l=>l.key===key)){
+      message('Map homesite must match the exact property street address.',true);return;
+    }
+    if(payload.lifecycle_status==='unspecified'){
+      message('Select a lifecycle for the linked map homesite.',true);return;
+    }
+  }
+  if(payload.lifecycle_status==='sold' && payload.status==='draft'){
+    message('Choose Published to retain the sold home in the lineup, or Archived to hide it.',true);return;
+  }
   if (payload.unique_upgrades_url && !safeUpgradeUrl(payload.unique_upgrades_url)) {
     message('Enter a valid HTTPS upgrades document URL.',true);
     return;
@@ -1782,6 +1805,7 @@ $('uploadPhotos').addEventListener('click',async()=>{
   }
 
   $('uploadPhotos').disabled=true;
+  const uploadListingId=currentId, uploadVersion=editorVersion;
 
   let added=0;
 
@@ -1793,7 +1817,7 @@ $('uploadPhotos').addEventListener('click',async()=>{
       'webp';
 
     const name=
-      currentId+'/'+crypto.randomUUID()+'.'+ext;
+      uploadListingId+'/'+crypto.randomUUID()+'.'+ext;
 
     const {error}=await supabase.storage
       .from('inventory-photos')
@@ -1816,6 +1840,9 @@ $('uploadPhotos').addEventListener('click',async()=>{
       .from('inventory-photos')
       .getPublicUrl(name);
 
+    if(currentId!==uploadListingId || editorVersion!==uploadVersion){
+      message('Editor changed during upload; uploaded photo was not attached.',true);break;
+    }
     currentPhotos.push({
       url:data.publicUrl,
       alt:$('title').value+' property photo'
@@ -1828,10 +1855,6 @@ $('uploadPhotos').addEventListener('click',async()=>{
 
   $('photoFiles').value='';
 
-  $('lifecycle_status').value =
-    listing?.lifecycle_status || 'unspecified';
-
-updateLifecycleControls();
   renderPhotos();
 
   if(added) {
