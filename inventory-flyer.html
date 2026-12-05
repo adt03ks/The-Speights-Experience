@@ -1459,7 +1459,243 @@ function updatePhotos() {
     );
 
 }
+// ======================================
+// INDIVIDUAL PHOTO FRAMING
+// ======================================
 
+const defaultPhotoSettings = () => ({
+    fit: 'cover',
+    zoom: 100,
+    vertical: 50,
+    horizontal: 50
+});
+
+const photoSettings = {
+
+    exteriorPhoto: defaultPhotoSettings(),
+
+    interiorPhotoOne: defaultPhotoSettings(),
+
+    interiorPhotoTwo: defaultPhotoSettings()
+
+};
+
+// Create fixed-size frames around each image.
+
+Object.keys(photoSettings).forEach(id => {
+
+    const image = $(id);
+
+    const frame = document.createElement('div');
+
+    frame.className =
+        'photo-frame ' +
+        (
+            id === 'exteriorPhoto'
+                ? 'exterior-frame'
+                : 'interior-frame'
+        );
+
+    frame.hidden = image.hidden;
+
+    image.parentNode.insertBefore(
+        frame,
+        image
+    );
+
+    frame.appendChild(image);
+
+    // Keep the frame hidden whenever its
+    // corresponding photograph is hidden.
+
+    const observer = new MutationObserver(() => {
+
+        frame.hidden = image.hidden;
+
+    });
+
+    observer.observe(image, {
+
+        attributes: true,
+
+        attributeFilter: ['hidden']
+
+    });
+
+});
+
+// Apply framing to an individual photograph.
+
+function applyPhotoSettings(id) {
+
+    const image = $(id);
+
+    const settings = photoSettings[id];
+
+    image.style.objectFit =
+        settings.fit;
+
+    image.style.objectPosition =
+        `${settings.horizontal}% ${settings.vertical}%`;
+
+    image.style.transform =
+        `scale(${settings.zoom / 100})`;
+
+    image.style.transformOrigin =
+        `${settings.horizontal}% ${settings.vertical}%`;
+
+}
+
+// Load the selected photograph's settings
+// into the adjustment controls.
+
+function loadPhotoControls() {
+
+    const id = $('photoTarget').value;
+
+    const settings = photoSettings[id];
+
+    $('photoFit').value =
+        settings.fit;
+
+    $('photoZoom').value =
+        settings.zoom;
+
+    $('photoVertical').value =
+        settings.vertical;
+
+    $('photoHorizontal').value =
+        settings.horizontal;
+
+    $('zoomValue').textContent =
+        settings.zoom + '%';
+
+}
+
+// Update the selected photograph.
+
+function updatePhotoFraming() {
+
+    const id = $('photoTarget').value;
+
+    photoSettings[id] = {
+
+        fit: $('photoFit').value,
+
+        zoom: Number($('photoZoom').value),
+
+        vertical:
+            Number($('photoVertical').value),
+
+        horizontal:
+            Number($('photoHorizontal').value)
+
+    };
+
+    $('zoomValue').textContent =
+        photoSettings[id].zoom + '%';
+
+    applyPhotoSettings(id);
+
+}
+
+// Switch between the three photographs.
+
+$('photoTarget').addEventListener(
+    'change',
+    loadPhotoControls
+);
+
+// Live adjustment events.
+
+[
+    'photoFit',
+    'photoZoom',
+    'photoVertical',
+    'photoHorizontal'
+
+].forEach(id => {
+
+    $(id).addEventListener(
+        'input',
+        updatePhotoFraming
+    );
+
+});
+
+// Reset the currently selected photograph.
+
+$('resetPhoto').addEventListener(
+    'click',
+    () => {
+
+        const id = $('photoTarget').value;
+
+        photoSettings[id] =
+            defaultPhotoSettings();
+
+        applyPhotoSettings(id);
+
+        loadPhotoControls();
+
+    }
+);
+
+// Reset framing when a new photo is selected.
+
+[
+    ['exteriorSelect', 'exteriorPhoto'],
+
+    ['interiorOneSelect', 'interiorPhotoOne'],
+
+    ['interiorTwoSelect', 'interiorPhotoTwo']
+
+].forEach(([selectId, imageId]) => {
+
+    $(selectId).addEventListener(
+        'change',
+        () => {
+
+            photoSettings[imageId] =
+                defaultPhotoSettings();
+
+            applyPhotoSettings(imageId);
+
+            if ($('photoTarget').value === imageId) {
+
+                loadPhotoControls();
+
+            }
+
+        }
+    );
+
+});
+
+// Reset all framing when resetting the flyer.
+
+$('resetButton').addEventListener(
+    'click',
+    () => {
+
+        Object.keys(photoSettings).forEach(id => {
+
+            photoSettings[id] =
+                defaultPhotoSettings();
+
+            applyPhotoSettings(id);
+
+        });
+
+        $('photoTarget').value =
+            'exteriorPhoto';
+
+        loadPhotoControls();
+
+    }
+);
+
+loadPhotoControls();
 // ======================================
 // QR CODE
 // ======================================
