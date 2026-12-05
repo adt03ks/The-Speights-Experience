@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unique Upgrades | Angela Speights</title>
+<link rel="icon" href="/favicon.png">
+<style>
+:root{color-scheme:dark;--gold:#d6b477;--cream:#f6e7cc;--line:#a98750}
+*{box-sizing:border-box}body{margin:0;background:#090909;color:#f5f2eb;font:16px/1.6 Arial,Helvetica,sans-serif}body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#080808b8,#080808b8),url('/assets/images/gold-hexagon-background.webp') center/cover no-repeat}a{color:var(--cream);text-decoration:none}header{background:#0b0b0b;border-bottom:1px solid var(--line);padding:16px clamp(16px,3vw,48px)}.brand{font-weight:800;letter-spacing:1px}.brand small{display:block;color:var(--gold);font-size:11px;letter-spacing:1.5px}.toolbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px clamp(12px,3vw,48px);background:#101010;border-bottom:1px solid var(--line)}.actions{display:flex;flex-wrap:wrap;gap:10px}.button{display:inline-flex;align-items:center;padding:10px 16px;border:1px solid var(--line);border-radius:7px;font-weight:700;font-size:14px;background:#181818;color:var(--cream)}.gold{background:linear-gradient(115deg,#a78143,#f0dcb1,#c4a064,#f3dfb5);color:#121212}.button:focus-visible{outline:2px solid white;outline-offset:3px}main{width:100%;padding:24px clamp(8px,2vw,32px) 40px}.heading{text-align:center;margin:0 auto 24px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:bold}h1{font-size:clamp(25px,4vw,48px);line-height:1.15;color:var(--cream);margin:12px 0}.heading p{margin:8px 0;color:#ddd5c6}#documentPages{width:100%;max-width:1600px;margin:auto;display:grid;gap:18px}.pdf-page{margin:0;background:#fff;border:1px solid var(--line);box-shadow:0 12px 35px #0008;overflow:hidden}.pdf-page canvas{display:block;width:100%;height:auto}.pdf-page figcaption{background:#161616;color:var(--cream);font-size:12px;padding:6px 12px;text-align:center}#status{text-align:center;margin:20px auto;max-width:850px;color:var(--cream)}[hidden]{display:none!important}footer{text-align:center;background:#0b0b0b;border-top:1px solid var(--line);padding:25px 16px}footer p{margin:4px 0}@media(max-width:520px){.toolbar{gap:8px}.button{padding:9px 12px;font-size:12px}main{padding-top:18px}.actions{gap:6px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">ANGELA SPEIGHTS<small>PERRY HOMES · RICELAND</small></a></header>
+<nav class="toolbar" aria-label="Document navigation">
+<a id="back" class="button gold" href="/inventory.html">← Back to Property</a>
+<div class="actions"><a class="button" href="/">Home</a><a id="original" class="button" hidden target="_blank" rel="noopener noreferrer">Open Original / Print ↗</a></div>
+</nav>
+<main>
+<section class="heading"><div class="eyebrow">Exceptional details · Distinctive living</div><h1>Unique Upgrades in This Home</h1><p id="address"></p></section>
+<p id="status" role="status" aria-live="polite">Loading property upgrade document…</p>
+<div id="documentPages" aria-label="Property upgrade document pages"></div>
+</main>
+<footer><strong>Angela Speights</strong><p>Perry Homes · Riceland</p><a href="tel:+13468674865">Call Angela Speights · 346-867-4865</a></footer>
+<script type="module">
+const $=id=>document.getElementById(id);
+const slug=new URLSearchParams(location.search).get('slug');
+const validSlug=typeof slug==='string' && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug);
+if(validSlug) $('back').href='/home.html?slug='+encodeURIComponent(slug);
+function safeDocument(value){if(typeof value!=='string'||!value.trim())return null;try{const raw=value.trim();if(!/^https:\/\//i.test(raw)&&!/^\/(?![\/\\])/.test(raw))return null;const url=new URL(raw,location.origin);if(url.protocol!=='https:'||url.username||url.password||(raw.startsWith('/')&&url.origin!==location.origin))return null;return url.href;}catch{return null;}}
+async function start(){
+ if(!validSlug)throw new Error('No property was selected. Return to the inventory library.');
+ const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2.49.4');
+ const db=createClient('https://yyrynwzgtdopoqfognns.supabase.co','sb_publishable_3oyKdqHlHa_x65KULEZBPQ_w_DHMvXA',{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+ const {data,error}=await db.from('inventory_listings').select('title,address,city,state,zip,unique_upgrades_url').eq('slug',slug).eq('status','published').maybeSingle();
+ if(error||!data)throw new Error('This property is not currently available.');
+ $('address').textContent=[data.address,data.city,data.state,data.zip].filter(Boolean).join(', ')||data.title||'';
+ document.title='Unique Upgrades | '+(data.title||data.address||'Property')+' | Angela Speights';
+ const url=safeDocument(data.unique_upgrades_url);
+ if(!url)throw new Error('No upgrade document is currently available for this home.');
+ $('original').href=url;$('original').hidden=false;
+ try{
+  const pdfjs=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.mjs');
+  pdfjs.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.mjs';
+  const pdf=await pdfjs.getDocument({url,isEvalSupported:false}).promise;
+  for(let i=1;i<=pdf.numPages;i++){
+   $('status').textContent='Loading document page '+i+' of '+pdf.numPages+'…';
+   const page=await pdf.getPage(i), base=page.getViewport({scale:1});
+   const width=Math.min(2400,Math.max(1000,$('documentPages').clientWidth*Math.min(devicePixelRatio||1,2)));
+   const scale=Math.min(width/base.width,3000/base.height);
+   const viewport=page.getViewport({scale});
+   const figure=document.createElement('figure');figure.className='pdf-page';
+   const canvas=document.createElement('canvas');canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);canvas.setAttribute('aria-label','PDF page '+i);
+   const caption=document.createElement('figcaption');caption.textContent='Page '+i+' of '+pdf.numPages;
+   await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
+   figure.append(canvas,caption);$('documentPages').append(figure);
+   page.cleanup();
+  }
+  $('status').hidden=true;
+ }catch(error){console.error('PDF display:',error);$('status').textContent='This document could not be displayed fully here. Select Open Original / Print to view the original document.';}
+}
+start().catch(error=>{$('status').textContent=error.message||'Unable to load the upgrade document.';});
+</script>
+</body>
+</html>
