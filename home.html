@@ -317,6 +317,11 @@ footer a { color:var(--gold); }
   .nav { flex-wrap:wrap; }
 }
 </style>
+<link
+    rel="stylesheet"
+    href="/css/preferred-lender.css"
+>
+  <link rel="stylesheet" href="/assets/css/global.css">
 </head>
 
 <body>
@@ -869,5 +874,36 @@ document.addEventListener('visibilitychange',()=>{
 loadHome();
 
 </script>
+
+<script>
+async function loadPreferredLender() {
+    const container = document.getElementById(
+        "preferred-lender-container"
+    );
+
+    if (!container) return;
+
+    try {
+        const response = await fetch(
+            "/components/preferred-lender.html"
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load lender section");
+        }
+
+        container.innerHTML = await response.text();
+
+    } catch (error) {
+        console.error(
+            "Preferred lender section:",
+            error
+        );
+    }
+}
+
+loadPreferredLender();
+</script>
+  
 </body>
 </html>
