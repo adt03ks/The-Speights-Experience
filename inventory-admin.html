@@ -644,7 +644,104 @@ hr {
           </div>
 
         </div>
+<!-- PROPERTY LIFECYCLE -->
 
+<div>
+
+    <label for="lifecycle_status">
+        Property Lifecycle
+    </label>
+
+    <select id="lifecycle_status">
+
+        <option value="unspecified">
+            Select Property Lifecycle
+        </option>
+
+        <option value="preplanned">
+            Pre-Planned Inventory
+        </option>
+
+        <option value="under_construction">
+            Under Construction
+        </option>
+
+        <option value="move_in_ready">
+            Move-In Ready
+        </option>
+
+        <option value="sold">
+            Sold — Keep in Inventory
+        </option>
+
+    </select>
+
+    <div class="hint">
+        Controls availability throughout the
+        inventory website and linked opportunity map.
+    </div>
+
+</div>
+
+<!-- LOT SERIES -->
+
+<div>
+
+    <label for="lot_series">
+        Riceland Lot Series
+    </label>
+
+    <select id="lot_series">
+
+        <option value="">
+            Select Lot Series
+        </option>
+
+        <option value="50">Riceland 50'</option>
+
+        <option value="60">Riceland 60'</option>
+
+        <option value="70">Riceland 70'</option>
+
+        <option value="80">Riceland 80'</option>
+
+    </select>
+
+</div>
+
+<!-- LOT MAP CONNECTION -->
+
+<div id="mapConnectionPanel" class="full hidden">
+
+    <h3>Lot Opportunity Map Connection</h3>
+
+    <p class="hint">
+        Links this inventory home to its existing
+        Riceland 70' homesite marker.
+    </p>
+
+    <label for="map_lot_id">
+        Map Homesite ID
+    </label>
+
+    <input
+        id="map_lot_id"
+        placeholder="Enter the existing map marker ID">
+
+    <label for="map_notes"
+           style="margin-top:15px">
+
+        Optional Map Notes
+
+    </label>
+
+    <textarea
+        id="map_notes"
+        placeholder="Additional buyer-facing homesite information"></textarea>
+
+    <p class="hint" id="mapLifecyclePreview"></p>
+
+</div>
         <div>
 
           <label for="status">Listing Status</label>
@@ -837,32 +934,42 @@ let upgradeUploading = false;
 
 
 const fields = [
-  'title',
-  'slug',
-  'address',
-  'city',
-  'state',
-  'zip',
-  'community',
-  'lot_type',
-  'move_in_availability',
-  'floor_plan',
-  'description',
-  'promo_note',
-  'unique_upgrades_url'
+
+    'title',
+    'slug',
+    'address',
+    'city',
+    'state',
+    'zip',
+    'community',
+    'lot_type',
+    'move_in_availability',
+    'floor_plan',
+    'description',
+    'promo_note',
+    'unique_upgrades_url',
+
+    'lifecycle_status',
+    'map_lot_id',
+    'map_notes'
+
 ];
 
 
 const numberFields = [
-  'original_price',
-  'current_price',
-  'bedrooms',
-  'bathrooms',
-  'square_feet',
-  'lot_square_feet',
-  'story_count',
-  'garage_spaces',
-  'sort_order'
+
+    'original_price',
+    'current_price',
+    'bedrooms',
+    'bathrooms',
+    'square_feet',
+    'lot_square_feet',
+    'story_count',
+    'garage_spaces',
+    'sort_order',
+
+    'lot_series'
+
 ];
 
 const checkboxFields = [
@@ -1284,7 +1391,96 @@ function renderPhotos() {
     box.appendChild(item);
   });
 }
+/* ======================================
+   INVENTORY LIFECYCLE MANAGEMENT
+====================================== */
 
+const lifecycleLabels = {
+
+    unspecified: 'Lifecycle Not Assigned',
+
+    preplanned: 'Pre-Planned Inventory',
+
+    under_construction: 'Under Construction',
+
+    move_in_ready: 'Move-In Ready',
+
+    sold: 'Sold'
+
+};
+
+function updateLifecycleControls() {
+
+    const lifecycle =
+        $('lifecycle_status').value;
+
+    const isSold =
+        lifecycle === 'sold';
+
+    const is70 =
+        Number($('lot_series').value) === 70;
+
+    $('mapConnectionPanel')
+        .classList.toggle('hidden', !is70);
+
+    $('map_notes').readOnly = isSold;
+
+    $('is_featured').disabled = isSold;
+
+    if (isSold) {
+
+        $('is_featured').checked = false;
+
+    }
+
+    const preview =
+        $('mapLifecyclePreview');
+
+    if (isSold) {
+
+        preview.textContent =
+            'Map status: SOLD | Price: Unavailable | ' +
+            'Notes: No Longer Available';
+
+        preview.style.color = '#b4232c';
+
+    } else if (
+        lifecycle === 'under_construction' ||
+        lifecycle === 'move_in_ready'
+    ) {
+
+        preview.textContent =
+            'Map status: Active Inventory — Dark Blue Marker';
+
+        preview.style.color = '#173d72';
+
+    } else if (lifecycle === 'preplanned') {
+
+        preview.textContent =
+            'Map status: Pre-Planned Inventory';
+
+        preview.style.color = '#47784b';
+
+    } else {
+
+        preview.textContent =
+            'Select the current property lifecycle.';
+
+        preview.style.color = '';
+
+    }
+
+}
+
+$('lifecycle_status').addEventListener(
+    'change',
+    updateLifecycleControls
+);
+
+$('lot_series').addEventListener(
+    'change',
+    updateLifecycleControls
+);
 /* PREPARE LISTING DATA */
 
 function buildPayload() {
@@ -1321,7 +1517,28 @@ function buildPayload() {
   if(!currentId) {
     payload.slug=cleanSlug(payload.slug);
   }
+/* NORMALIZE INVENTORY LIFECYCLE */
 
+payload.lifecycle_status =
+    payload.lifecycle_status || 'unspecified';
+
+payload.map_lot_id =
+    payload.map_lot_id?.trim() || null;
+
+payload.map_notes =
+    payload.map_notes?.trim() || null;
+
+if (payload.lot_series !== 70) {
+
+    payload.map_lot_id = null;
+
+}
+
+if (payload.lifecycle_status === 'sold') {
+
+    payload.is_featured = false;
+
+}
   return payload;
 }
 /* ======================================
@@ -1611,6 +1828,10 @@ $('uploadPhotos').addEventListener('click',async()=>{
 
   $('photoFiles').value='';
 
+  $('lifecycle_status').value =
+    listing?.lifecycle_status || 'unspecified';
+
+updateLifecycleControls();
   renderPhotos();
 
   if(added) {
