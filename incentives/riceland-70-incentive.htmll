@@ -1,598 +1,1289 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+
 <head>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102d25">
 
-<title>$50,000 Build Incentive | Perry Homes Riceland 70’ | Angela Speights</title>
+<title>The Signature Build Experience | Riceland 70' | Angela Speights</title>
 
-<meta name="description" content="Explore the exclusive Perry Homes Riceland 70-foot build incentive through Angela Speights: $45,000 price reduction and $5,000 Design Center credit.">
+<meta name="description" content="Discover the exclusive $50,000 Perry Homes Riceland 70-foot build incentive through Angela Speights, featuring a $45,000 price reduction and $5,000 Design Center credit.">
+
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
 
 <style>
 
-/* =========================================
-   GLOBAL STYLING
-========================================= */
+:root {
+  --green:#123d32;
+  --deep:#0c241f;
+  --mint:#d9e7de;
+  --gold:#d8ad5f;
+  --ink:#142b27;
+  --muted:#536560;
+  --cream:#f7f7f2;
+  --line:#dfe8e2;
+}
 
 * {
-    box-sizing: border-box;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
 }
 
 body {
-    margin: 0;
-    background: #102b29;
-    color: #fff9ed;
-    font-family: Arial, sans-serif;
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.65;
+  color:var(--ink);
 }
 
-.flyer {
-    max-width: 1120px;
-    margin: 0 auto;
-    background: #102b29;
-}
-
-/* =========================================
-   LUXURY EDITORIAL HERO
-========================================= */
-
-.hero {
-    display: flex;
-    min-height: 680px;
-}
-
-.editorial {
-    width: 55%;
-    padding: 55px 46px 38px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    background: linear-gradient(
-        145deg,
-        #123c38,
-        #102724 72%
-    );
-}
-
-.portrait {
-    width: 45%;
-    position: relative;
-    background: #d9c7af;
-    overflow: hidden;
-}
-
-.portrait img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    object-fit: cover;
-    object-position: center;
-}
-
-/* =========================================
-   BRANDING AND TYPOGRAPHY
-========================================= */
-
-.brand {
-    font-family: Georgia, serif;
-    font-size: 27px;
-    letter-spacing: .08em;
-    margin: 0;
-}
-
-.eyebrow {
-    font-size: 11px;
-    letter-spacing: .22em;
-    text-transform: uppercase;
-    color: #e5c999;
-    font-weight: bold;
-    line-height: 1.6;
-}
-
-.rule {
-    height: 1px;
-    background: #c4a46e;
-    margin: 24px 0;
-}
-
-.headline {
-    font-family: Georgia, serif;
-    font-weight: 400;
-    font-size: clamp(40px, 5.2vw, 72px);
-    line-height: .98;
-    margin: 0 0 18px;
-    letter-spacing: -.055em;
-}
-
-.headline em {
-    color: #c6dce5;
-    font-weight: 400;
-}
-
-/* =========================================
-   $50,000 INCENTIVE
-========================================= */
-
-.amount {
-    font-family: Georgia, serif;
-    font-size: clamp(65px, 8.7vw, 118px);
-    line-height: 1;
-    letter-spacing: -.07em;
-    color: #f4d6a0;
-    margin: 8px 0;
-}
-
-.offer-label {
-    font-size: 13px;
-    letter-spacing: .24em;
-    text-transform: uppercase;
-    font-weight: bold;
-    margin: 0 0 20px;
-}
-
-/* =========================================
-   INCENTIVE BREAKDOWN
-========================================= */
-
-.breakdown {
-    display: flex;
-    border-top: 1px solid #9d906e;
-    border-bottom: 1px solid #9d906e;
-    padding: 15px 0;
-    margin: 0 0 20px;
-    gap: 15px;
-}
-
-.breakdown div {
-    flex: 1;
-}
-
-.breakdown div + div {
-    border-left: 1px solid #9d906e;
-    padding-left: 15px;
-}
-
-.breakdown strong {
-    font-family: Georgia, serif;
-    font-weight: 400;
-    font-size: 32px;
-    color: #f4d6a0;
-    display: block;
-}
-
-.breakdown span {
-    font-size: 12px;
-    line-height: 1.4;
-}
-
-.condition {
-    font-size: 14px;
-    line-height: 1.5;
-    margin: 0 0 17px;
-}
-
-/* =========================================
-   CALL TO ACTION
-========================================= */
-
-.cta {
-    display: block;
-    text-decoration: none;
-    color: #142b28;
-    background: #efd4a7;
-    padding: 13px 15px;
-    text-align: center;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-}
-
-/* =========================================
-   CONTACT INFORMATION
-========================================= */
-
-.contact {
-    padding: 25px 46px;
-    background: #e1eaf0;
-    color: #15302f;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-.contact h2 {
-    font: 30px Georgia, serif;
-    margin: 0 0 5px;
-}
-
-.contact p {
-    font-size: 12px;
-    line-height: 1.55;
-    margin: 0;
-}
-
-.contact a {
-    color: inherit;
-    text-decoration: none;
-}
-
-/* =========================================
-   LEGAL DISCLAIMER
-========================================= */
-
-.legal {
-    padding: 19px 46px 24px;
-    background: #f8f3e9;
-    color: #353d3b;
-    font-size: 11px;
-    line-height: 1.55;
-}
-
-.legal strong {
-    display: block;
-    text-transform: uppercase;
-    letter-spacing: .12em;
-    margin-bottom: 5px;
-}
-
-.legal p {
-    margin: 0;
-}
-
-/* =========================================
-   PRINT / SAVE AS PDF
-========================================= */
-
-.screen-only {
-    text-align: center;
-    padding: 15px;
-}
-
-.screen-only button {
-    background: transparent;
-    border: 1px solid #e5c999;
-    color: #e5c999;
-    padding: 10px 20px;
-    cursor: pointer;
-    font: inherit;
+a {
+  color:inherit;
 }
 
 a:focus-visible,
 button:focus-visible {
-    outline: 3px solid #b4dbe9;
-    outline-offset: 3px;
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+}
+
+.wrap {
+  width:calc(100% - 36px);
+  max-width:1100px;
+  margin:auto;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.top {
+  background:#fff;
+  border-bottom:1px solid var(--line);
+}
+
+.top .wrap {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:17px 0;
+  gap:18px;
+}
+
+.brand {
+  text-decoration:none;
+  font-weight:900;
+  letter-spacing:1px;
+  font-size:19px;
+}
+
+.brand small {
+  display:block;
+  font-size:10px;
+  font-weight:400;
+  letter-spacing:1.6px;
+  color:var(--muted);
+}
+
+.back,
+.back-link {
+  padding:10px 14px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:700;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+  background:linear-gradient(
+    118deg,
+    var(--deep),
+    var(--green)
+  );
+  color:#fff;
+  padding:72px 0;
+}
+
+.heroGrid {
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:48px;
+  align-items:center;
+}
+
+.eyebrow {
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:12px;
+  color:var(--gold);
+}
+
+h1 {
+  font-size:clamp(38px,5vw,62px);
+  letter-spacing:-1.8px;
+  line-height:1.08;
+  margin:14px 0 22px;
+}
+
+h1 span {
+  color:var(--gold);
+}
+
+.hero p {
+  color:#e1ece7;
+  max-width:600px;
+}
+
+.heroFlyer {
+  width:100%;
+  max-height:570px;
+  object-fit:contain;
+  display:block;
+  box-shadow:0 16px 45px #0005;
+  background:#fff;
+  border-radius:8px;
+}
+
+.flyerLink {
+  display:block;
+  text-decoration:none;
+}
+
+.flyerLink:hover .heroFlyer {
+  box-shadow:0 20px 55px #0007;
+}
+
+.tag {
+  display:inline-block;
+  border:1px solid #c5dacc;
+  background:#ffffff18;
+  border-radius:100px;
+  padding:8px 14px;
+  font-size:13px;
+  font-weight:bold;
+  margin:12px 8px 0 0;
+}
+
+/* =========================================
+   CONTENT SECTIONS
+========================================= */
+
+.section {
+  padding:70px 0;
+}
+
+.tint {
+  background:var(--cream);
+}
+
+.kicker {
+  font-size:12px;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+  color:#806331;
+  font-weight:800;
+}
+
+h2 {
+  font-size:clamp(28px,3.5vw,42px);
+  line-height:1.2;
+  letter-spacing:-.8px;
+  margin:12px 0 20px;
+}
+
+.lead {
+  max-width:800px;
+  color:var(--muted);
+}
+
+/* =========================================
+   INCENTIVE CARDS
+========================================= */
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+  margin-top:30px;
+}
+
+.card {
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fff;
+  padding:28px;
+  box-shadow:0 4px 15px #00000008;
+}
+
+.card.feature {
+  border:2px solid #bca36e;
+}
+
+.card .type {
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:#657b70;
+}
+
+.rate {
+  font-size:43px;
+  font-weight:900;
+  color:var(--green);
+  line-height:1.15;
+  margin:17px 0 6px;
+}
+
+.card h3 {
+  font-size:19px;
+  line-height:1.3;
+  margin:7px 0;
+}
+
+.card p {
+  font-size:14px;
+  color:var(--muted);
+}
+
+.detail {
+  border-top:1px solid var(--line);
+  margin-top:18px;
+  padding-top:17px;
+  font-size:13px;
+}
+
+/* =========================================
+   TOTAL INCENTIVE BLOCK
+========================================= */
+
+.offerBlock {
+  background:var(--green);
+  color:#fff;
+  border-radius:14px;
+  padding:35px;
+  margin-top:32px;
+  display:flex;
+  justify-content:space-between;
+  gap:25px;
+  align-items:center;
+}
+
+.offerBlock strong {
+  display:block;
+  font-size:clamp(30px,4vw,48px);
+  line-height:1.15;
+  color:#efcd91;
+}
+
+.offerBlock p {
+  margin:9px 0 0;
+  color:#e0ece4;
+}
+
+.offerBlock .action {
+  flex-shrink:0;
+}
+
+/* =========================================
+   IMPORTANT DISCLOSURES
+========================================= */
+
+.notice {
+  background:#fff7e7;
+  border-left:5px solid var(--gold);
+  padding:22px 26px;
+  border-radius:7px;
+  margin-top:28px;
+  font-size:14px;
+}
+
+.notice strong {
+  display:block;
+  margin-bottom:6px;
+}
+
+/* =========================================
+   ELIGIBILITY
+========================================= */
+
+.checkGrid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+  align-items:start;
+}
+
+.checkGrid ul {
+  padding-left:21px;
+}
+
+.checkGrid li {
+  margin:13px 0;
+}
+
+.mutedPanel {
+  border:1px solid var(--line);
+  padding:24px;
+  border-radius:12px;
+  background:#fff;
+}
+
+.mutedPanel h3 {
+  margin-top:0;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.action {
+  display:inline-block;
+  background:var(--gold);
+  color:var(--deep);
+  font-weight:900;
+  padding:15px 24px;
+  border-radius:6px;
+  text-decoration:none;
+}
+
+.action.secondary {
+  background:var(--green);
+  color:#fff;
+}
+
+.action:hover {
+  filter:brightness(1.08);
+}
+
+/* =========================================
+   FINAL CALL TO ACTION
+========================================= */
+
+.cta {
+  text-align:center;
+  background:var(--deep);
+  color:#fff;
+  padding:65px 20px;
+}
+
+.cta p {
+  max-width:700px;
+  margin:0 auto 26px;
+  color:#d8e8de;
+}
+
+.cta .action {
+  margin:6px;
+}
+
+.fine {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.8;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+  padding:26px 16px;
+  text-align:center;
+  background:#061a16;
+  color:#c8d8cf;
+  font-size:12px;
+}
+
+.footer a {
+  color:#f2d49b;
 }
 
 /* =========================================
    MOBILE RESPONSIVE DESIGN
 ========================================= */
 
-@media (max-width: 680px) {
+@media(max-width:850px) {
 
-    .hero {
-        display: flex;
-        flex-direction: column;
-        min-height: 0;
-    }
+  .heroGrid,
+  .checkGrid {
+    grid-template-columns:1fr;
+  }
 
-    .editorial,
-    .portrait {
-        width: 100%;
-    }
+  .heroFlyer {
+    max-width:420px;
+    margin:auto;
+  }
 
-    .editorial {
-        padding: 32px 24px;
-    }
+  .cards {
+    grid-template-columns:1fr;
+  }
 
-    .portrait {
-        height: auto;
-        aspect-ratio: 2/3;
-    }
+  .offerBlock {
+    display:block;
+  }
 
-    .contact {
-        align-items: flex-start;
-        flex-direction: column;
-        padding: 24px;
-    }
+  .offerBlock .action {
+    margin-top:20px;
+  }
 
-    .legal {
-        padding: 20px 24px;
-    }
-
-    .headline {
-        font-size: 52px;
-    }
-
-    .amount {
-        font-size: 88px;
-    }
 }
 
-/* =========================================
-   PRINT-READY US LETTER PDF
-========================================= */
+@media(max-width:520px) {
 
-@page {
-    size: letter;
-    margin: 0;
-}
+  .top .wrap {
+    align-items:flex-start;
+    flex-direction:column;
+  }
 
-@media print {
+  .hero {
+    padding:45px 0;
+  }
 
-    * {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-    }
+  .section {
+    padding:46px 0;
+  }
 
-    body,
-    .flyer {
-        width: 8.5in;
-        max-width: none;
-        margin: 0;
-    }
+  .rate {
+    font-size:38px;
+  }
 
-    .hero {
-        display: flex;
-        flex-direction: row;
-        min-height: 0;
-        height: 8.05in;
-    }
+  .offerBlock {
+    padding:25px;
+  }
 
-    .editorial {
-        width: 55%;
-        padding: 30px 26px;
-    }
+  .action {
+    max-width:100%;
+  }
 
-    .portrait {
-        width: 45%;
-        height: auto;
-        aspect-ratio: auto;
-    }
-
-    .brand {
-        font-size: 23px;
-    }
-
-    .headline {
-        font-size: 51px;
-    }
-
-    .amount {
-        font-size: 85px;
-    }
-
-    .rule {
-        margin: 17px 0;
-    }
-
-    .breakdown strong {
-        font-size: 27px;
-    }
-
-    .condition {
-        font-size: 13px;
-    }
-
-    .contact {
-        height: 1.12in;
-        padding: 15px 26px;
-        flex-direction: row;
-    }
-
-    .contact h2 {
-        font-size: 25px;
-    }
-
-    .contact p {
-        font-size: 11px;
-    }
-
-    .legal {
-        padding: 14px 26px;
-        font-size: 10px;
-        line-height: 1.45;
-    }
-
-    .screen-only {
-        display: none;
-    }
 }
 
 </style>
+
 </head>
 
 <body>
 
-<main class="flyer">
+<!-- =========================================
+     HEADER
+========================================= -->
 
-    <!-- =====================================
-         EXCLUSIVE INCENTIVE HERO
-    ====================================== -->
+<header class="top">
 
-    <section class="hero"
-             aria-label="Exclusive build incentive">
+  <div class="wrap">
 
-        <div class="editorial">
+    <a class="brand"
+       href="https://angelaspeights.com">
 
-            <p class="brand">
-                PERRY HOMES
-            </p>
+      ANGELA SPEIGHTS
 
-            <p class="eyebrow">
-                Riceland · Mont Belvieu, Texas
-                <br>
-                70-Foot Exclusive
-            </p>
+      <small>
+        NEW HOME SALES · PERRY HOMES
+      </small>
 
-            <div class="rule"></div>
+    </a>
 
-            <h1 class="headline">
-                Your vision.
-                <br>
-                <em>Your address.</em>
-            </h1>
+    <a href="/incentives.html"
+       class="back-link"
+       data-page-back>
 
-            <p class="amount">
-                $50,000
-            </p>
+      ← Back
 
-            <p class="offer-label">
-                Exclusive Build Incentive
-            </p>
+    </a>
 
-            <!-- INCENTIVE BREAKDOWN -->
+  </div>
 
-            <div class="breakdown">
+</header>
 
-                <div>
-                    <strong>$45,000</strong>
-                    <span>Price Reduction</span>
-                </div>
+<main>
 
-                <div>
-                    <strong>$5,000</strong>
-                    <span>Design Center Credit</span>
-                </div>
+<!-- =========================================
+     SIGNATURE BUILD EXPERIENCE HERO
+========================================= -->
 
-            </div>
+<section class="hero">
 
-            <p class="condition">
+  <div class="wrap heroGrid">
 
-                Make your new home uniquely yours.
+    <div>
 
-                <br>
+      <div class="eyebrow">
 
-                <b>
-                    Request this exclusive offer at the
-                    time of contract through Angela Speights.
-                </b>
+        Perry Homes · Riceland 70' Exclusive
 
-            </p>
+      </div>
 
-            <a class="cta"
-               href="tel:+13468674865">
+      <h1>
 
-                Contact Angela for Exclusive Access
+        The Signature
+        Build Experience
 
-            </a>
+        <br>
+
+        <span>$50,000 Exclusive</span>
+
+      </h1>
+
+      <p>
+
+        Your vision. Your style.
+        Your signature address.
+
+      </p>
+
+      <p>
+
+        Experience the luxury of building a Perry
+        home designed around your lifestyle in
+        Riceland, Mont Belvieu, Texas.
+
+        Unlock an exclusive $50,000 build incentive
+        that combines exceptional purchase savings
+        with the opportunity to personalize the
+        finishes and details that make your home
+        uniquely yours.
+
+      </p>
+
+      <div class="tag">
+
+        $45,000 Price Reduction
+
+      </div>
+
+      <div class="tag">
+
+        $5,000 Design Center Credit
+
+      </div>
+
+      <div class="tag">
+
+        Exclusive 70-Foot New Builds
+
+      </div>
+
+      <p style="font-size:13px;margin-top:24px">
+
+        Exclusive access through Angela Speights.
+
+        Offer must be requested at the time of
+        contract and cannot be combined with
+        any other offer.
+
+        Subject to builder approval, availability,
+        eligibility and applicable terms.
+
+      </p>
+
+    </div>
+
+    <div>
+
+      <a class="flyerLink"
+         href="../images/riceland-70-incentive.png"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Open full-size Riceland incentive flyer">
+
+        <img
+          class="heroFlyer"
+          src="../images/riceland-70-incentive.png"
+          alt="Perry Homes Riceland 70-foot exclusive $50,000 build incentive featuring Angela Speights"
+          fetchpriority="high">
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================================
+     INCENTIVE BREAKDOWN
+========================================= -->
+
+<section class="section" id="incentive">
+
+  <div class="wrap">
+
+    <div class="kicker">
+
+      Exceptional Savings · Personalized Luxury
+
+    </div>
+
+    <h2>
+
+      Extraordinary Value.
+      Designed Around You.
+
+    </h2>
+
+    <p class="lead">
+
+      The Signature Build Experience combines
+      two valuable opportunities into one
+      exclusive $50,000 incentive for qualifying
+      Perry Homes 70-foot new-build contracts
+      in Riceland.
+
+      Enjoy a substantial reduction in your
+      home's purchase price while reserving
+      additional value for eligible personalized
+      Design Center selections.
+
+    </p>
+
+    <div class="cards">
+
+      <!-- PURCHASE PRICE REDUCTION -->
+
+      <article class="card feature">
+
+        <div class="type">
+
+          Exceptional Purchase Savings
 
         </div>
 
-        <!-- ANGELA DOORWAY IMAGE -->
+        <div class="rate">
 
-        <div class="portrait">
-
-            <img
-                src="images/Angela-Doorway.png"
-                alt="Angela Speights welcoming you into a luxury home"
-            >
+          $45,000
 
         </div>
 
-    </section>
+        <h3>
 
-    <!-- =====================================
-         CONTACT INFORMATION
-    ====================================== -->
+          Purchase Price Reduction
 
-    <section class="contact"
-             aria-label="Contact Angela Speights">
-
-        <div>
-
-            <h2>Angela Speights</h2>
-
-            <p>
-                New Home Sales Professional · Perry Homes
-                <br>
-                12002 Grassy Bend Drive, Mont Belvieu, TX
-            </p>
-
-        </div>
+        </h3>
 
         <p>
 
-            <a href="tel:+13468674865">
-                346-867-4865
-            </a>
-
-            <br>
-
-            <a href="mailto:Angela.Speights@PerryHomes.com">
-                Angela.Speights@PerryHomes.com
-            </a>
+          Receive a $45,000 reduction toward
+          the purchase price of your qualifying
+          Perry Homes 70-foot new build in Riceland.
 
         </p>
 
-    </section>
+        <p>
 
-    <!-- =====================================
-         LEGAL TERMS AND CONDITIONS
-    ====================================== -->
+          Experience the opportunity to invest
+          in a beautifully designed new home
+          while benefiting from significant
+          purchase price savings.
 
-    <footer class="legal">
+        </p>
+
+        <div class="detail">
+
+          The price reduction is applied to
+          the qualifying purchase transaction
+          in accordance with the written
+          purchase agreement.
+
+          It is not a cash rebate or payment
+          to the purchaser.
+
+        </div>
+
+      </article>
+
+      <!-- DESIGN CENTER CREDIT -->
+
+      <article class="card">
+
+        <div class="type">
+
+          Personalized Design Experience
+
+        </div>
+
+        <div class="rate">
+
+          $5,000
+
+        </div>
+
+        <h3>
+
+          Design Center Credit
+
+        </h3>
+
+        <p>
+
+          Bring your personal style to life
+          with a $5,000 Design Center credit
+          toward eligible selections.
+
+        </p>
+
+        <p>
+
+          Explore beautiful finishes, distinctive
+          details and personalized design
+          opportunities that reflect your
+          individual taste and lifestyle.
+
+        </p>
+
+        <div class="detail">
+
+          Design Center credit is subject to
+          eligible selections, availability
+          and applicable Perry Homes policies.
+
+          Credit has no cash redemption value.
+
+        </div>
+
+      </article>
+
+    </div>
+
+    <div class="notice">
+
+      <strong>
+
+        Exclusive Offer · Cannot Be Combined
+
+      </strong>
+
+      The $45,000 purchase price reduction and
+      $5,000 Design Center credit are components
+      of one combined $50,000 incentive.
+
+      This incentive cannot be combined with
+      any other offer, promotion or incentive.
+
+      Buyers must contact Angela Speights for
+      exclusive access and request this offer
+      at the time of contract.
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================================
+     TOTAL INCENTIVE
+========================================= -->
+
+<section class="section tint" id="signature-build">
+
+  <div class="wrap">
+
+    <div class="kicker">
+
+      Your Vision · Your Signature Address
+
+    </div>
+
+    <h2>
+
+      More Than a Home.
+      A Reflection of You.
+
+    </h2>
+
+    <p class="lead">
+
+      Building a new home is an opportunity
+      to create a space that complements the
+      way you live, entertain and make memories.
+
+      Explore Perry Homes 70-foot floor plans,
+      available homesites, architectural
+      possibilities and personalized design
+      opportunities in Riceland.
+
+    </p>
+
+    <div class="offerBlock">
+
+      <div>
+
+        <span style="
+          text-transform:uppercase;
+          font-weight:800;
+          letter-spacing:1.5px;
+          font-size:12px;
+        ">
+
+          Total Exclusive Build Incentive
+
+        </span>
 
         <strong>
-            Offer Terms &amp; Conditions
+
+          $50,000
+
         </strong>
 
         <p>
 
-            Offer applies only to qualifying new-build
-            contracts for Perry Homes 70-foot homesites
-            in Riceland, subject to builder approval,
-            availability and applicable contract terms.
-
-            The $50,000 total incentive consists of a
-            $45,000 purchase price reduction and a
-            $5,000 Design Center credit; it is not a
-            cash rebate and has no cash redemption value.
-
-            Design Center credit is subject to eligible
-            selections and applicable builder policies.
-
-            Buyer must contact Angela Speights for access
-            and request the offer at the time of contract.
-
-            Cannot be combined with any other offer,
-            promotion or incentive.
-
-            Not applicable to previously executed contracts.
-
-            Offer is subject to change or withdrawal
-            prior to contract without notice.
-
-            Final eligibility and incentive terms must
-            be confirmed in the written purchase agreement.
-
-            Images are illustrative.
-
-            Equal Housing Opportunity.
+          Exceptional homes.
+          Personalized luxury.
+          Extraordinary value.
 
         </p>
 
-    </footer>
+      </div>
+
+      <a class="action"
+         href="mailto:Angela.Speights@perryhomes.com?subject=Riceland%2070%20Signature%20Build%20Experience">
+
+        Unlock My Exclusive Offer ↗
+
+      </a>
+
+    </div>
+
+    <p class="fine">
+
+      Total advertised incentive consists of
+      a $45,000 purchase price reduction and
+      a $5,000 Design Center credit.
+
+      Offer is subject to qualifying new-build
+      contract requirements, builder approval
+      and availability.
+
+    </p>
+
+  </div>
+
+</section>
+
+<!-- =========================================
+     ELIGIBILITY AND PERSONALIZED GUIDANCE
+========================================= -->
+
+<section class="section">
+
+  <div class="wrap checkGrid">
+
+    <div>
+
+      <div class="kicker">
+
+        Important Offer Qualifications
+
+      </div>
+
+      <h2>
+
+        How to Unlock Your
+        Exclusive Build Incentive
+
+      </h2>
+
+      <ul>
+
+        <li>
+
+          <strong>Community:</strong>
+
+          Riceland in Mont Belvieu, Texas.
+
+        </li>
+
+        <li>
+
+          <strong>Exclusive product line:</strong>
+
+          Qualifying Perry Homes 70-foot new builds.
+
+        </li>
+
+        <li>
+
+          <strong>Total incentive:</strong>
+
+          $50,000 in combined purchase price
+          reduction and Design Center credit.
+
+        </li>
+
+        <li>
+
+          <strong>Exclusive access:</strong>
+
+          Contact Angela Speights directly
+          to request this incentive.
+
+        </li>
+
+        <li>
+
+          <strong>Contract requirement:</strong>
+
+          Offer must be requested at the
+          time of contract.
+
+        </li>
+
+        <li>
+
+          <strong>Combination restrictions:</strong>
+
+          Cannot be combined with any other
+          offer, promotion or incentive.
+
+        </li>
+
+        <li>
+
+          <strong>Availability:</strong>
+
+          Subject to builder approval,
+          eligible homesites, plans and
+          applicable written contract terms.
+
+        </li>
+
+      </ul>
+
+    </div>
+
+    <!-- PERSONALIZED BUILD GUIDANCE -->
+
+    <aside class="mutedPanel">
+
+      <div class="kicker">
+
+        Your Personalized Building Experience
+
+      </div>
+
+      <h3 style="margin-top:12px">
+
+        Let's Design Your Next Chapter
+
+      </h3>
+
+      <p>
+
+        Every homebuyer's vision is different.
+
+        Angela can help you discover available
+        opportunities within the Perry Homes
+        Riceland 70-foot collection and guide
+        you through the new-home building process.
+
+      </p>
+
+      <ul>
+
+        <li>
+
+          Explore available 70-foot homesites
+
+        </li>
+
+        <li>
+
+          Discover your preferred floor plan
+
+        </li>
+
+        <li>
+
+          Review available structural options
+
+        </li>
+
+        <li>
+
+          Explore personalized design selections
+
+        </li>
+
+        <li>
+
+          Understand your purchase price
+          and incentive opportunities
+
+        </li>
+
+        <li>
+
+          Arrange a personalized model home tour
+
+        </li>
+
+      </ul>
+
+      <p>
+
+        Your home should be more than
+        a beautiful address.
+
+        It should be a reflection of your
+        lifestyle, aspirations and future.
+
+      </p>
+
+      <a class="action secondary"
+         href="mailto:Angela.Speights@perryhomes.com?subject=Personalized%20Riceland%2070%20Build%20Consultation">
+
+        Explore My Build Options ↗
+
+      </a>
+
+    </aside>
+
+  </div>
+
+</section>
+
+<!-- =========================================
+     PROMOTIONAL FLYER
+========================================= -->
+
+<section class="section tint">
+
+  <div class="wrap">
+
+    <div class="kicker">
+
+      Exclusive Promotional Material
+
+    </div>
+
+    <h2>
+
+      The Signature Build Experience Flyer
+
+    </h2>
+
+    <p class="lead">
+
+      View the complete Riceland 70-foot
+      exclusive incentive flyer, featuring
+      the $50,000 incentive breakdown,
+      contact information and important
+      offer terms.
+
+    </p>
+
+    <a class="action secondary"
+       href="../images/riceland-70-incentive.png"
+       target="_blank"
+       rel="noopener noreferrer">
+
+      Open Flyer Image ↗
+
+    </a>
+
+    <a class="action"
+       href="../images/riceland-70-incentive.png"
+       download="riceland-70-incentive.png"
+       style="margin:8px 0">
+
+      Download Flyer ↓
+
+    </a>
+
+    <p class="fine">
+
+      Contact Angela Speights to confirm
+      current availability, qualifying
+      opportunities and complete offer
+      terms before making a purchase decision.
+
+    </p>
+
+  </div>
+
+</section>
+
+<!-- =========================================
+     FINAL CALL TO ACTION
+========================================= -->
+
+<section class="cta">
+
+  <div class="wrap">
+
+    <div class="eyebrow">
+
+      Your Signature Address Awaits
+
+    </div>
+
+    <h2>
+
+      Exceptional Savings.
+      Extraordinary Living.
+
+    </h2>
+
+    <p>
+
+      Let's explore the possibilities of
+      building your next Perry home in Riceland.
+
+      Contact Angela Speights to discover
+      available 70-foot homesites, explore
+      beautiful floor plans and request
+      exclusive access to the $50,000
+      Signature Build Experience.
+
+    </p>
+
+    <a class="action"
+       href="mailto:Angela.Speights@perryhomes.com?subject=Unlock%20My%20Exclusive%20Riceland%2050000%20Build%20Incentive">
+
+      Unlock My Exclusive Offer ↗
+
+    </a>
+
+    <a class="action secondary"
+       href="tel:+13468674865">
+
+      Call Angela · 346-867-4865
+
+    </a>
+
+    <a class="action secondary"
+       href="/incentives.html">
+
+      Explore All Incentives
+
+    </a>
+
+  </div>
+
+</section>
+
+<!-- =========================================
+     ADVERTISING DISCLOSURES
+========================================= -->
+
+<div class="wrap fine"
+     style="padding:27px 0 38px">
+
+  <strong>
+
+    Advertising Disclosure:
+
+  </strong>
+
+  The advertised $50,000 Signature Build
+  Experience incentive applies only to
+  qualifying Perry Homes 70-foot new-build
+  contracts in Riceland, Mont Belvieu, Texas.
+
+  The total advertised incentive consists
+  of a $45,000 purchase price reduction
+  and a $5,000 Design Center credit.
+
+  The incentive is not a cash rebate,
+  closing cost credit, financing incentive
+  or unrestricted payment to the purchaser.
+
+  Design Center credit is subject to eligible
+  selections, availability and applicable
+  builder policies and has no cash redemption
+  value.
+
+  Purchasers must contact Angela Speights
+  for access to this incentive and request
+  the offer at the time of contract.
+
+  This offer cannot be combined with any
+  other offer, promotion or incentive.
+
+  Offer is not applicable to previously
+  executed contracts or inventory purchases.
+
+  All offers are subject to builder approval,
+  eligible homesites, qualifying floor plans,
+  availability and applicable purchase
+  agreement terms.
+
+  Pricing, specifications, availability
+  and incentives are subject to change
+  or withdrawal without notice prior
+  to execution of a purchase agreement.
+
+  Images and promotional materials are
+  illustrative and may depict optional
+  features, upgrades or selections not
+  included in the standard purchase price.
+
+  No particular homesite, floor plan,
+  design selection or purchase opportunity
+  is guaranteed by this advertisement.
+
+  Final incentive eligibility, application
+  and all purchase terms must be confirmed
+  in the written purchase agreement.
+
+  Equal Housing Opportunity.
+
+</div>
 
 </main>
 
 <!-- =========================================
-     PRINT / DOWNLOAD PDF BUTTON
-========================================== -->
+     FOOTER
+========================================= -->
 
-<div class="screen-only">
+<footer class="footer">
 
-    <button type="button"
-            onclick="window.print()">
+  Angela Speights · New Home Sales Professional · Perry Homes
 
-        Print / Save as PDF
+  <br>
 
-    </button>
+  12002 Grassy Bend Drive · Mont Belvieu, Texas
 
-</div>
+  <br>
+
+  <a href="tel:+13468674865">
+
+    346-867-4865
+
+  </a>
+
+  &nbsp; | &nbsp;
+
+  <a href="mailto:Angela.Speights@perryhomes.com">
+
+    Angela.Speights@PerryHomes.com
+
+  </a>
+
+  <br>
+
+  <a href="https://angelaspeights.com">
+
+    AngelaSpeights.com
+
+  </a>
+
+</footer>
+
+<!-- SHARED PAGE NAVIGATION -->
+
+<script src="/assets/page-navigation.js"></script>
 
 </body>
 </html>
