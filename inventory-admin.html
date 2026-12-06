@@ -622,35 +622,80 @@ hr {
 
         </div>
 
-        <div class="full">
+       
+<div class="full">
 
-          <strong>Incentive Detail-Page Links</strong>
+    <strong>
+        Applicable Property Incentives
+    </strong>
 
-          <div class="check">
-            <input id="appliances_link"
-                   type="checkbox">
-            <label for="appliances_link">
-              Home Appliance Package
-            </label>
-          </div>
+    <p style="
+        font-size:13px;
+        color:#64756d;
+        margin:8px 0 14px;
+    ">
 
-          <div class="check">
-            <input id="financing_link"
-                   type="checkbox">
-            <label for="financing_link">
-              Special Financing &amp; Interest Rates
-            </label>
-          </div>
+        Select the published incentives that apply
+        to this property.
 
-          <div class="check">
-            <input id="realtor_link"
-                   type="checkbox">
-            <label for="realtor_link">
-              Realtor Rewards (Agents)
-            </label>
-          </div>
+        New incentives will automatically appear
+        after they are published in the
+        Incentives Content Manager.
 
-        </div>
+    </p>
+
+    <div id="dynamicIncentives"
+         style="
+            padding:16px;
+            border:1px solid #dfe8e2;
+            border-radius:10px;
+            background:#f7f9f7;
+         ">
+
+        Loading available incentives...
+
+    </div>
+
+    <p id="incentiveSelectionStatus"
+       style="
+          font-size:12px;
+          color:#64756d;
+          margin-top:8px;
+       ">
+    </p>
+
+    <a href="/content-admin.html"
+       target="_blank"
+       rel="noopener noreferrer"
+       style="
+          display:inline-block;
+          margin-top:10px;
+          color:#123d32;
+          font-size:13px;
+          font-weight:700;
+       ">
+
+        Manage Available Incentives ↗
+
+    </a>
+
+    <!-- PRESERVE EXISTING DATABASE FIELDS -->
+
+    <div hidden>
+
+        <input id="appliances_link"
+               type="checkbox">
+
+        <input id="financing_link"
+               type="checkbox">
+
+        <input id="realtor_link"
+               type="checkbox">
+
+    </div>
+
+</div>
+
 <!-- PROPERTY LIFECYCLE -->
 
 <div>
@@ -911,6 +956,12 @@ hr {
 import { createClient }
 from 'https://esm.sh/@supabase/supabase-js@2.49.4';
 
+  import {
+    loadPublishedIncentives,
+    getAssignedIncentiveIds,
+    renderIncentiveCheckboxes,
+    collectSelectedIncentiveIds
+} from './assets/inventory-incentives.js';
 /*
   SUPABASE CONFIGURATION
 
@@ -937,7 +988,34 @@ let currentPhotos = [];
 let currentListings = [];
 let editorVersion = 0;
 let upgradeUploading = false;
+// DYNAMIC INCENTIVE CATALOG
 
+let publishedIncentives = [];
+let incentiveCatalogLoaded = false;
+
+async function refreshIncentiveCatalog() {
+
+    incentiveCatalogLoaded = false;
+
+    try {
+
+        publishedIncentives =
+            await loadPublishedIncentives(supabase);
+
+        incentiveCatalogLoaded = true;
+
+    } catch (error) {
+
+        console.error(
+            'Incentive catalog unavailable:',
+            error
+        );
+
+        incentiveCatalogLoaded = false;
+
+    }
+
+}
 
 const mapHomesites = [{"key": "12431-sunchase-drive", "address": "12431 Sunchase Drive", "legacy": "12431", "status": "sold"}, {"key": "12427-sunchase-drive", "address": "12427 Sunchase Drive", "legacy": "12427", "status": "sold"}, {"key": "12423-sunchase-drive", "address": "12423 Sunchase Drive", "legacy": "12423", "status": "sold"}, {"key": "12415-sunchase-drive", "address": "12415 Sunchase Drive", "legacy": "12415", "status": "sold"}, {"key": "12407-sunchase-drive", "address": "12407 Sunchase Drive", "legacy": "12407", "status": "available"}, {"key": "12331-sunchase-drive", "address": "12331 Sunchase Drive", "legacy": "12331", "status": "sold"}, {"key": "12327-sunchase-drive", "address": "12327 Sunchase Drive", "legacy": "12327", "status": "sold"}, {"key": "12323-sunchase-drive", "address": "12323 Sunchase Drive", "legacy": "12323", "status": "available"}, {"key": "12319-sunchase-drive", "address": "12319 Sunchase Drive", "legacy": "12319", "status": "available"}, {"key": "12315-sunchase-drive", "address": "12315 Sunchase Drive", "legacy": "12315", "status": "available"}, {"key": "12307-sunchase-drive", "address": "12307 Sunchase Drive", "legacy": "12307", "status": "sold"}, {"key": "12223-sunchase-drive", "address": "12223 Sunchase Drive", "legacy": "12223", "status": "available"}, {"key": "12219-sunchase-drive", "address": "12219 Sunchase Drive", "legacy": "3130S-E1", "status": "preplanned"}, {"key": "12215-sunchase-drive", "address": "12215 Sunchase Drive", "legacy": "3566W-E70", "status": "preplanned"}, {"key": "12211-sunchase-drive", "address": "12211 Sunchase Drive", "legacy": "12211", "status": "available"}, {"key": "12207-sunchase-drive", "address": "12207 Sunchase Drive", "legacy": "12207", "status": "available"}, {"key": "12203-sunchase-drive", "address": "12203 Sunchase Drive", "legacy": "12203", "status": "available"}, {"key": "12314-sunchase-drive", "address": "12314 Sunchase Drive", "legacy": "12314", "status": "available"}, {"key": "12310-sunchase-drive", "address": "12310 Sunchase Drive", "legacy": "12310", "status": "available"}, {"key": "12227-jacob-lane", "address": "12227 Jacob Lane", "legacy": "4296W-E1", "status": "preplanned"}, {"key": "12208-sunchase-drive", "address": "12208 Sunchase Drive", "legacy": "12208", "status": "available"}, {"key": "12204-sunchase-drive", "address": "12204 Sunchase Drive", "legacy": "12204", "status": "sold"}, {"key": "12247-lake-view-lane", "address": "12247 Lake View Lane", "legacy": "12247", "status": "available"}, {"key": "12243-lake-view-lane", "address": "12243 Lake View Lane", "legacy": "12243", "status": "available"}, {"key": "12230-jacob-lane", "address": "12230 Jacob Lane", "legacy": "4132W-E70", "status": "inventory"}, {"key": "12226-jacob-lane", "address": "12226 Jacob Lane", "legacy": "3566W-E50", "status": "inventory"}, {"key": "12231-lake-view-boulevard", "address": "12231 Lake View Boulevard", "legacy": "3057W-E70", "status": "preplanned"}, {"key": "12227-lake-view-boulevard", "address": "12227 Lake View Boulevard", "legacy": "12227", "status": "available"}, {"key": "12218-jacob-lane", "address": "12218 Jacob Lane", "legacy": "4891W-E34", "status": "inventory"}, {"key": "12215-lake-view-boulevard", "address": "12215 Lake View Boulevard", "legacy": "12215", "status": "available"}, {"key": "12211-lake-view-boulevard", "address": "12211 Lake View Boulevard", "legacy": "12211", "status": "available"}, {"key": "12206-jacob-lane", "address": "12206 Jacob Lane", "legacy": "3566W-E1", "status": "inventory"}, {"key": "12202-jacob-lane", "address": "12202 Jacob Lane", "legacy": "12202", "status": "available"}];
 for(const lot of mapHomesites) $('map_lot_id').add(new Option(lot.address,lot.key));
@@ -1062,9 +1140,11 @@ async function checkLogin() {
     'Signed in: ' +
     (user.email || 'authorized administrator');
 
-  showApp(true);
+ showApp(true);
 
-  await loadListings();
+await refreshIncentiveCatalog();
+
+await loadListings();
 }
 
 $('loginForm').addEventListener(
@@ -1220,6 +1300,36 @@ async function loadListings() {
   message(currentListings.length+' home(s) loaded.');
 }
 
+function updateIncentiveSelectionStatus() {
+
+    if (!incentiveCatalogLoaded) {
+        return;
+    }
+
+    const selected =
+        collectSelectedIncentiveIds(
+            $('dynamicIncentives')
+        );
+
+    const count = selected.length;
+
+    $('incentiveSelectionStatus').textContent =
+
+        count +
+
+        (
+            count === 1
+                ? ' incentive selected'
+                : ' incentives selected'
+        );
+
+}
+
+$('dynamicIncentives').addEventListener(
+    'change',
+    updateIncentiveSelectionStatus
+);
+
 /* OPEN EDITOR */
 
 function openEditor(listing=null) {
@@ -1273,6 +1383,39 @@ function openEditor(listing=null) {
     $(field).checked=Boolean(listing?.[field]);
   }
 
+
+// =============================================
+// DISPLAY PROPERTY INCENTIVE SELECTIONS
+// =============================================
+
+if (incentiveCatalogLoaded) {
+
+    const assignedIds =
+        getAssignedIncentiveIds(
+            listing,
+            publishedIncentives
+        );
+
+    renderIncentiveCheckboxes(
+        $('dynamicIncentives'),
+        publishedIncentives,
+        assignedIds
+    );
+
+    updateIncentiveSelectionStatus();
+
+} else {
+
+    $('dynamicIncentives').textContent =
+        'Unable to load published incentives. ' +
+        'Refresh the page to try again.';
+
+    $('incentiveSelectionStatus').textContent =
+        'Existing incentive assignments will be preserved.';
+
+}
+
+  
   $('highlights').value=
     Array.isArray(listing?.highlights)
       ? listing.highlights.join('\n')
@@ -1533,6 +1676,63 @@ function buildPayload() {
     payload[field]=$(field).checked;
   }
 
+
+// =============================================
+// SAVE DYNAMIC INCENTIVE ASSIGNMENTS
+// =============================================
+
+if (incentiveCatalogLoaded) {
+
+    payload.incentive_ids =
+        collectSelectedIncentiveIds(
+            $('dynamicIncentives')
+        );
+
+    // Synchronize legacy fields when their matching
+    // published incentive can be identified uniquely.
+
+    const legacyKeywords = {
+
+        appliances_link: 'appliance',
+
+        financing_link: 'financing',
+
+        realtor_link: 'realtor'
+
+    };
+
+    for (const [field, keyword] of
+        Object.entries(legacyKeywords)) {
+
+        const matches =
+            publishedIncentives.filter(card => {
+
+                const text = [
+                    card.id,
+                    card.title
+                ]
+                .filter(Boolean)
+                .join(' ')
+                .toLowerCase();
+
+                return text.includes(keyword);
+
+            });
+
+        if (matches.length === 1) {
+
+            payload[field] =
+                payload.incentive_ids.includes(
+                    matches[0].id
+                );
+
+        }
+
+    }
+
+}
+
+  
   payload.highlights=$('highlights')
     .value
     .split('\n')
