@@ -218,3 +218,119 @@ body.home-detail-page {
     background-attachment: scroll;
     min-height: 100vh;
 }
+/* ==============================================
+   HOME DETAIL SLUG PAGES
+   LUXURY CREAM STONE BACKGROUND
+============================================== */
+
+body.inventory-luxury.home-detail-page {
+
+    background-color: #e5e2d9 !important;
+
+    background-image:
+        url("/assets/images/cream-stone-background.png")
+        !important;
+
+    background-repeat: repeat !important;
+
+    background-size: 564px auto !important;
+
+    background-position: center top !important;
+
+    background-attachment: scroll !important;
+
+    min-height: 100vh;
+
+}
+
+/* REMOVE OLD MOBILE HEXAGON BACKGROUND */
+
+body.inventory-luxury.home-detail-page::before {
+
+    content: none !important;
+
+    background: none !important;
+
+    display: none !important;
+
+}
+
+/* KEEP MAIN PAGE WRAPPER TRANSPARENT */
+
+body.home-detail-page main.wrap {
+
+    background: transparent !important;
+
+}
+
+/* PROPERTY TITLE */
+
+body.home-detail-page #title {
+
+    color: #292722 !important;
+
+    text-shadow: none !important;
+
+}
+
+/* PROPERTY ADDRESS */
+
+body.home-detail-page .address {
+
+    color: #49453d !important;
+
+    text-shadow: none !important;
+
+}
+
+/* COMMUNITY NAME */
+
+body.home-detail-page #community {
+
+    color: #80602d !important;
+
+    text-shadow: none !important;
+
+}
+
+/* LOADING MESSAGE */
+
+body.home-detail-page #loading {
+
+    color: #49453d !important;
+
+}
+
+/* VIEW ALL PHOTOS BUTTON */
+
+body.home-detail-page .gallery-all {
+
+    background: #171717 !important;
+
+    color: #f3d9a5 !important;
+
+    border: 1px solid #c7a36a !important;
+
+}
+
+/* MOBILE BACKGROUND */
+
+@media (max-width: 768px) {
+
+    body.inventory-luxury.home-detail-page {
+
+        background-color: #e5e2d9 !important;
+
+        background-image:
+            url("/assets/images/cream-stone-background.png")
+            !important;
+
+        background-size: 564px auto !important;
+
+        background-repeat: repeat !important;
+
+        background-attachment: scroll !important;
+
+    }
+
+}
