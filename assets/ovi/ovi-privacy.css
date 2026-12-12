@@ -355,3 +355,42 @@
     }
 
 }
+#ovi-privacy .ovi-policy-link {
+
+    color: var(--ovi-gold);
+
+    text-decoration: underline;
+
+    font-size: 11px;
+
+}
+
+#ovi-privacy .ovi-footer-divider {
+
+    margin: 0 6px;
+
+    color: var(--ovi-gold);
+
+}
+
+/* Give both privacy choices equal prominence. */
+
+#ovi-privacy .ovi-accept,
+#ovi-privacy .ovi-decline {
+
+    color: var(--ovi-gold);
+
+    background: transparent;
+
+    border: 1px solid var(--ovi-gold);
+
+}
+
+#ovi-privacy .ovi-accept:hover,
+#ovi-privacy .ovi-decline:hover {
+
+    color: #101913;
+
+    background: var(--ovi-gold);
+
+}
