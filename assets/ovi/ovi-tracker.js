@@ -83,7 +83,7 @@ const KEYS = {
     let pageTracked = false;
 
     let activeRequest = null;
-
+let consentDeniedForPage = false;
 
     /* ========================================
        STORAGE UTILITIES
@@ -163,114 +163,157 @@ const KEYS = {
 
     }
 
-    function getConsent() {
+   
+function getConsent() {
 
-        if (privacyBlocked()) {
+    if (privacyBlocked()) {
 
-            clearIdentifiers();
+        consentDeniedForPage = true;
 
-            return "blocked";
+        activeRequest?.abort();
 
-        }
+        remove(KEYS.consent);
 
-        const preference = read(KEYS.consent);
+        clearIdentifiers();
 
-        if (
+        return "blocked";
 
-            !preference ||
+    }
 
-            typeof preference.expires !== "number" ||
+    if (consentDeniedForPage) {
 
-            Date.now() >= preference.expires
+        return "declined";
 
-        ) {
+    }
 
-            remove(KEYS.consent);
+    const preference = read(KEYS.consent);
 
-            clearIdentifiers();
+    if (
 
-            return "unset";
+        !preference ||
 
-        }
+        typeof preference.expires !== "number" ||
 
-        if (preference.status === "accepted") {
+        Date.now() >= preference.expires
 
-            return "accepted";
+    ) {
 
-        }
+        remove(KEYS.consent);
 
-        if (preference.status === "declined") {
-
-            clearIdentifiers();
-
-            return "declined";
-
-        }
+        clearIdentifiers();
 
         return "unset";
 
     }
 
-    function setConsent(status) {
+    if (preference.status === "accepted") {
 
-        if (
-
-            status !== "accepted" &&
-
-            status !== "declined"
-
-        ) return false;
-
-        if (privacyBlocked()) {
-
-            clearIdentifiers();
-
-            return false;
-
-        }
-
-        if (status === "declined") {
-
-            activeRequest?.abort();
-
-            clearIdentifiers();
-
-            pageTracked = false;
-
-        }
-
-        const saved = write(KEYS.consent, {
-
-            status,
-
-            expires:
-                Date.now() + CONSENT_DURATION
-
-        });
-
-        if (!saved) {
-
-            clearIdentifiers();
-
-            return false;
-
-        }
-
-        window.dispatchEvent(
-
-            new CustomEvent("ovi:consent-changed")
-
-        );
-
-        if (status === "accepted") {
-
-            trackPage();
-
-        }
-
-        return true;
+        return "accepted";
 
     }
+
+    if (preference.status === "declined") {
+
+        clearIdentifiers();
+
+        return "declined";
+
+    }
+
+    clearIdentifiers();
+
+    return "unset";
+
+}
+
+
+   
+function setConsent(status) {
+
+    if (
+
+        status !== "accepted" &&
+
+        status !== "declined"
+
+    ) return false;
+
+
+    if (privacyBlocked()) {
+
+        consentDeniedForPage = true;
+
+        activeRequest?.abort();
+
+        remove(KEYS.consent);
+
+        clearIdentifiers();
+
+        return false;
+
+    }
+
+
+    if (status === "declined") {
+
+        consentDeniedForPage = true;
+
+        activeRequest?.abort();
+
+        remove(KEYS.consent);
+
+        clearIdentifiers();
+
+        pageTracked = false;
+
+    }
+
+
+    const saved = write(KEYS.consent, {
+
+        status,
+
+        expires:
+            Date.now() + CONSENT_DURATION
+
+    });
+
+
+    if (!saved) {
+
+        consentDeniedForPage = true;
+
+        activeRequest?.abort();
+
+        remove(KEYS.consent);
+
+        clearIdentifiers();
+
+        return false;
+
+    }
+
+
+    consentDeniedForPage =
+        status === "declined";
+
+
+    window.dispatchEvent(
+
+        new CustomEvent("ovi:consent-changed")
+
+    );
+
+
+    if (status === "accepted") {
+
+        trackPage();
+
+    }
+
+    return true;
+
+}
 
 
     /* ========================================
