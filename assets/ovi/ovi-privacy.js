@@ -107,12 +107,24 @@
                     Close preferences
                 </button>
 
-                <div class="ovi-privacy-footer">
+               <div class="ovi-privacy-footer">
 
-                    Powered by OmniPresence
-                    Visitor Intelligence
+    <a
+        href="/privacy-policy.html"
+        class="ovi-policy-link"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        Privacy Policy
+    </a>
 
-                </div>
+    <span class="ovi-footer-divider">
+        |
+    </span>
+
+    Powered by OmniPresence Visitor Intelligence
+
+</div>
 
             </section>
 
