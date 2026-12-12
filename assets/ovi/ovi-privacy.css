@@ -1,0 +1,357 @@
+
+/* ============================================
+   OMNIPRESENCE VISITOR INTELLIGENCE
+   The Speights Experience
+   Privacy Interface
+============================================ */
+
+#ovi-privacy {
+
+    --ovi-background: #101913;
+
+    --ovi-gold: #d4ba85;
+
+    --ovi-light: #f5f1e8;
+
+    --ovi-muted: #c4c9c4;
+
+    --ovi-border: rgba(212, 186, 133, 0.35);
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    line-height: 1.6;
+
+}
+
+#ovi-privacy *,
+#ovi-privacy *::before,
+#ovi-privacy *::after {
+
+    box-sizing: border-box;
+
+}
+
+#ovi-privacy [hidden] {
+
+    display: none !important;
+
+}
+
+
+/* ============================================
+   MAIN PRIVACY PANEL
+============================================ */
+
+#ovi-privacy .ovi-privacy-panel {
+
+    position: fixed;
+
+    right: 24px;
+
+    bottom: 24px;
+
+    z-index: 10000;
+
+    width: min(460px, calc(100vw - 48px));
+
+    max-height: calc(100dvh - 48px);
+
+    overflow-y: auto;
+
+    padding: 30px;
+
+    background: var(--ovi-background);
+
+    border: 1px solid var(--ovi-border);
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 15px 60px rgba(0, 0, 0, 0.30);
+
+    color: var(--ovi-light);
+
+}
+
+
+/* ============================================
+   BRANDING
+============================================ */
+
+#ovi-privacy .ovi-brand {
+
+    color: var(--ovi-gold);
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    letter-spacing: 2.5px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 12px;
+
+}
+
+#ovi-privacy h2 {
+
+    font-family: Georgia, serif;
+
+    color: var(--ovi-gold);
+
+    font-size: 27px;
+
+    font-weight: 400;
+
+    line-height: 1.25;
+
+    margin: 0;
+
+}
+
+#ovi-privacy .ovi-gold-line {
+
+    width: 48px;
+
+    height: 1px;
+
+    background: var(--ovi-gold);
+
+    margin: 18px 0;
+
+}
+
+#ovi-privacy p {
+
+    color: var(--ovi-muted);
+
+    font-size: 13px;
+
+    margin: 0 0 12px;
+
+    line-height: 1.7;
+
+}
+
+
+/* ============================================
+   ACTION BUTTONS
+============================================ */
+
+#ovi-privacy .ovi-privacy-actions {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 10px;
+
+    margin-top: 20px;
+
+}
+
+#ovi-privacy .ovi-button {
+
+    min-height: 46px;
+
+    padding: 12px 10px;
+
+    border: 1px solid var(--ovi-gold);
+
+    border-radius: 5px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+
+        background 180ms ease,
+
+        color 180ms ease;
+
+}
+
+#ovi-privacy .ovi-accept {
+
+    color: #101913;
+
+    background: var(--ovi-gold);
+
+}
+
+#ovi-privacy .ovi-decline {
+
+    color: var(--ovi-gold);
+
+    background: transparent;
+
+}
+
+#ovi-privacy .ovi-accept:hover {
+
+    background: #e5cfa4;
+
+}
+
+#ovi-privacy .ovi-decline:hover {
+
+    background: rgba(212, 186, 133, 0.12);
+
+}
+
+#ovi-privacy button:focus-visible {
+
+    outline: 2px solid #ffffff;
+
+    outline-offset: 4px;
+
+    box-shadow: 0 0 0 5px #354c3d;
+
+}
+
+#ovi-privacy button:disabled {
+
+    opacity: 0.5;
+
+    cursor: not-allowed;
+
+}
+
+
+/* ============================================
+   PRIVACY PREFERENCES BUTTON
+============================================ */
+
+#ovi-privacy .ovi-preferences {
+
+    position: fixed;
+
+    bottom: 12px;
+
+    left: 12px;
+
+    z-index: 9999;
+
+    background: var(--ovi-background);
+
+    color: var(--ovi-gold);
+
+    border: 1px solid var(--ovi-border);
+
+    border-radius: 30px;
+
+    padding: 9px 15px;
+
+    min-height: 40px;
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.15);
+
+}
+
+
+/* ============================================
+   STATUS AND FOOTER
+============================================ */
+
+#ovi-privacy .ovi-privacy-status {
+
+    color: var(--ovi-gold);
+
+    font-size: 12px;
+
+}
+
+#ovi-privacy .ovi-close-preferences {
+
+    display: block;
+
+    color: var(--ovi-gold);
+
+    background: transparent;
+
+    border: 0;
+
+    padding: 10px;
+
+    margin: 10px auto 0;
+
+    cursor: pointer;
+
+    text-decoration: underline;
+
+    font-size: 12px;
+
+}
+
+#ovi-privacy .ovi-privacy-footer {
+
+    color: #a3aca5;
+
+    font-size: 9px;
+
+    text-align: center;
+
+    margin-top: 18px;
+
+    letter-spacing: 0.3px;
+
+}
+
+
+/* ============================================
+   MOBILE RESPONSIVENESS
+============================================ */
+
+@media (max-width: 600px) {
+
+    #ovi-privacy .ovi-privacy-panel {
+
+        right: 12px;
+
+        bottom: 12px;
+
+        width: calc(100vw - 24px);
+
+        max-height: calc(100dvh - 24px);
+
+        padding: 24px;
+
+    }
+
+    #ovi-privacy h2 {
+
+        font-size: 23px;
+
+    }
+
+    #ovi-privacy .ovi-preferences {
+
+        bottom: 10px;
+
+        left: 10px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #ovi-privacy .ovi-button {
+
+        transition: none;
+
+    }
+
+}
