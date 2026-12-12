@@ -27,13 +27,15 @@
         ? "ovi_preview_"
         : "ovi_";
 
+const VERSION = "v2";
+
 const KEYS = {
 
-    consent: PREFIX + "consent_v1",
+    consent: PREFIX + "consent_" + VERSION,
 
-    visitor: PREFIX + "visitor_v1",
+    visitor: PREFIX + "visitor_" + VERSION,
 
-    session: PREFIX + "session_v1"
+    session: PREFIX + "session_" + VERSION
 
 };
 
