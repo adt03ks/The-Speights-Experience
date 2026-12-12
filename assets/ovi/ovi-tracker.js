@@ -22,15 +22,20 @@
     const ENDPOINT =
         "https://yyrynwzgtdopoqfognns.supabase.co/functions/v1/ovi-collect";
 
-    const KEYS = {
+    const PREFIX =
+    MODE === "preview"
+        ? "ovi_preview_"
+        : "ovi_";
 
-        consent: "ovi_consent_v1",
+const KEYS = {
 
-        visitor: "ovi_visitor_v1",
+    consent: PREFIX + "consent_v1",
 
-        session: "ovi_session_v1"
+    visitor: PREFIX + "visitor_v1",
 
-    };
+    session: PREFIX + "session_v1"
+
+};
 
     const SESSION_TIMEOUT = 30 * 60 * 1000;
 
