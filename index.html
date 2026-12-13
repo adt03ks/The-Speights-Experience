@@ -1472,7 +1472,12 @@ const videoLinks = {
       if (event.key === "ArrowRight") showGalleryImage(1);
     });
    
-window.addEventListener("hashchange", checkForRegistrationLink);
+if (typeof checkForRegistrationLink === "function") {
+    window.addEventListener(
+        "hashchange",
+        checkForRegistrationLink
+    );
+}
   </script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
