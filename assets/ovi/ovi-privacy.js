@@ -74,7 +74,12 @@
                     explore our website.
 
                 </p>
-
+<p>
+    Optional analytics use Cloudflare security
+    verification to help prevent automated traffic.
+    You may decline without affecting your
+    ability to browse this website.
+</p>
                 <div
                     class="ovi-privacy-status"
                     id="ovi-privacy-status"
