@@ -14,85 +14,91 @@
     let loading = null;
 
 
-    function loadTurnstile() {
+   
+function loadTurnstile() {
 
-        if (window.turnstile?.render) {
+    if (window.turnstile?.render) {
 
-            return Promise.resolve(window.turnstile);
+        return Promise.resolve(window.turnstile);
 
-        }
+    }
 
-        if (loading) return loading;
+    if (loading) return loading;
 
-        loading = new Promise((resolve, reject) => {
+    loading = new Promise((resolve, reject) => {
 
-            const script =
-                document.createElement("script");
+        const script =
+            document.createElement("script");
 
-            let settled = false;
+        let settled = false;
 
-            const timer = setTimeout(() => {
+        const timer = setTimeout(() => {
 
-                finish(false);
+            finish(false);
 
-            }, 15000);
+        }, 20000);
 
-            function finish(success) {
 
-                if (settled) return;
+        function finish(success) {
 
-                settled = true;
+            if (settled) return;
 
-                clearTimeout(timer);
+            settled = true;
 
-                if (success) {
+            clearTimeout(timer);
 
-                    resolve(window.turnstile);
+            delete window.OVITurnstileLoaded;
 
-                } else {
+            if (success && window.turnstile?.render) {
 
-                    script.remove();
+                resolve(window.turnstile);
 
-                    loading = null;
+            } else {
 
-                    reject(
-                        new Error("Security service unavailable")
-                    );
+                script.remove();
 
-                }
+                reject(
+                    new Error(
+                        "Security service unavailable"
+                    )
+                );
 
             }
 
-            script.src =
-                "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        }
 
-            script.async = true;
 
-            script.onload = () => {
+        window.OVITurnstileLoaded = () => {
 
-                if (window.turnstile?.ready) {
+            finish(true);
 
-                    window.turnstile.ready(
-                        () => finish(true)
-                    );
+        };
 
-                } else {
 
-                    finish(false);
+        script.src =
+            "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=OVITurnstileLoaded";
 
-                }
+        script.async = true;
 
-            };
+        script.onerror = () => {
 
-            script.onerror = () => finish(false);
+            finish(false);
 
-            document.head.appendChild(script);
+        };
 
-        });
+        document.head.appendChild(script);
 
-        return loading;
+    }).catch(error => {
 
-    }
+        loading = null;
+
+        throw error;
+
+    });
+
+    return loading;
+
+}
 
 
     async function getToken(action, signal) {
